@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ae-408/index.html"
 
 # Multimodal and Speech Systems Engineering
 
-هندسة الأنظمة متعددة الوسائط وأنظمة الكلام
+هندسة الأنظمة متعددة الصيغ وأنظمة الكلام
 
 AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 400
 
@@ -212,4 +212,4 @@ The Heritage Trails booking line and photo-reporting service, or an equivalent s
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 924fc87
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit a43e376
