@@ -7,15 +7,15 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 ## Course
 
 - [Course page](https://sdaiaacademy.github.io/ae-408/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/ae-408/index.html
-- [The whole course](https://sdaiaacademy.github.io/ae-408/llms-full.txt): every unit, session and slide in one file, about 19,813 tokens
+- [The whole course](https://sdaiaacademy.github.io/ae-408/llms-full.txt): every unit, session and slide in one file, about 19,945 tokens
 - [Practice questions](https://sdaiaacademy.github.io/ae-408/practice.html): questions to check yourself, with feedback after each answer
 
 ## Slides
 
-- [Day 1: Seeing](https://sdaiaacademy.github.io/ae-408/slides/day1.md): Vision-language models that return validated fields grounded in the photo; sessions: How a vision-language model sees, Structured extraction from photos, Grounding answers in pixels, Arabic text and hidden instructions; page: https://sdaiaacademy.github.io/ae-408/slides/day1.html; about 5,277 tokens
-- [Day 2: Listening](https://sdaiaacademy.github.io/ae-408/slides/day2.md): Speech recognition measured by dialect, channel and code-switching, with explicit normalisation; sessions: From waveform to text, Normalisation decides the error rate, Dialects and code-switching, Streaming and silence; page: https://sdaiaacademy.github.io/ae-408/slides/day2.html; about 4,400 tokens
-- [Day 3: Speaking](https://sdaiaacademy.github.io/ae-408/slides/day3.md): A bilingual voice booking line with read-back, turn-taking and tool calls in a latency budget; sessions: Synthesis and read-back, Cascaded versus speech-to-speech, Turn-taking and interruption, Tool calls during speech; page: https://sdaiaacademy.github.io/ae-408/slides/day3.html; about 4,331 tokens
-- [Day 4: Evaluating and choosing](https://sdaiaacademy.github.io/ae-408/slides/day4.md): Test sets, simulated callers, the decision record and the data-handling note; sessions: Multimodal test sets, Simulated callers, Choosing by quality, latency and cost, Voice, faces and consent; page: https://sdaiaacademy.github.io/ae-408/slides/day4.html; about 4,423 tokens
+- [Day 1: Seeing](https://sdaiaacademy.github.io/ae-408/slides/day1.md): Vision-language models that return validated fields grounded in the photo; sessions: How a vision-language model sees, Structured extraction from photos, Grounding answers in pixels, Arabic text and hidden instructions; page: https://sdaiaacademy.github.io/ae-408/slides/day1.html; about 5,310 tokens
+- [Day 2: Listening](https://sdaiaacademy.github.io/ae-408/slides/day2.md): Speech recognition measured by dialect, channel and code-switching, with explicit normalisation; sessions: From waveform to text, Normalisation decides the error rate, Dialects and code-switching, Streaming and silence; page: https://sdaiaacademy.github.io/ae-408/slides/day2.html; about 4,433 tokens
+- [Day 3: Speaking](https://sdaiaacademy.github.io/ae-408/slides/day3.md): A bilingual voice booking line with read-back, turn-taking and tool calls in a latency budget; sessions: Synthesis and read-back, Cascaded versus speech-to-speech, Turn-taking and interruption, Tool calls during speech; page: https://sdaiaacademy.github.io/ae-408/slides/day3.html; about 4,364 tokens
+- [Day 4: Evaluating and choosing](https://sdaiaacademy.github.io/ae-408/slides/day4.md): Test sets, simulated callers, the decision record and the data-handling note; sessions: Multimodal test sets, Simulated callers, Choosing by quality, latency and cost, Voice, faces and consent; page: https://sdaiaacademy.github.io/ae-408/slides/day4.html; about 4,456 tokens
 - [Capstone: Capstone project presentations](https://sdaiaacademy.github.io/ae-408/slides/capstone.md): The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo; page: https://sdaiaacademy.github.io/ae-408/slides/capstone.html; about 808 tokens
 
 ## Labs
@@ -39,9 +39,9 @@ Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by tha
 
 ## Context files
 
-- [context/course.md](https://sdaiaacademy.github.io/ae-408/context/course.md): the whole course, for an assistant that takes a file, about 19,813 tokens
-- [context/day1.md](https://sdaiaacademy.github.io/ae-408/context/day1.md): Day 1, about 5,277 tokens
-- [context/day2.md](https://sdaiaacademy.github.io/ae-408/context/day2.md): Day 2, about 4,400 tokens
-- [context/day3.md](https://sdaiaacademy.github.io/ae-408/context/day3.md): Day 3, about 4,331 tokens
-- [context/day4.md](https://sdaiaacademy.github.io/ae-408/context/day4.md): Day 4, about 4,423 tokens
+- [context/course.md](https://sdaiaacademy.github.io/ae-408/context/course.md): the whole course, for an assistant that takes a file, about 19,945 tokens
+- [context/day1.md](https://sdaiaacademy.github.io/ae-408/context/day1.md): Day 1, about 5,310 tokens
+- [context/day2.md](https://sdaiaacademy.github.io/ae-408/context/day2.md): Day 2, about 4,433 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/ae-408/context/day3.md): Day 3, about 4,364 tokens
+- [context/day4.md](https://sdaiaacademy.github.io/ae-408/context/day4.md): Day 4, about 4,456 tokens
 - [context/capstone.md](https://sdaiaacademy.github.io/ae-408/context/capstone.md): Capstone, about 808 tokens

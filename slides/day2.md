@@ -127,7 +127,7 @@ Lab 2.1 · 25 min
 
 Run two open-weight recognisers on 50 clips (or replay their recorded transcripts) and compute word error rates with your own alignment and with jiwer.
 
-[D2_1_two_recognisers.ipynb](https://sdaiaacademy.github.io/ae-408/labs/D2_1_two_recognisers.ipynb)
+[D2_1_two_recognisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 
 - [ ] Load the clips and their references (4 min)
 - [ ] Transcribe with two recognisers, or replay (6 min)
@@ -230,7 +230,7 @@ Lab 2.2 · 25 min
 
 Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off.
 
-[D2_2_normalisation.ipynb](https://sdaiaacademy.github.io/ae-408/labs/D2_2_normalisation.ipynb)
+[D2_2_normalisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 
 - [ ] Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits (10 min)
 - [ ] Recompute error rates under three rule sets (7 min)
@@ -325,7 +325,7 @@ Lab 2.3 · 25 min
 
 Slice error rates by dialect, channel and code-switched speech, add bootstrap intervals and flag the slices that are worse than the whole set.
 
-[D2_3_dialect_slices.ipynb](https://sdaiaacademy.github.io/ae-408/labs/D2_3_dialect_slices.ipynb)
+[D2_3_dialect_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
 
 - [ ] Error rate per dialect, channel and code-switching (7 min)
 - [ ] A clip-level bootstrap interval per slice (10 min)
@@ -427,7 +427,7 @@ Lab 2.4 · 25 min
 
 Stream a synthetic call through voice activity detection to a recogniser and catch the text it produces on silent segments.
 
-[D2_4_streaming_silence.ipynb](https://sdaiaacademy.github.io/ae-408/labs/D2_4_streaming_silence.ipynb)
+[D2_4_streaming_silence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
 
 - [ ] An energy detector over 20 ms frames (8 min)
 - [ ] Stream speech segments and time the partial results (6 min)
