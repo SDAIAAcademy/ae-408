@@ -19,7 +19,8 @@
   },
   "audience": "Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
   "prerequisites": [
-    "AE-301 Applied Natural Language Processing Engineering",
+    "AE-202 Deep Learning and Generative AI Fundamentals",
+    "AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models",
     "AE-303 Evaluation-Driven Development for Language Model Applications",
     "Has built a language model application with structured outputs and tool calls",
     "Computes precision, recall and an error rate with an interval",

@@ -116,8 +116,9 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Spelling" id="one-word-many-spellings" data-lo="LO2">
-  <div class="kicker">Why Arabic needs rules first</div>
+  <div class="kicker">Recall · AE-202, Arabic normalisation</div>
   <h2>The same spoken word has several correct spellings</h2>
+  <p class="small">AE-202 normalised these for tokens and search. New here: they decide a recogniser's error rate.</p>
   <table class="t small">
     <tr><th>Variation</th><th>Written</th><th>Also written</th><th>Heard the same?</th></tr>
     <tr><td>Diacritics</td><td class="ar">ابي</td><td class="ar">ابَي</td><td>yes</td></tr>
@@ -127,7 +128,7 @@
     <tr><td>Digits</td><td>1288</td><td class="ar">١٢٨٨</td><td>yes</td></tr>
     <tr><td>Tatweel</td><td class="ar">للاطفال</td><td class="ar">للـاطفال</td><td>yes</td></tr>
   </table>
-  <aside class="notes"><p>Every pair is taken from the clips. The fourth row is the exception that matters: على (on) and علي (the name Ali) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the word each participant brought from yesterday's "next" slide.</p></aside>
+  <aside class="notes"><p>A recall slide: the variants and the folding rules were taught in AE-202's session on tokens, so name them quickly and spend the time on what is new, the effect on word error rate. Every pair is taken from the clips. The fourth row is the exception that matters: على (on) and علي (the name Ali) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the word each participant brought from yesterday's "next" slide.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="rules-as-code" data-lo="LO2">
@@ -222,11 +223,11 @@ SETS = {
     <div class="card c-coral"><h4>Code-switching</h4><p class="small mb0">Arabic with English words: booking, guide, family ticket, confirm.</p></div>
   </div>
   <div class="callout note mt"><b>The responsible-use rule of this course:</b> error rates are reported by dialect, so weaker service for some speakers is visible before launch.</div>
-  <aside class="notes"><p>The catalog entry asks for error rates by dialect so that weaker service is visible before launch; this is a fairness requirement stated as an engineering deliverable. Link it to the SDAIA AI Ethics Principles on fairness without quoting them. The clips per slice: Najdi 10, Hijazi 10, Gulf 8, Southern 8, MSA 8, Egyptian 6; 22 telephone, 28 wideband; 14 code-switched.</p></aside>
+  <aside class="notes"><p>AE-303 reported results by language and intent; here the slices are who is speaking and on which line. The catalog entry asks for error rates by dialect so that weaker service is visible before launch; this is a fairness requirement stated as an engineering deliverable. Link it to the SDAIA AI Ethics Principles on fairness without quoting them. The clips per slice: Najdi 10, Hijazi 10, Gulf 8, Southern 8, MSA 8, Egyptian 6; 22 telephone, 28 wideband; 14 code-switched.</p></aside>
 </section>
 
 <section class="slide" data-label="Clip bootstrap" id="resample-clips" data-lo="LO2">
-  <div class="kicker">Intervals that are honest about dependence</div>
+  <div class="kicker">Recall · AE-303, the bootstrap. New: the unit</div>
   <h2>Resample clips, not words: words of one clip share a speaker and a line</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.3"><code class="language-python">rng = np.random.default_rng(408)

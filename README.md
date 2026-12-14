@@ -109,7 +109,8 @@ The defence takes 10 minutes, with 5 minutes of questions.
 
 ## Prerequisites
 
-- AE-301 Applied Natural Language Processing Engineering
+- AE-202 Deep Learning and Generative AI Fundamentals
+- AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models
 - AE-303 Evaluation-Driven Development for Language Model Applications
 - Has built a language model application with structured outputs and tool calls
 - Computes precision, recall and an error rate with an interval

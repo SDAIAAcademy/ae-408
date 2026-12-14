@@ -39,6 +39,7 @@
 <section class="slide" data-label="Targets" id="targets-first" data-lo="LO5">
   <div class="kicker">Write them before selecting</div>
   <h2>Coverage targets state what the sign-off must be able to answer</h2>
+  <p class="small">AE-303 sampled traces by language for review. A sign-off set is designed instead: targets first.</p>
   <table class="t small">
     <tr><th>Column</th><th>Target in the 60</th><th>Why</th></tr>
     <tr><td>Modality</td><td>exactly 40 audio, 20 image</td><td>both services signed off together</td></tr>
@@ -98,14 +99,14 @@
 </section>
 
 <section class="slide" data-label="Hold-out" id="hold-out" data-lo="LO5">
-  <div class="kicker">Lab 4.1 stretch</div>
+  <div class="kicker">Recall · AE-303, golden sets · Lab 4.1 stretch</div>
   <h2>Keep ten items that nobody tunes on</h2>
   <ul class="bullets">
     <li>Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone.</li>
     <li>Stratify it too: a plain random 10 from the 60 held <b>no seeded failure</b>; one per modality on purpose gives two.</li>
     <li>Look at the hold-out <b>once</b>, at the end, and report the result whatever it is.</li>
   </ul>
-  <aside class="notes"><p>The numbers come from the stretch of Lab 4.1. Ten items cannot give a precise rate; the hold-out is a check for over-fitting, not a second benchmark. If the hold-out result is far below the tuned result, report both and say which settings were tuned.</p></aside>
+  <aside class="notes"><p>Freezing, versioning and keeping a golden set apart were taught in AE-303; do not repeat them. What is new is stratifying a very small hold-out across modalities. The numbers come from the stretch of Lab 4.1. Ten items cannot give a precise rate; the hold-out is a check for over-fitting, not a second benchmark. If the hold-out result is far below the tuned result, report both and say which settings were tuned.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
@@ -151,14 +152,14 @@
 </section>
 
 <section class="slide" data-label="Grade the store" id="grade-the-store" data-lo="LO5">
-  <div class="kicker">What counts as success</div>
+  <div class="kicker">Recall · AE-303, outcome grading</div>
   <h2>Grade the booking in the store, not what Rahhal said</h2>
   <div class="cols cols-2 gap-s">
     <div class="card c-coral"><h4>What Rahhal said</h4><p class="small mb0">"Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.</p></div>
     <div class="card c-teal"><h4>What the store holds</h4><p class="small mb0">Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.</p></div>
   </div>
   <div class="callout tip mt"><b>Reasons, not just pass or fail:</b> no booking, duplicate, wrong site, wrong date, wrong party.</div>
-  <aside class="notes"><p>The same idea as Day 1's reference fields: compare with ground truth, not with the system's own claims. Grading from the store also catches the opposite failure, a booking Rahhal never announced. The reasons make the failure table useful to the engineer who has to fix it.</p></aside>
+  <aside class="notes"><p>Grading an agent by the state it leaves, not by its transcript, is AE-303's; recall it in one sentence. New on a voice line: the store also shows what the recogniser changed on the way. The same idea as Day 1's reference fields: compare with ground truth, not with the system's own claims. Grading from the store also catches the opposite failure, a booking Rahhal never announced. The reasons make the failure table useful to the engineer who has to fix it.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="simulation-results" data-lo="LO5">
@@ -206,7 +207,7 @@
     <li>The fix: book with the slots the caller <b>last confirmed</b>.</li>
     <li>Re-run the <b>same</b> cards: a change that fixes one caller can break another.</li>
     <li>20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready.</li>
-    <li>Keep the cards as a <b>regression suite</b>: every future change runs them.</li>
+    <li>Keep the cards as a <b>regression suite</b>, as in AE-303: every future change runs them.</li>
     <li>The same run writes the <b>per-stage latency trace</b> of the twenty calls: p90 2,086 ms.</li>
   </ul>
   <aside class="notes"><p>The Wilson interval for 20 of 20 starts at about 0.84. The latency trace of the twenty fixed calls (62 turns, Rahhal's modelled clock, no filler line): time to first audio p50 1,214 ms and p90 2,086 ms, 25 turns within 1,200 ms; the 90th percentile is the booking turns with the 900 ms tool. This trace is the voice agent's evidence for the capstone; Day 3's filler line and endpoint work are what bring it under budget. The point for the capstone: report the simulated result with its interval and its cards, and say what the scripts do not cover (real wording, noise, callers who give up). Frameworks such as Inspect can run such suites at scale; the labs keep it in plain Python.</p></aside>
