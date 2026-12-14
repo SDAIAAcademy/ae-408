@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 1 (How a vision-language model sees) · 25 min.
 #
-# The chief ranger wants **Lamha** to read the trail-marker code (`HT-07`) on every photo a visitor
+# The chief ranger wants the photo-reporting service to read the trail-marker code (`HT-07`) on every photo a visitor
 # sends, so each report lands on the right site. You ask one question of 20 photos at three widths and measure what
 # each width costs in tokens and time and what it buys in accuracy.
 #

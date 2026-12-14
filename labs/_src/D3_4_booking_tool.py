@@ -7,12 +7,12 @@
 #
 # Day 3 · Session 4 (Tool calls during speech) · 25 min.
 #
-# The provided Rahhal books as soon as it has a site, a date and a party size. On a phone line, what it "has" is what
+# The provided booking line books as soon as it has a site, a date and a party size. On a phone line, what it "has" is what
 # the recogniser heard. You write the booking tool with its checks, switch the agent to confirm the key fields aloud
 # before it books, run six scripted calls to prove that nothing is booked without a yes, and measure what the tool
 # adds to the time to first audio.
 #
-# **Reference state.** `rahhal.py` (the agent, the store, the modelled clock) and six scripted calls in this notebook,
+# **Reference state.** `booking_line.py` (the agent, the store, the modelled clock) and six scripted calls in this notebook,
 # written as the recogniser heard them. No model is called.
 #
 # **Tasks**
@@ -42,7 +42,7 @@ import datetime as dt
 
 import pandas as pd
 
-import rahhal as R
+import booking_line as R
 import trails as U
 
 CALLS = [
@@ -129,7 +129,7 @@ U.check(all(errors), "the tool refuses an unknown site, a past date, a party of 
 # %% [markdown]
 # ## 2 · Confirm before the call (8')
 #
-# Two policies are built into `R.Rahhal`: `book_when_full` (the provided starting point) and `confirm_then_book`, which
+# Two policies are built into `R.BookingLine`: `book_when_full` (the provided starting point) and `confirm_then_book`, which
 # reads the slots back and books only after a yes, and reads them back again after any change.
 #
 # ✏️ **Exercise** · Write `run(call, policy, filler=False)` that creates a store with `fresh_store()`, an agent with
@@ -140,7 +140,7 @@ U.check(all(errors), "the tool refuses an unknown site, a past date, a party of 
 def run(call, policy, filler=False):
     # BEGIN SOLUTION
     store = fresh_store()
-    agent = R.Rahhal(book_tool=make_tool(store), policy=policy, filler=filler)
+    agent = R.BookingLine(book_tool=make_tool(store), policy=policy, filler=filler)
     agent.name = call["id"]
     replies = []
     for heard in call["heard"]:
@@ -154,7 +154,7 @@ def run(call, policy, filler=False):
 # %%
 def _run_ref(call, policy, filler=False):
     store = fresh_store()
-    agent = R.Rahhal(book_tool=make_tool(store), policy=policy, filler=filler)
+    agent = R.BookingLine(book_tool=make_tool(store), policy=policy, filler=filler)
     agent.name, replies = call["id"], []
     for heard in call["heard"]:
         if agent.booked_ref:
@@ -171,7 +171,7 @@ for policy in ("book_when_full", "confirm_then_book"):
     _, _, replies = run(CALLS[1], policy)
     print(policy)
     for heard, reply in zip(CALLS[1]["heard"], replies):
-        print("   caller:", heard, "\n   Rahhal:", reply)
+        print("   caller:", heard, "\n   agent: ", reply)
 
 # %% [markdown]
 # ## 3 · Six calls, graded (6')
@@ -216,7 +216,7 @@ U.check(summary.loc["confirm_then_book", "pass"] == 6 and summary.loc["confirm_t
 # `agent.trace` holds the modelled clock of every turn: the stages, `tool_ms` and `ttfa_ms`. The booking tool takes
 # 900 ms: on the booking turn the caller hears nothing until it returns.
 #
-# ✏️ **Exercise** · For K1 with confirmation, print `ttfa_ms` per turn without and with `filler=True` (Rahhal says
+# ✏️ **Exercise** · For K1 with confirmation, print `ttfa_ms` per turn without and with `filler=True` (the booking line says
 # "one moment, I am booking that" at the normal time and the result follows). Then decide: is the filler honest?
 
 # %%

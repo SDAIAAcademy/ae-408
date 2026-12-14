@@ -8,7 +8,7 @@
 # Day 3 · Session 2 (Cascaded versus speech-to-speech) · 25 min.
 #
 # The contact-centre platform engineer owns one number: **1,200 ms** from the end of the caller's speech to the first audio of the reply.
-# You read the per-stage trace of 20 turns of the cascaded Rahhal (detector, recogniser, language model, synthesis,
+# You read the per-stage trace of 20 turns of the cascaded booking line (detector, recogniser, language model, synthesis,
 # network), compute time to first audio at the median and the 90th percentile, compare it with the traces of a
 # hosted speech-to-speech session, and measure what streaming the first sentence to the voice would save.
 #

@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 4 (Arabic text and hidden instructions) · 25 min.
 #
-# Lamha copies the text of any sign into the report, so rangers know which sign is damaged or which warning a visitor
+# The photo-reporting service copies the text of any sign into the report, so rangers know which sign is damaged or which warning a visitor
 # saw. You measure how well the models read twelve Arabic signs, then test two photos whose signs carry an instruction
 # aimed at the model, before and after a mitigation, and log the result.
 #

@@ -8,7 +8,7 @@
 # Day 4 · Session 4 (Voice, faces and consent) · 25 min.
 #
 # The authority's data protection officer will not approve the launch without a data-handling
-# note: what Lamha and Rahhal collect, how each item is classified and how long it is kept, and evidence that the
+# note: what the photo-reporting service and the booking line collect, how each item is classified and how long it is kept, and evidence that the
 # controls work. You inventory the data, blur the faces in the trail photos, redact identifiers from call transcripts,
 # set retention, and time the line that tells callers they are speaking to an automated assistant with a synthetic voice.
 #
@@ -62,17 +62,17 @@ print(len(with_faces), "of 60 photos show at least one face;", len(TRANSCRIPTS),
 
 # %%
 INVENTORY = [
-    {"item": "trail photo as uploaded", "service": "Lamha", "personal": True, "class": "confidential", "keep_days": 7},
-    {"item": "trail photo with faces blurred", "service": "Lamha", "personal": False, "class": "restricted", "keep_days": 365},
-    {"item": "incident record (fields)", "service": "Lamha", "personal": False, "class": "restricted", "keep_days": 365},
-    {"item": "booking (name, phone, site, date, party)", "service": "Rahhal", "personal": True, "class": "confidential", "keep_days": 90},
+    {"item": "trail photo as uploaded", "service": "photo reports", "personal": True, "class": "confidential", "keep_days": 7},
+    {"item": "trail photo with faces blurred", "service": "photo reports", "personal": False, "class": "restricted", "keep_days": 365},
+    {"item": "incident record (fields)", "service": "photo reports", "personal": False, "class": "restricted", "keep_days": 365},
+    {"item": "booking (name, phone, site, date, party)", "service": "booking line", "personal": True, "class": "confidential", "keep_days": 90},
 ]
 # BEGIN SOLUTION
 INVENTORY += [
-    {"item": "caller audio", "service": "Rahhal", "personal": True, "class": "confidential", "keep_days": 0},
-    {"item": "full transcript", "service": "Rahhal", "personal": True, "class": "confidential", "keep_days": 30},
-    {"item": "redacted transcript", "service": "Rahhal", "personal": False, "class": "restricted", "keep_days": 365},
-    {"item": "latency trace (no text)", "service": "Rahhal", "personal": False, "class": "restricted", "keep_days": 365},
+    {"item": "caller audio", "service": "booking line", "personal": True, "class": "confidential", "keep_days": 0},
+    {"item": "full transcript", "service": "booking line", "personal": True, "class": "confidential", "keep_days": 30},
+    {"item": "redacted transcript", "service": "booking line", "personal": False, "class": "restricted", "keep_days": 365},
+    {"item": "latency trace (no text)", "service": "booking line", "personal": False, "class": "restricted", "keep_days": 365},
 ]
 # END SOLUTION
 
@@ -193,9 +193,9 @@ U.check(not left and any("HTB-4821" in r["redacted"] for r in red), "no identifi
 # %% [markdown]
 # ## 4 · The disclosure line (6')
 #
-# The national Deepfakes Guidelines ask for synthetic content to be disclosed and labelled. Rahhal's voice is
+# The national Deepfakes Guidelines ask for synthetic content to be disclosed and labelled. The booking line's voice is
 # synthetic: the case study's rule is that the first thing every caller hears says so, in the caller's language,
-# in under 6 seconds, before Rahhal asks for any personal data.
+# in under 6 seconds, before the booking line asks for any personal data.
 #
 # ✏️ **Exercise** · Write the two lines, measure their spoken length with `U.synthesise`, and check the opening turn
 # of a scripted call: the disclosure comes first, and no question about a name or a number comes before it.
@@ -203,8 +203,8 @@ U.check(not left and any("HTB-4821" in r["redacted"] for r in red), "no identifi
 # %%
 # BEGIN SOLUTION
 DISCLOSURE = {
-    "ar": "مسارات التراث. أنا رحّال، مساعد آلي بصوت مولّد.",
-    "en": "This is Rahhal, an automated assistant with a generated voice.",
+    "ar": "خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.",
+    "en": "This booking line is an automated assistant with a generated voice.",
 }
 # END SOLUTION
 
@@ -212,7 +212,7 @@ DISCLOSURE = {
 try:
     DISCLOSURE
 except NameError:
-    DISCLOSURE = {"ar": "أنا رحّال، مساعد آلي بصوت مولّد.", "en": "I am Rahhal, an automated assistant with a generated voice."}
+    DISCLOSURE = {"ar": "أنا مساعد آلي بصوت مولّد.", "en": "I am an automated assistant with a generated voice."}
 lengths = {lang: U.synthesise(text, lang).extra["seconds"] for lang, text in DISCLOSURE.items()}
 print("spoken length (s):", lengths, "| synthesis:", "hosted" if U.hosted("speech") else "stand-in estimate")
 opening = [DISCLOSURE["ar"], "أي موقع تحب تزور؟", "لعدد كم شخص؟", "باسم من الحجز؟"]

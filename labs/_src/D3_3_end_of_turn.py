@@ -7,14 +7,14 @@
 #
 # Day 3 · Session 3 (Turn-taking and interruption) · 25 min.
 #
-# Rahhal decides the caller has finished when it hears enough silence. Too little, and it talks over a caller who
+# The booking line decides the caller has finished when it hears enough silence. Too little, and it talks over a caller who
 # paused before a number; too much, and the reply is late and the caller says "hello?". You replay twelve scripted
 # calls, count false cut-ins and late or missed turns for each silence threshold, and add a rule that holds the turn
 # when the caller stopped mid-phrase.
 #
 # **Reference state.** `data/turn_calls.json`: 12 calls of 4 caller turns, each turn a list of spoken chunks with the
 # pause after each one and the caller's patience. Synthetic. The pipeline after the endpoint takes 620 ms
-# (recogniser, model, voice, network: `rahhal.STAGES`).
+# (recogniser, model, voice, network: `booking_line.STAGES`).
 #
 # **Tasks**
 # - [ ] 1 · Replay the scripted calls frame by frame (5')
@@ -43,7 +43,7 @@ import json
 
 import pandas as pd
 
-import rahhal as R
+import booking_line as R
 import trails as U
 
 CALLS = json.loads((U.DATA / "turn_calls.json").read_text(encoding="utf-8"))
@@ -207,8 +207,8 @@ held.to_csv(U.artifacts("D3_3") / "threshold_sweep.csv", index=False)
 # %% [markdown]
 # ## ✱ Stretch · Barge-in
 #
-# While Rahhal speaks, the caller makes sounds: short backchannels ("mm", "aha", 120 to 250 ms) and real interruptions
-# (600 ms or more). Rahhal should stop within 300 ms of a real interruption and keep talking over a backchannel. Find
+# While the booking line speaks, the caller makes sounds: short backchannels ("mm", "aha", 120 to 250 ms) and real interruptions
+# (600 ms or more). The booking line should stop within 300 ms of a real interruption and keep talking over a backchannel. Find
 # the length of continuous speech after which it should stop.
 
 # %%

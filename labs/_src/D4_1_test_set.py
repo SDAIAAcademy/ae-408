@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 1 (Multimodal test sets) · 25 min.
 #
-# The director of visitor services will sign off Lamha and Rahhal on one test set. The authority has a pool of 240 labelled items
+# The director of visitor services will sign off the photo-reporting service and the booking line on one test set. The authority has a pool of 240 labelled items
 # (photos and call recordings) and budget to grade 60. A random 60 would follow the pool, which has few southern and
 # Egyptian callers and few seeded failures. You write coverage targets first, select 60 items that meet them, print
 # the coverage table, and name the gaps the pool cannot fill.

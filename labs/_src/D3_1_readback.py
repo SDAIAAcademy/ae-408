@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 1 (Synthesis and read-back) · 25 min.
 #
-# When Rahhal books a visit it reads the booking back: the site, the date, the party size and the booking code. A
+# When the booking line books a visit it reads the booking back: the site, the date, the party size and the booking code. A
 # synthetic voice given "2026-12-03" or "HTB-4821" as written says something no caller can check. You write the
 # spoken forms in English and Arabic, chunk the booking code for the ear, synthesise the confirmations, and score a
 # short listening test by category with intervals.
@@ -167,7 +167,7 @@ U.check(code_en == "H, T, B, four eight, two one", "the code is chunked for the 
 # %% [markdown]
 # ## 3 · Synthesise and check the length (4')
 #
-# A confirmation the caller cannot hold in mind is no confirmation. Rahhal's rule: **one confirmation in at most 12
+# A confirmation the caller cannot hold in mind is no confirmation. The booking line's rule: **one confirmation in at most 12
 # seconds of speech**.
 #
 # ✏️ **Exercise** · Write `confirmation(b, lang)` that joins the site, the spoken date, the party size and the code
@@ -243,7 +243,7 @@ U.check(bool(gain_clear["number"]) and bool(gain_clear["date"]), "read-back clea
 # ## ✱ Stretch · Spell a name
 #
 # Some names are heard wrong whatever the voice: write `spell(name, lang)` that adds the letters of the family name
-# after it ("Al-Illani: I, L, L, A, N, I") and decide when Rahhal should use it.
+# after it ("Al-Illani: I, L, L, A, N, I") and decide when the booking line should use it.
 
 # %%
 # BEGIN SOLUTION

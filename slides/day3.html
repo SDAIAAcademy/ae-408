@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 3 builds Rahhal, the booking line. Ask who has phoned a voice agent that talked over them or went silent: everyone has, and those two failures are today's subject. One number frames the day: 1,200 ms from the end of the caller's speech to the first audio of the reply, the platform engineer's budget in the case study.</p></aside>
+  <aside class="notes"><p>Day 3 builds the booking line. Ask who has phoned a voice agent that talked over them or went silent: everyone has, and those two failures are today's subject. One number frames the day: 1,200 ms from the end of the caller's speech to the first audio of the reply, the platform engineer's budget in the case study.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -18,7 +18,7 @@
     </div>
     <div class="callout tip why"><b>Why.</b> The intervals overlap, so the data does not show a difference, and it does not show equality either. "Not shown worse" plus the number of clips needed is the honest sentence.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Numbers from Lab 2.3 under the full rules. Contrast with the southern slice, 0.219 with an interval of 0.145 to 0.309, which is shown worse. Then turn the page: yesterday was hearing the caller, today is speaking back, and a caller cannot ask Rahhal to show its transcript.</p></aside>
+  <aside class="notes"><p>Answer: C. Numbers from Lab 2.3 under the full rules. Contrast with the southern slice, 0.219 with an interval of 0.145 to 0.309, which is shown worse. Then turn the page: yesterday was hearing the caller, today is speaking back, and a caller cannot ask the booking line to show its transcript.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -85,7 +85,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Which read-back?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Rahhal must confirm booking HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?</p>
+    <p class="lead">The booking line confirms HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?</p>
     <div class="opts">
       <div class="opt" data-ok>"Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero."</div>
       <div class="opt" data-why="Believes a voice reads stored values the way a person would">"2026-12-11, 12 people. Your code is HTB-1590."</div>
@@ -111,7 +111,7 @@
     <div class="card c-teal"><h4>Cascaded</h4><p class="small mb0">Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said.</p></div>
     <div class="card c-coral"><h4>Speech-to-speech</h4><p class="small mb0">Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model.</p></div>
   </div>
-  <div class="callout note mt"><b>Rahhal today</b> is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.</div>
+  <div class="callout note mt"><b>The booking line today</b> is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.</div>
   <aside class="notes"><p>Keep this vendor-neutral: hosted speech-to-speech sessions are offered by several providers and change often, and the course has no key for one, so the speech-to-speech traces are synthetic and described as such. Frameworks such as Pipecat and LiveKit Agents assemble either design; the labs use plain Python so every stage is visible.</p></aside>
 </section>
 
@@ -223,7 +223,7 @@
   <h2>Every millisecond spent waiting for silence is added to the reply</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The pipeline after the endpoint takes <b>620 ms</b> on Rahhal's clock.</li>
+      <li>The pipeline after the endpoint takes <b>620 ms</b> on the booking line's clock.</li>
       <li>So the silence threshold can be at most <b>580 ms</b> before every reply is late.</li>
       <li>Callers pause <b>up to 1,096 ms</b> inside a turn, longest before a number or a date.</li>
     </ul>
@@ -233,8 +233,8 @@
       <div class="ev user"><b>caller</b>the eleventh</div>
     </div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A threshold short enough for the budget is shorter than the pauses inside turns: Rahhal cuts in.</div>
-  <aside class="notes"><p>The 620 ms is the sum of the stage constants in rahhal.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the first turn of the first scripted call in data/turn_calls.json. The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> A threshold short enough for the budget is shorter than the pauses inside turns: the booking line cuts in.</div>
+  <aside class="notes"><p>The 620 ms is the sum of the stage constants in booking_line.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the first turn of the first scripted call in data/turn_calls.json. The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
 </section>
 
 <section class="slide" data-label="Sweep" id="threshold-sweep" data-lo="LO3">
@@ -269,7 +269,7 @@ def hold(text_before):
 </section>
 
 <section class="slide" data-label="Barge-in" id="barge-in" data-lo="LO3">
-  <div class="kicker">When the caller talks over Rahhal</div>
+  <div class="kicker">When the caller talks over the booking line</div>
   <h2>Stop for an interruption; keep talking through "mm"</h2>
   <div class="cols cols-2 gap-s">
     <div class="card c-teal"><h4>Backchannel</h4><p class="small mb0">"mm", "aha", <span class="ar">إيه</span>: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter.</p></div>
@@ -283,12 +283,12 @@ def hold(text_before):
   <div class="kicker">Checkpoint</div>
   <h2>Why not just wait longer?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Rahhal cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?</p>
+    <p class="lead">The booking line cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?</p>
     <div class="opts">
       <div class="opt" data-why="Believes a longer wait has no cost when the budget is measured after the endpoint">Fewer cut-ins and no other change</div>
       <div class="opt" data-ok>Fewer cut-ins, but every reply is late and some callers give up and speak again</div>
       <div class="opt" data-why="Thinks the threshold changes how fast the models run">Faster replies, because the recogniser gets more audio</div>
-      <div class="opt" data-why="Confuses the end-of-turn threshold with the barge-in rule">Rahhal stops reacting when the caller interrupts</div>
+      <div class="opt" data-why="Confuses the end-of-turn threshold with the barge-in rule">It stops reacting when the caller interrupts</div>
     </div>
     <div class="callout tip why"><b>Why.</b> 900 + 620 = 1,520 ms on every turn, over the budget; in Lab 3.3 nine of 48 turns passed the caller's patience. Hold longer only where the words say the caller is mid-phrase.</div>
   </div>
@@ -296,7 +296,7 @@ def hold(text_before):
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Common problems: counting the final silence of a turn as a pause inside it (that one is where Rahhal should answer); judging late before missed; comparing the threshold with a pause using greater-than in one place and greater-or-equal in another. Ask early finishers to add a word they would hold on in their own dialect and rerun the sweep.</p></aside>
+  <aside class="notes"><p>Common problems: counting the final silence of a turn as a pause inside it (that one is where the booking line should answer); judging late before missed; comparing the threshold with a pause using greater-than in one place and greater-or-equal in another. Ask early finishers to add a word they would hold on in their own dialect and rerun the sweep.</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -307,7 +307,7 @@ def hold(text_before):
   <h2>An agent that books on what it heard books what the recogniser got wrong</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Caller, as heard</span><span class="ar">أبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص</span></div>
-    <div class="msg ai bad"><span class="who">Rahhal, booking at once</span><span class="ar">تم الحجز، رقمه HTB-1408.</span></div>
+    <div class="msg ai bad"><span class="who">The booking line, booking at once</span><span class="ar">تم الحجز، رقمه HTB-1408.</span></div>
   </div>
   <div class="callout warn mt"><b>The caller said the 11th.</b> The booking exists before anyone could notice the 14th.</div>
   <aside class="notes"><p>In the scripted call the caller meant the eleventh; the recogniser heard fourteen. The provided agent's policy is book_when_full: book as soon as site, date and party size are filled. Two of six scripted calls end in a wrong booking this way. A booking is a write: undoing it means a cancellation, another call, and a visitor who may arrive on the wrong day.</p></aside>
@@ -329,7 +329,7 @@ def hold(text_before):
     return store.add(...)</code></pre>
     <div class="card c-teal flat"><h4>Checks the model cannot skip</h4><p class="small mb0">A prompt can ask the model for valid arguments; only the tool can refuse invalid ones. The error text is written for the caller's ear.</p></div>
   </div>
-  <aside class="notes"><p>The code is shortened: the lab also parses the date and refuses dates more than 60 days ahead. Capacity of 20 visitors a day per site is a case-study rule. Call K4 asks for a day that is already nearly full: the tool refuses, Rahhal says so, and the caller picks the next day. Tool design itself is AE-302's subject; here the point is that a voice agent's errors must be speakable.</p></aside>
+  <aside class="notes"><p>The code is shortened: the lab also parses the date and refuses dates more than 60 days ahead. Capacity of 20 visitors a day per site is a case-study rule. Call K4 asks for a day that is already nearly full: the tool refuses, the booking line says so, and the caller picks the next day. Tool design itself is AE-302's subject; here the point is that a voice agent's errors must be speakable.</p></aside>
 </section>
 
 <section class="slide" data-label="Confirm then book" id="confirm-then-book" data-lo="LO3">
@@ -342,7 +342,7 @@ def hold(text_before):
     <div class="arrow frag" data-frag="d">→</div><div class="step c-coral frag" data-frag="d"><b>4 · Book</b>with the confirmed slots</div>
   </div>
   <div class="callout tip mt frag" data-frag="e"><b>Takeaway.</b> The tool is called with the slots the caller last said yes to, never with older ones.</div>
-  <aside class="notes"><p>Press once per step. Step 3 is where K2 is saved: "لا، يوم 2026-12-11" changes the date, and Rahhal reads the new date back before asking again. The takeaway is the bug planted for Lab 4.2 tomorrow: an agent that books with the first-heard slots after a correction. Only confirm what changes the booking; reading back every slot makes the call long, which Session 1's 12-second rule warns against.</p></aside>
+  <aside class="notes"><p>Press once per step. Step 3 is where K2 is saved: "لا، يوم 2026-12-11" changes the date, and the booking line reads the new date back before asking again. The takeaway is the bug planted for Lab 4.2 tomorrow: an agent that books with the first-heard slots after a correction. Only confirm what changes the booking; reading back every slot makes the call long, which Session 1's 12-second rule warns against.</p></aside>
 </section>
 
 <section class="slide" data-label="Six calls" id="six-calls" data-lo="LO3">
@@ -354,7 +354,7 @@ def hold(text_before):
     <tr class="hl"><td>Confirm, then book</td><td class="num">6/6</td><td class="num">0</td><td class="num">2 to 4</td></tr>
   </table>
   <p class="small mt">The cost is one turn per call. The wrong bookings were K2 (the 14th for the 11th) and K5 (six people for five).</p>
-  <aside class="notes"><p>Six calls prove the policy works on these scripts, not that it is safe in general; Lab 4.2 runs twenty simulated callers who change their minds and correct themselves. Grading is from the store, not from what Rahhal said: a call passes when exactly one booking exists and matches the intended slots.</p></aside>
+  <aside class="notes"><p>Six calls prove the policy works on these scripts, not that it is safe in general; Lab 4.2 runs twenty simulated callers who change their minds and correct themselves. Grading is from the store, not from what the booking line said: a call passes when exactly one booking exists and matches the intended slots.</p></aside>
 </section>
 
 <section class="slide" data-label="Tool latency" id="tool-latency" data-lo="LO3">
@@ -365,7 +365,7 @@ def hold(text_before):
     <div class="stat"><div class="big">2,135 ms</div><div class="lbl">the booking turn, silent until the tool returns</div></div>
     <div class="stat"><div class="big">1,235 ms</div><div class="lbl">the booking turn with a filler line</div></div>
   </div>
-  <aside class="notes"><p>Modelled clock from rahhal.py: the stage constants plus a small seeded variation, and 900 ms for book_visit. The filler is spoken at the normal time; the result follows when the tool returns. Note that the ordinary turn itself is a little over 1,200 ms on this clock: the endpoint work of Session 3 is what brings it under.</p></aside>
+  <aside class="notes"><p>Modelled clock from booking_line.py: the stage constants plus a small seeded variation, and 900 ms for book_visit. The filler is spoken at the normal time; the result follows when the tool returns. Note that the ordinary turn itself is a little over 1,200 ms on this clock: the endpoint work of Session 3 is what brings it under.</p></aside>
 </section>
 
 <section class="slide" data-label="Honest filler" id="honest-filler" data-lo="LO3">
@@ -383,7 +383,7 @@ def hold(text_before):
   <div class="kicker">Checkpoint</div>
   <h2>Where does the confirmation go?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Rahhal has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?</p>
+    <p class="lead">The booking line has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?</p>
     <div class="opts">
       <div class="opt" data-why="Believes a confirmation after the write can undo it as cheaply as before">Book, then read the booking back and cancel it if the caller objects</div>
       <div class="opt" data-why="Thinks the tool's argument checks catch a wrong but valid value">Book at once: the tool refuses invalid party sizes</div>
@@ -416,7 +416,7 @@ def hold(text_before):
   <h2>Evaluating and choosing: test sets, simulated callers, cost and consent</h2>
   <ul class="bullets">
     <li>Keep today's artifacts: the latency trace and the threshold sweep feed the decision record.</li>
-    <li>Think of one caller who would break Rahhal: the simulated callers of Lab 4.2 are built from such cards.</li>
+    <li>Think of one caller who would break the booking line: the simulated callers of Lab 4.2 are built from such cards.</li>
     <li>Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.</li>
   </ul>
   <aside class="notes"><p>Lab 4.2 tests a version of this agent with a planted bug from today's takeaway: it books with the slots first heard after a correction. Do not tell the room which bug; the simulated callers should find it. The Deepfakes Guidelines are the SDAIA guidelines listed in the course sources.</p></aside>

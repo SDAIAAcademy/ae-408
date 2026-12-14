@@ -9,7 +9,7 @@
   <div class="kicker">Review of Day 3</div>
   <h2>What did the booking turn cost?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. Rahhal says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?</p>
+    <p class="lead">An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. The booking line says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?</p>
     <div class="opts">
       <div class="opt" data-ok>At about the time of an ordinary turn; the result follows when the tool returns</div>
       <div class="opt" data-why="Adds the tool time even though the filler is spoken before the tool returns">At about 2,100 ms, after the tool returns</div>
@@ -33,7 +33,7 @@
     <div class="stat"><div class="big">3 / 17</div><div class="lbl">seeded failures from the failure log</div></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> Day 2 showed southern callers worse served; a test set with four of them cannot tell whether a fix helped.</div>
-  <aside class="notes"><p>The pool in data/test_pool.csv is synthetic labels over 240 items: 158 call recordings and 82 photos, with 8 southern and 7 Egyptian callers in total. The random draw uses a fixed seed, so every participant sees the same four. The sign-off question is not "how good is Rahhal on average" but "is it good enough for each group of callers and each task".</p></aside>
+  <aside class="notes"><p>The pool in data/test_pool.csv is synthetic labels over 240 items: 158 call recordings and 82 photos, with 8 southern and 7 Egyptian callers in total. The random draw uses a fixed seed, so every participant sees the same four. The sign-off question is not "how good is the booking line on average" but "is it good enough for each group of callers and each task".</p></aside>
 </section>
 
 <section class="slide" data-label="Targets" id="targets-first" data-lo="LO5">
@@ -44,7 +44,7 @@
     <tr><th>Column</th><th>Target in the 60</th><th>Why</th></tr>
     <tr><td>Modality</td><td>exactly 40 audio, 20 image</td><td>both services signed off together</td></tr>
     <tr><td>Dialect</td><td>at least 5 of each of six</td><td>the error-rate report by dialect</td></tr>
-    <tr><td>Channel</td><td>at least 15 telephone</td><td>Rahhal is a phone line</td></tr>
+    <tr><td>Channel</td><td>at least 15 telephone</td><td>The booking line is a phone line</td></tr>
     <tr><td>Code-switched</td><td>at least 6</td><td>English words in Arabic calls</td></tr>
     <tr><td>Seeded failures</td><td>at least 10</td><td>every mode of the failure log tested</td></tr>
     <tr><td>Task</td><td>6 per audio task, 4 per image task</td><td>every task the services perform</td></tr>
@@ -145,7 +145,7 @@
  "change_to": null}</code></pre>
     <div class="stack">
       <div class="card c-teal flat"><h4>Six behaviours</h4><p class="small mb0">cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind.</p></div>
-      <div class="card c-coral flat"><h4>Through the recogniser</h4><p class="small mb0">Every caller turn passes through a stand-in recogniser with errors by dialect: what Rahhal hears is not what the card says.</p></div>
+      <div class="card c-coral flat"><h4>Through the recogniser</h4><p class="small mb0">Every caller turn passes through a stand-in recogniser with errors by dialect: what the booking line hears is not what the card says.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Twenty cards: seven cooperative, three each code-switching, changing their mind and interrupting, two each with long pauses and mumbling. Cards are cheap to write, so write the callers who worry you: the one who corrects a date, the one who switches language mid-sentence. The scripted callers say exactly what the card says; the stretch lets a hosted model play the caller for variety.</p></aside>
@@ -153,13 +153,13 @@
 
 <section class="slide" data-label="Grade the store" id="grade-the-store" data-lo="LO5">
   <div class="kicker">Recall · AE-303, outcome grading</div>
-  <h2>Grade the booking in the store, not what Rahhal said</h2>
+  <h2>Grade the booking in the store, not what the booking line said</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-coral"><h4>What Rahhal said</h4><p class="small mb0">"Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.</p></div>
+    <div class="card c-coral"><h4>What the booking line said</h4><p class="small mb0">"Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.</p></div>
     <div class="card c-teal"><h4>What the store holds</h4><p class="small mb0">Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.</p></div>
   </div>
   <div class="callout tip mt"><b>Reasons, not just pass or fail:</b> no booking, duplicate, wrong site, wrong date, wrong party.</div>
-  <aside class="notes"><p>Grading an agent by the state it leaves, not by its transcript, is AE-303's; recall it in one sentence. New on a voice line: the store also shows what the recogniser changed on the way. The same idea as Day 1's reference fields: compare with ground truth, not with the system's own claims. Grading from the store also catches the opposite failure, a booking Rahhal never announced. The reasons make the failure table useful to the engineer who has to fix it.</p></aside>
+  <aside class="notes"><p>Grading an agent by the state it leaves, not by its transcript, is AE-303's; recall it in one sentence. New on a voice line: the store also shows what the recogniser changed on the way. The same idea as Day 1's reference fields: compare with ground truth, not with the system's own claims. Grading from the store also catches the opposite failure, a booking the booking line never announced. The reasons make the failure table useful to the engineer who has to fix it.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="simulation-results" data-lo="LO5">
@@ -190,9 +190,9 @@
     </div>
     <div class="trace s">
       <div class="ev user"><b>heard</b>Clay Village on 2026-12-23 for 6 people</div>
-      <div class="ev model"><b>Rahhal</b>To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?</div>
+      <div class="ev model"><b>Booking line</b>To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?</div>
       <div class="ev user"><b>heard</b>no, on 2026-12-20</div>
-      <div class="ev model"><b>Rahhal</b>To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?</div>
+      <div class="ev model"><b>Booking line</b>To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?</div>
       <div class="ev user"><b>heard</b>yes book it</div>
       <div class="ev error"><b>store</b>HT-06, 2026-12-23, 6</div>
     </div>
@@ -210,14 +210,14 @@
     <li>Keep the cards as a <b>regression suite</b>, as in AE-303: every future change runs them.</li>
     <li>The same run writes the <b>per-stage latency trace</b> of the twenty calls: p90 2,086 ms.</li>
   </ul>
-  <aside class="notes"><p>The Wilson interval for 20 of 20 starts at about 0.84. The latency trace of the twenty fixed calls (62 turns, Rahhal's modelled clock, no filler line): time to first audio p50 1,214 ms and p90 2,086 ms, 25 turns within 1,200 ms; the 90th percentile is the booking turns with the 900 ms tool. This trace is the voice agent's evidence for the capstone; Day 3's filler line and endpoint work are what bring it under budget. The point for the capstone: report the simulated result with its interval and its cards, and say what the scripts do not cover (real wording, noise, callers who give up). Frameworks such as Inspect can run such suites at scale; the labs keep it in plain Python.</p></aside>
+  <aside class="notes"><p>The Wilson interval for 20 of 20 starts at about 0.84. The latency trace of the twenty fixed calls (62 turns, the booking line's modelled clock, no filler line): time to first audio p50 1,214 ms and p90 2,086 ms, 25 turns within 1,200 ms; the 90th percentile is the booking turns with the 900 ms tool. This trace is the voice agent's evidence for the capstone; Day 3's filler line and endpoint work are what bring it under budget. The point for the capstone: report the simulated result with its interval and its cards, and say what the scripts do not cover (real wording, noise, callers who give up). Frameworks such as Inspect can run such suites at scale; the labs keep it in plain Python.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Whose error is it?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A caller says the 20th; the recogniser hears the 23rd; Rahhal reads back the 23rd; the caller says "no, the 20th"; Rahhal reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?</p>
+    <p class="lead">A caller says the 20th; the recogniser hears the 23rd; the booking line reads back the 23rd; the caller says "no, the 20th"; the booking line reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?</p>
     <div class="opts">
       <div class="opt" data-why="Blames the recogniser for an error the read-back caught">A recogniser error on southern dates</div>
       <div class="opt" data-why="Assumes the caller confirmed the wrong date">A caller error: they said yes to the wrong date</div>
@@ -247,7 +247,7 @@
     <tr><td>Time to first audio, p50 / p90</td><td>980 / 1,690 ms</td><td>560 / 890 ms</td></tr>
   </table>
   <div class="callout warn mt"><b>The prices are illustrative,</b> supplied by the case study. Use your own quotes in a real decision.</div>
-  <aside class="notes"><p>data/pipelines.json. The measured results are synthetic but consistent with the rest of the course: the cascade is the Rahhal of Day 3 after streaming and the hold rule, still over budget at the 90th percentile. Do not let anyone quote these prices as a vendor's: they were chosen to make the trade visible.</p></aside>
+  <aside class="notes"><p>data/pipelines.json. The measured results are synthetic but consistent with the rest of the course: the cascade is the booking line of Day 3 after streaming and the hold rule, still over budget at the 90th percentile. Do not let anyone quote these prices as a vendor's: they were chosen to make the trade visible.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost per call" id="cost-per-call" data-lo="LO6">
@@ -361,7 +361,7 @@
     <div class="stat"><div class="big">0</div><div class="lbl">pixels changed outside the face boxes</div></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> A blur that is never tested: a box drawn in the wrong coordinates leaves the face sharp and blurs a rock.</div>
-  <aside class="notes"><p>The lab uses the reference face boxes from refs.jsonl, so it tests the blur, not face detection. In production a detector finds the faces, and its misses are the risk: the failure log should count faces missed on a sample checked by a person. Lamha's incident needs the scene, not the people in it.</p></aside>
+  <aside class="notes"><p>The lab uses the reference face boxes from refs.jsonl, so it tests the blur, not face detection. In production a detector finds the faces, and its misses are the risk: the failure log should count faces missed on a sample checked by a person. The photo-reporting service's incident needs the scene, not the people in it.</p></aside>
 </section>
 
 <section class="slide" data-label="Redaction" id="redaction" data-lo="LO6">
@@ -381,18 +381,18 @@
   <div class="kicker">Lab 4.4, step 4</div>
   <h2>The first thing every caller hears says the voice is generated</h2>
   <div class="chat">
-    <div class="msg ai good"><span class="who">Arabic, 4.5 s</span><span class="ar">مسارات التراث. أنا رحّال، مساعد آلي بصوت مولّد.</span></div>
-    <div class="msg ai good"><span class="who">English, 4.9 s</span>This is Rahhal, an automated assistant with a generated voice.</div>
+    <div class="msg ai good"><span class="who">Arabic, 4.5 s</span><span class="ar">خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.</span></div>
+    <div class="msg ai good"><span class="who">English, 5.0 s</span>This booking line is an automated assistant with a generated voice.</div>
   </div>
   <div class="callout tip mt"><b>The case study's rule:</b> first, in the caller's language, under 6 seconds, before any question about a name or a number.</div>
-  <aside class="notes"><p>The national Deepfakes Guidelines ask that synthetic content be disclosed and labelled, and that a real person's voice or likeness not be used without consent; Rahhal uses a stock generated voice, not a cloned one. The lengths are the stand-in's estimates; with a Groq key the lab measures synthesised audio. Paraphrase the guidelines in class; do not quote them as legal text.</p></aside>
+  <aside class="notes"><p>The national Deepfakes Guidelines ask that synthetic content be disclosed and labelled, and that a real person's voice or likeness not be used without consent; the booking line uses a stock generated voice, not a cloned one. The lengths are the stand-in's estimates; with a Groq key the lab measures synthesised audio. Paraphrase the guidelines in class; do not quote them as legal text.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
   <h2>Which control answers the officer?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">The data protection officer asks how Lamha avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?</p>
+    <p class="lead">The data protection officer asks how the photo-reporting service avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?</p>
     <div class="opts">
       <div class="opt" data-ok>Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days</div>
       <div class="opt" data-why="Believes a policy statement is a control without any test">The terms of use tell visitors not to photograph people</div>

@@ -7,7 +7,7 @@
 #
 # Day 4 · Session 3 (Choosing by quality, latency and cost) · 25 min.
 #
-# The director of visitor services must choose Rahhal's production design: the **cascaded** pipeline on open-weight models on one rented node, or
+# The director of visitor services must choose the booking line's production design: the **cascaded** pipeline on open-weight models on one rented node, or
 # a **hosted speech-to-speech** model billed per minute. Both were run on the same 60 test calls. You compute cost per
 # call and the break-even volume, put quality, latency and cost in one table with intervals, and write a one-page
 # decision record with a fingerprint that a reviewer re-runs to the same figures.
@@ -166,7 +166,7 @@ def fingerprint(raw, table):
 
 def record(decision, reasons, conditions):
     # BEGIN SOLUTION
-    lines = ["# Decision record: Rahhal's production pipeline", "", f"**Decision.** {decision}", "",
+    lines = ["# Decision record: the booking line's production pipeline", "", f"**Decision.** {decision}", "",
              "```\n" + D.to_string() + "\n```", "",
              f"Volume {CALLS:,} calls a month at {MINUTES} minutes; break-even {be:,.0f} calls a month. Prices are the case study's illustrative figures.",
              "", "**Reasons**", *[f"- {x}" for x in reasons], "", "**What would change it**", *[f"- {x}" for x in conditions], "",

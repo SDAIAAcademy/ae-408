@@ -7,13 +7,13 @@
 #
 # Day 4 · Session 2 (Simulated callers) · 25 min.
 #
-# The platform engineer has a release candidate of Rahhal. Before any visitor phones it, you run 20 simulated callers against it:
+# The platform engineer has a release candidate of the booking line. Before any visitor phones it, you run 20 simulated callers against it:
 # each card has a goal (site, date, party size), a language, a dialect and a behaviour (cooperative, long pauses,
 # mumbles, code-switches, interrupts, changes their mind). You grade every call **from the booking store**, not from
-# what Rahhal said, measure how much the recogniser got wrong on the way, and group the failures by behaviour.
+# what the booking line said, measure how much the recogniser got wrong on the way, and group the failures by behaviour.
 #
-# **Reference state.** `data/callers.jsonl` (20 cards), `rahhal.run_call` (plays a card against an agent through the
-# stand-in recogniser `rahhal.hear`), and the release candidate below. Nothing calls a model.
+# **Reference state.** `data/callers.jsonl` (20 cards), `booking_line.run_call` (plays a card against an agent through the
+# stand-in recogniser `booking_line.hear`), and the release candidate below. Nothing calls a model.
 #
 # **Tasks**
 # - [ ] 1 · Read the caller cards (3')
@@ -42,17 +42,17 @@ import json
 
 import pandas as pd
 
-import rahhal as R
+import booking_line as R
 import trails as U
 
 
 def release_candidate(store):
-    """Rahhal as the platform engineer handed it over: confirmation on, a booking tool with a capacity check."""
+    """The booking line as the platform engineer handed it over: confirmation on, a booking tool with a capacity check."""
     def book_visit(site_code, date, party_size, name):
         if store.booked(site_code, date) + party_size > R.CAPACITY:
             raise R.ToolError("that day is full for a group of that size")
         return store.add(site_code, date, party_size, name)
-    return R.Rahhal(book_tool=book_visit, policy="confirm_then_book", stale_confirmation=True)
+    return R.BookingLine(book_tool=book_visit, policy="confirm_then_book", stale_confirmation=True)
 
 
 CARDS = R.cards()
@@ -87,7 +87,7 @@ print(pd.crosstab(cards.dialect, cards.language).to_string())
 #
 # ✏️ **Exercise** · For each card: a fresh `R.Store()`, `agent = release_candidate(store)`, then
 # `R.run_call(card, agent)`. Keep the store and the result of every call. Print one full call, turn by turn, with what
-# the caller said, what the recogniser heard and what Rahhal answered.
+# the caller said, what the recogniser heard and what the booking line answered.
 
 # %%
 def run_all(make_agent):
@@ -123,7 +123,7 @@ for t in show["result"]["turns"]:
 # %% [markdown]
 # ## 3 · Grade from the store (7')
 #
-# What Rahhal **said** is not evidence: an agent can announce a booking it did not make, or make one it did not
+# What the booking line **said** is not evidence: an agent can announce a booking it did not make, or make one it did not
 # announce. A call passes when the store holds exactly one booking for the caller, and it matches the caller's final
 # goal (after any change of mind: `result["goal"]`).
 #
@@ -206,7 +206,7 @@ for t in fail["result"]["turns"]:
 graded.to_csv(U.artifacts("D4_2") / "graded_calls.csv", index=False)
 
 # %% [markdown]
-# 🔍 **Look at** the last read-back before each failing booking: Rahhal read the corrected date back, and the caller
+# 🔍 **Look at** the last read-back before each failing booking: the booking line read the corrected date back, and the caller
 # said yes to it, but the booking carries the date first heard. The bug is in the agent (`stale_confirmation`), not in
 # the recogniser. Now fix it and run the same twenty callers again.
 
@@ -223,7 +223,7 @@ U.check(after.passed.all(), "with the fix, every simulated caller gets the booki
 
 # %% [markdown]
 # 🔍 **Look at** the latency of the same twenty calls. Every agent keeps a per-stage trace of its turns
-# (`agent.trace`, on Rahhal's modelled clock). The table below gives each stage and the time to first audio at the
+# (`agent.trace`, on the booking line's modelled clock). The table below gives each stage and the time to first audio at the
 # median and the 90th percentile, against the budget of 1,200 ms. With the gradings above, this trace is the voice
 # agent's evidence in the capstone.
 
@@ -253,7 +253,7 @@ U.check(trace.caller_id.nunique() == len(CARDS), "a per-stage trace for every si
 #
 # The scripted callers say exactly what their card says. A language model playing the caller varies its wording and
 # finds paths the script never takes. With `HT_PROVIDER=hosted` and a key, write a caller prompt from a card and let
-# a free hosted model reply to Rahhal for up to eight turns; grade from the store as before.
+# a free hosted model reply to the booking line for up to eight turns; grade from the store as before.
 
 # %%
 # BEGIN SOLUTION
@@ -275,7 +275,7 @@ else:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why grade from the store rather than from Rahhal's last line?
+# 1. Why grade from the store rather than from the booking line's last line?
 # 2. Which behaviour failed, and was the recogniser to blame?
 # 3. The fix passes 20 of 20. What does that not prove?
 #

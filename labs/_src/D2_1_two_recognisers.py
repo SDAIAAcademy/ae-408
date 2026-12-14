@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 1 (From waveform to text) · 25 min.
 #
-# The director of visitor services has to choose the recogniser behind Rahhal. You run two open-weight Whisper-family recognisers on 50
+# The director of visitor services has to choose the recogniser behind the booking line. You run two open-weight Whisper-family recognisers on 50
 # booking clips (or replay their recorded transcripts), write word error rate from your own alignment, check it
 # against jiwer, and see why a corpus figure and an average of clip figures disagree.
 #

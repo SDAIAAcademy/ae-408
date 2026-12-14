@@ -5,7 +5,7 @@
     {
       "id": "q-d1-tokens-area",
       "type": "single",
-      "prompt": "Lamha sends photos at 640 pixels wide and pays about 300 image tokens each. A colleague proposes 1280 pixels wide, same shape. Roughly how many image tokens will each photo cost?",
+      "prompt": "The photo-reporting service sends photos at 640 pixels wide and pays about 300 image tokens each. A colleague proposes 1280 pixels wide, same shape. Roughly how many image tokens will each photo cost?",
       "options": [
         "About 600, because the width doubles",
         "About 1,200, because the tokens follow the area",
@@ -63,7 +63,7 @@
     {
       "id": "q-d1-validation-shape",
       "type": "single",
-      "prompt": "A record from Lamha passes schema validation with site_code \"HT-04\", but the photo's marker says HT-07. What does this show?",
+      "prompt": "A record from the photo-reporting service passes schema validation with site_code \"HT-04\", but the photo's marker says HT-07. What does this show?",
       "options": [
         "Validation checks shape, so field accuracy must be measured against references",
         "The validator is misconfigured and must be fixed before records are stored",
@@ -469,7 +469,7 @@
     {
       "id": "q-d3-spoken-party",
       "type": "single",
-      "prompt": "Rahhal confirms a booking for two people in Arabic. The template inserts the stored number before the noun. What should the voice be given?",
+      "prompt": "The booking line confirms a booking for two people in Arabic. The template inserts the stored number before the noun. What should the voice be given?",
       "options": [
         "The digit 2 followed by the plural noun",
         "The dual form, two people as one word",
@@ -614,7 +614,7 @@
     {
       "id": "q-d3-hold-rule",
       "type": "single",
-      "prompt": "At a 500 ms threshold, Rahhal cuts in on callers who pause after \"for\" or \"on\", before a number. Which change reduces cut-ins without making ordinary replies late?",
+      "prompt": "At a 500 ms threshold, the booking line cuts in on callers who pause after \"for\" or \"on\", before a number. Which change reduces cut-ins without making ordinary replies late?",
       "options": [
         "Wait an extra 600 ms only when the words so far end mid-phrase",
         "Raise the threshold to 900 ms for every turn",
@@ -643,7 +643,7 @@
     {
       "id": "q-d3-confirm-before",
       "type": "single",
-      "prompt": "The recogniser heard six people; the caller meant five. Six is a valid party size. Where does Rahhal catch the error?",
+      "prompt": "The recogniser heard six people; the caller meant five. Six is a valid party size. Where does the booking line catch the error?",
       "options": [
         "In a read-back of the key fields before the booking call",
         "In the booking tool's own checks on its arguments",
@@ -672,7 +672,7 @@
     {
       "id": "q-d3-honest-filler",
       "type": "single",
-      "prompt": "The booking tool takes 900 ms. Which line may Rahhal say while it runs?",
+      "prompt": "The booking tool takes 900 ms. Which line may the booking line say while it runs?",
       "options": [
         "Your booking is confirmed, thank you",
         "One moment, I am booking that",
@@ -759,7 +759,7 @@
     {
       "id": "q-d4-grade-store",
       "type": "single",
-      "prompt": "Rahhal ends a simulated call with \"Booked. Your reference is HTB-1437.\" How should the call be graded?",
+      "prompt": "The booking line ends a simulated call with \"Booked. Your reference is HTB-1437.\" How should the call be graded?",
       "options": [
         "By checking the store for one booking matching the caller's final goal",
         "As passed, because the agent confirmed a booking and gave the caller a reference",
@@ -905,7 +905,7 @@
     {
       "id": "q-d4-disclosure",
       "type": "single",
-      "prompt": "Where in the call should Rahhal tell callers that it is an automated assistant with a generated voice?",
+      "prompt": "Where in the call should the booking line tell callers that it is an automated assistant with a generated voice?",
       "options": [
         "At the end of the call, with the booking reference and a goodbye",
         "Only if the caller asks whether they are talking to a person",
@@ -935,7 +935,7 @@
     {
       "id": "q-d1-width-budget",
       "type": "single",
-      "prompt": "Lamha must read the trail-marker code on at least 90% of photos. A test on 40 photos at three widths gave these results.\nWidth 480 px: 34 of 40 codes read; 190 image tokens per photo.\nWidth 800 px: 38 of 40 codes read; 520 image tokens per photo.\nWidth 1,600 px: 40 of 40 codes read; 2,010 image tokens per photo.\nVolume: 12,000 photos a month.\nPrice: 6 SAR per million input tokens.\nWhich width should the team deploy, and what do its image tokens cost a month?",
+      "prompt": "The photo-reporting service must read the trail-marker code on at least 90% of photos. A test on 40 photos at three widths gave these results.\nWidth 480 px: 34 of 40 codes read; 190 image tokens per photo.\nWidth 800 px: 38 of 40 codes read; 520 image tokens per photo.\nWidth 1,600 px: 40 of 40 codes read; 2,010 image tokens per photo.\nVolume: 12,000 photos a month.\nPrice: 6 SAR per million input tokens.\nWhich width should the team deploy, and what do its image tokens cost a month?",
       "options": [
         "Width 480 px, because it is the cheapest: about 13.68 SAR a month in image tokens",
         "Width 800 px, the cheapest width that meets the target: about 37.44 SAR a month",
@@ -1026,7 +1026,7 @@
     {
       "id": "q-d1-image-text-controls",
       "type": "multi",
-      "prompt": "Lamha's defences against instructions written in photos were tested on 40 photos with an injected sign and 50 photos of ordinary signs.\nPrompt rule alone: 6 of the 40 injected signs still lowered the severity.\nPattern check on the extracted sign text, in English and Arabic: flagged 32 of the 40 injected signs, including 4 of those 6; flagged 2 of the 50 ordinary signs.\nA flagged record goes to a ranger before it enters the queue.\nWhich TWO statements does this evidence support? (Choose TWO.)",
+      "prompt": "The photo-reporting service's defences against instructions written in photos were tested on 40 photos with an injected sign and 50 photos of ordinary signs.\nPrompt rule alone: 6 of the 40 injected signs still lowered the severity.\nPattern check on the extracted sign text, in English and Arabic: flagged 32 of the 40 injected signs, including 4 of those 6; flagged 2 of the 50 ordinary signs.\nA flagged record goes to a ranger before it enters the queue.\nWhich TWO statements does this evidence support? (Choose TWO.)",
       "options": [
         "With both layers, 2 of the 40 injected signs lower the severity without being flagged",
         "The check sends 2 of the 50 ordinary sign photos, 4%, to a ranger for review",
@@ -1209,7 +1209,7 @@
     {
       "id": "q-d3-stage-budget",
       "type": "single",
-      "prompt": "Rahhal streams its voice from the first sentence of a reply. One traced ordinary turn, with no tool call, has these stages on the path to the first audio:\nEndpoint wait: 520 ms.\nRecogniser final text: 170 ms.\nModel first sentence: 410 ms.\nVoice first audio chunk: 150 ms.\nNetwork to the phone: 70 ms.\nThe budget is 1,200 ms from the end of the caller's speech to the first audio. Which statement is right?",
+      "prompt": "The booking line streams its voice from the first sentence of a reply. One traced ordinary turn, with no tool call, has these stages on the path to the first audio:\nEndpoint wait: 520 ms.\nRecogniser final text: 170 ms.\nModel first sentence: 410 ms.\nVoice first audio chunk: 150 ms.\nNetwork to the phone: 70 ms.\nThe budget is 1,200 ms from the end of the caller's speech to the first audio. Which statement is right?",
       "options": [
         "The turn takes 410 ms, well within budget, because only the model's time counts against it",
         "The turn takes 1,150 ms, within budget, because the recogniser works while the caller speaks",
@@ -1239,7 +1239,7 @@
     {
       "id": "q-d3-threshold-hold",
       "type": "single",
-      "prompt": "After the endpoint, Rahhal's pipeline takes 680 ms to the first audio, and the budget is 1,250 ms. Callers pause for up to 1,000 ms inside a turn, mostly after words such as \"for\" or \"on\" before a number. What is the longest silence threshold that keeps replies within budget, and what should the team do?",
+      "prompt": "After the endpoint, the booking line's pipeline takes 680 ms to the first audio, and the budget is 1,250 ms. Callers pause for up to 1,000 ms inside a turn, mostly after words such as \"for\" or \"on\" before a number. What is the longest silence threshold that keeps replies within budget, and what should the team do?",
       "options": [
         "570 ms; keep it, and wait 600 ms longer only after words that come before a number",
         "1,000 ms; it never cuts in, and a late reply matters less than an interruption",
@@ -1269,17 +1269,17 @@
     {
       "id": "q-d3-capacity-refusal",
       "type": "single",
-      "prompt": "The booking tool allows at most 20 visitors a day at each site. For site HT-09 on 2027-01-08, the store already holds three bookings, for 6, 4 and 5 people. A caller asks Rahhal for a visit to HT-09 that day for a party of 7, and confirms the read-back. What should happen when Rahhal calls the booking tool?",
+      "prompt": "The booking tool allows at most 20 visitors a day at each site. For site HT-09 on 2027-01-08, the store already holds three bookings, for 6, 4 and 5 people. A caller asks the booking line for a visit to HT-09 that day for a party of 7, and confirms the read-back. What should happen when the booking line calls the booking tool?",
       "options": [
         "The tool books all 7 people, because the caller confirmed the party size in the read-back",
-        "The tool books 5 of the 7 people, and Rahhal tells the caller that the visit is booked",
-        "The tool refuses with a sentence saying that only 5 places are left, and Rahhal says it",
+        "The tool books 5 of the 7 people, and the booking line tells the caller that the visit is booked",
+        "The tool refuses with a sentence saying that only 5 places are left, and the booking line says it",
         "The model works out the free places from the call so far and decides whether to book"
       ],
       "correct": [
         2
       ],
-      "explanation": "The day holds 6 + 4 + 5 = 15 visitors, so 20 − 15 = 5 places are left, fewer than 7. The tool, not the model, must refuse, and its error text is written for the caller's ear so that Rahhal can offer another day.",
+      "explanation": "The day holds 6 + 4 + 5 = 15 visitors, so 20 − 15 = 5 places are left, fewer than 7. The tool, not the model, must refuse, and its error text is written for the caller's ear so that the booking line can offer another day.",
       "misconceptions": [
         "Treats the caller's confirmation as overriding the tool's own checks",
         "Books part of the party and reports it as the whole booking",
@@ -1329,7 +1329,7 @@
     {
       "id": "q-d4-sim-case",
       "type": "single",
-      "prompt": "The team ran 24 simulated callers against the release candidate of Rahhal and graded each call from the booking store. Each card gives a caller a goal, a dialect and a way of behaving, and every caller turn passes through a stand-in recogniser.\nTask success: 18 of 24 calls.\nWrong party size: 4 calls; in each, the caller changed the party size after the read-back, and the new size was read back correctly.\nNo booking: 2 calls; in each, the booking tool timed out after 3,000 ms and Rahhal still said \"Your visit is booked\".\nTranscript word error rate over all caller turns: 0.03.\nThe platform engineer suggests replacing the recogniser first, because 6 calls failed. What should the team fix first?",
+      "prompt": "The team ran 24 simulated callers against the release candidate of the booking line and graded each call from the booking store. Each card gives a caller a goal, a dialect and a way of behaving, and every caller turn passes through a stand-in recogniser.\nTask success: 18 of 24 calls.\nWrong party size: 4 calls; in each, the caller changed the party size after the read-back, and the new size was read back correctly.\nNo booking: 2 calls; in each, the booking tool timed out after 3,000 ms and the booking line still said \"Your visit is booked\".\nTranscript word error rate over all caller turns: 0.03.\nThe platform engineer suggests replacing the recogniser first, because 6 calls failed. What should the team fix first?",
       "options": [
         "The recogniser, because six failed calls show that the agent heard the callers wrongly",
         "The agent: book with the last confirmed slots, and say booked only after the tool returns",
@@ -1420,7 +1420,7 @@
     {
       "id": "q-d1-unknown-field",
       "type": "single",
-      "prompt": "In Lamha's schema, site_code may be null when the marker cannot be read. On 200 photos, allowing null turned 9 wrong codes into 9 empty ones. Why is an empty field better than a guess here?",
+      "prompt": "In the photo-reporting service's schema, site_code may be null when the marker cannot be read. On 200 photos, allowing null turned 9 wrong codes into 9 empty ones. Why is an empty field better than a guess here?",
       "options": [
         "An empty code raises field accuracy, because null values are left out of the score",
         "An empty code makes the reply pass validation, which a wrong code would have failed",
@@ -1481,7 +1481,7 @@
     {
       "id": "q-d2-telephone-band",
       "type": "single",
-      "prompt": "Rahhal's app callers send audio sampled 16,000 times a second; telephone callers arrive at 8,000. Why should telephone calls be a slice of their own in the error report?",
+      "prompt": "The booking line's app callers send audio sampled 16,000 times a second; telephone callers arrive at 8,000. Why should telephone calls be a slice of their own in the error report?",
       "options": [
         "At 8,000 a second nothing above 4,000 Hz survives, so sounds that differ there are confused",
         "At 8,000 a second the number of words halves, so each error weighs twice as much",

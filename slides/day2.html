@@ -9,7 +9,7 @@
   <div class="kicker">Review of Day 1</div>
   <h2>Which failure is this?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">On a photo of an empty trail, Lamha returns a box labelled litter with high confidence. The reference has no litter. What do you log?</p>
+    <p class="lead">On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log?</p>
     <div class="opts">
       <div class="opt" data-why="Confuses a misplaced box with an object that is absent">A localisation error: the box missed the litter</div>
       <div class="opt" data-why="Blames resolution for a failure that does not depend on reading small details">A resolution problem: the photo was sent too small</div>
@@ -37,7 +37,7 @@
     <div class="step c-coral"><b>4 · Text</b>a decoder writes tokens, or a classifier labels each frame</div>
   </div>
   <div class="callout note mt"><b>Telephone audio</b> loses the upper half of the band. Sounds that differ there are the first to be confused.</div>
-  <aside class="notes"><p>Keep the signal processing brief: participants need to know that the model sees a spectrogram, that sample rate limits the bands it can see, and that 8 kHz telephone audio has nothing above 4 kHz. That is why Rahhal's telephone callers will be a slice of their own in Session 3.</p></aside>
+  <aside class="notes"><p>Keep the signal processing brief: participants need to know that the model sees a spectrogram, that sample rate limits the bands it can see, and that 8 kHz telephone audio has nothing above 4 kHz. That is why the booking line's telephone callers will be a slice of their own in Session 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Two families" id="recogniser-families" data-lo="LO2">
@@ -327,7 +327,7 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
     <div class="card c-teal flat"><h4>Voice activity detection</h4><p class="small mb0">Energy above a noise floor in the labs; a small neural detector (Silero VAD) in production.</p></div>
     <div class="card c-purple flat"><h4>Diarisation</h4><p class="small mb0">Who spoke when (pyannote.audio), for a call with two people on the caller's side.</p></div>
   </div>
-  <aside class="notes"><p>The labs use an energy detector written in numpy because the house rule forbids downloading model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: Rahhal's calls are one caller and one agent.</p></aside>
+  <aside class="notes"><p>The labs use an energy detector written in numpy because the house rule forbids downloading model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: the booking line's calls are one caller and one agent.</p></aside>
 </section>
 
 <section class="slide" data-label="Energy" id="energy-detector" data-lo="LO2">
