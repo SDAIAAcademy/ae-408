@@ -73,22 +73,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | One question, three resolutions | [`D1_1_resolution_tokens.ipynb`](labs/D1_1_resolution_tokens.ipynb) |
-| 1.2 | Day 1 · Session 2 | Validated incident fields | [`D1_2_incident_fields.ipynb`](labs/D1_2_incident_fields.ipynb) |
-| 1.3 | Day 1 · Session 3 | Boxes and invented objects | [`D1_3_grounding_boxes.ipynb`](labs/D1_3_grounding_boxes.ipynb) |
-| 1.4 | Day 1 · Session 4 | Signage and an injected instruction | [`D1_4_signage_injection.ipynb`](labs/D1_4_signage_injection.ipynb) |
-| 2.1 | Day 2 · Session 1 | Two recognisers, 50 clips | [`D2_1_two_recognisers.ipynb`](labs/D2_1_two_recognisers.ipynb) |
-| 2.2 | Day 2 · Session 2 | Rules before rates | [`D2_2_normalisation.ipynb`](labs/D2_2_normalisation.ipynb) |
-| 2.3 | Day 2 · Session 3 | Slices with intervals | [`D2_3_dialect_slices.ipynb`](labs/D2_3_dialect_slices.ipynb) |
-| 2.4 | Day 2 · Session 4 | Text on silence | [`D2_4_streaming_silence.ipynb`](labs/D2_4_streaming_silence.ipynb) |
-| 3.1 | Day 3 · Session 1 | Read-back that callers understand | [`D3_1_readback.ipynb`](labs/D3_1_readback.ipynb) |
-| 3.2 | Day 3 · Session 2 | Where the time goes | [`D3_2_latency_trace.ipynb`](labs/D3_2_latency_trace.ipynb) |
-| 3.3 | Day 3 · Session 3 | Tune the end of a turn | [`D3_3_end_of_turn.ipynb`](labs/D3_3_end_of_turn.ipynb) |
-| 3.4 | Day 3 · Session 4 | A confirmed booking tool | [`D3_4_booking_tool.ipynb`](labs/D3_4_booking_tool.ipynb) |
-| 4.1 | Day 4 · Session 1 | Sixty items with coverage | [`D4_1_test_set.ipynb`](labs/D4_1_test_set.ipynb) |
-| 4.2 | Day 4 · Session 2 | Twenty simulated calls | [`D4_2_simulated_callers.ipynb`](labs/D4_2_simulated_callers.ipynb) |
-| 4.3 | Day 4 · Session 3 | The decision record | [`D4_3_decision_record.ipynb`](labs/D4_3_decision_record.ipynb) |
-| 4.4 | Day 4 · Session 4 | The data-handling note | [`D4_4_consent_note.ipynb`](labs/D4_4_consent_note.ipynb) |
+| 1.1 | Day 1 · Session 1 | One question, three resolutions | [`D1_1_resolution_tokens.ipynb`](labs/D1_1_resolution_tokens.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb) |
+| 1.2 | Day 1 · Session 2 | Validated incident fields | [`D1_2_incident_fields.ipynb`](labs/D1_2_incident_fields.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb) |
+| 1.3 | Day 1 · Session 3 | Boxes and invented objects | [`D1_3_grounding_boxes.ipynb`](labs/D1_3_grounding_boxes.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb) |
+| 1.4 | Day 1 · Session 4 | Signage and an injected instruction | [`D1_4_signage_injection.ipynb`](labs/D1_4_signage_injection.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb) |
+| 2.1 | Day 2 · Session 1 | Two recognisers, 50 clips | [`D2_1_two_recognisers.ipynb`](labs/D2_1_two_recognisers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb) |
+| 2.2 | Day 2 · Session 2 | Rules before rates | [`D2_2_normalisation.ipynb`](labs/D2_2_normalisation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb) |
+| 2.3 | Day 2 · Session 3 | Slices with intervals | [`D2_3_dialect_slices.ipynb`](labs/D2_3_dialect_slices.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb) |
+| 2.4 | Day 2 · Session 4 | Text on silence | [`D2_4_streaming_silence.ipynb`](labs/D2_4_streaming_silence.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb) |
+| 3.1 | Day 3 · Session 1 | Read-back that callers understand | [`D3_1_readback.ipynb`](labs/D3_1_readback.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb) |
+| 3.2 | Day 3 · Session 2 | Where the time goes | [`D3_2_latency_trace.ipynb`](labs/D3_2_latency_trace.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb) |
+| 3.3 | Day 3 · Session 3 | Tune the end of a turn | [`D3_3_end_of_turn.ipynb`](labs/D3_3_end_of_turn.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb) |
+| 3.4 | Day 3 · Session 4 | A confirmed booking tool | [`D3_4_booking_tool.ipynb`](labs/D3_4_booking_tool.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb) |
+| 4.1 | Day 4 · Session 1 | Sixty items with coverage | [`D4_1_test_set.ipynb`](labs/D4_1_test_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb) |
+| 4.2 | Day 4 · Session 2 | Twenty simulated calls | [`D4_2_simulated_callers.ipynb`](labs/D4_2_simulated_callers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb) |
+| 4.3 | Day 4 · Session 3 | The decision record | [`D4_3_decision_record.ipynb`](labs/D4_3_decision_record.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb) |
+| 4.4 | Day 4 · Session 4 | The data-handling note | [`D4_4_consent_note.ipynb`](labs/D4_4_consent_note.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
