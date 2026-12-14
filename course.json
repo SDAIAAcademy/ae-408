@@ -7,7 +7,7 @@
   "lang": "en",
   "title": {
     "en": "Multimodal and Speech Systems Engineering",
-    "ar": "هندسة الأنظمة متعددة الوسائط وأنظمة الكلام"
+    "ar": "هندسة الأنظمة متعددة الصيغ وأنظمة الكلام"
   },
   "tagline": "Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost",
   "description": "Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.",
