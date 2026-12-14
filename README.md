@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Multimodal and Speech Systems Engineering
 
-هندسة الأنظمة متعددة الوسائط وأنظمة الكلام
+هندسة الأنظمة متعددة الصيغ وأنظمة الكلام
 
 AI Engineering Track · SDAIA Academy · AE-408 · Level 400
 
