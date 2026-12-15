@@ -195,7 +195,7 @@ print("better recogniser under each set:", {s: U.ASR_MODELS[r] for s, r in bette
 U.check(better["none"] != better["full"], "the ranking changes between raw text and full normalisation")
 
 # %% [markdown]
-# 🔍 **Look at** the order: the rules that remove spelling variation (digits, diacritics, hamza on alef) carry most of B's
+# 🔍 **Look at** the order: the rules that remove spelling variation (diacritics, hamza on alef, final ى) carry most of B's
 # "errors". None of them is something a caller hears. A report that does not state its rules cannot be compared with
 # anyone else's.
 
@@ -256,7 +256,7 @@ print([sorted(v) for v in seen.values() if len(v) > 1])
 # <details><summary>Answers</summary>
 #
 # 1. A on raw text (0.213 against 0.517 on the full set); B under the full rules (0.089 against 0.160).
-# 2. Read the `cut` column; on the full set it is the diacritics rule, followed by digits and alef.
+# 2. Read the `cut` column; on the full set it is the diacritics rule (0.186), followed by alef (0.083) and alef maqsura (0.059); digits cut least (0.025).
 # 3. Merging ى and ي can hide the difference between على (on) and علي (Ali): for names, keep it in a second score.
 # </details>
 #
