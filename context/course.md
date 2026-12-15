@@ -188,7 +188,7 @@ Lab 1.1 · 25 min
 
 Ask for the trail-marker code on 20 photos at three resolutions, and measure tokens, latency and accuracy to choose the cheapest resolution that meets the target.
 
-[D1_1_resolution_tokens.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
 
 - [ ] Load the photos, the question and the reference codes (4 min)
 - [ ] Send each photo at three resolutions; record tokens and latency (7 min)
@@ -304,7 +304,7 @@ Lab 1.2 · 25 min
 
 Extract validated incident fields from 30 photos with an open-weight and a hosted model, repair invalid replies once, and compare field accuracy per model and per field.
 
-[D1_2_incident_fields.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
 
 - [ ] The incident schema with enums and validators (6 min)
 - [ ] Extract from 30 photos with two models, one repair each (8 min)
@@ -427,7 +427,7 @@ Lab 1.3 · 25 min
 
 Score returned boxes against reference boxes with intersection over union, and flag answers about objects that are not in the photo.
 
-[D1_3_grounding_boxes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
 
 - [ ] Intersection over union for two boxes (6 min)
 - [ ] Match boxes and report precision and recall at 0.5 (7 min)
@@ -522,7 +522,7 @@ Lab 1.4 · 25 min
 
 Read twelve Arabic signs, compute character error rate, and test two photos that carry an injected instruction before and after a mitigation.
 
-[D1_4_signage_injection.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
 
 - [ ] Read twelve signs and compute character error rate (8 min)
 - [ ] Error rate by text size: where reading fails (5 min)
@@ -662,7 +662,7 @@ Lab 2.1 · 25 min
 
 Run two open-weight recognisers on 50 clips (or replay their recorded transcripts) and compute word error rates with your own alignment and with jiwer.
 
-[D2_1_two_recognisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 
 - [ ] Load the clips and their references (4 min)
 - [ ] Transcribe with two recognisers, or replay (6 min)
@@ -768,7 +768,7 @@ Lab 2.2 · 25 min
 
 Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.
 
-[D2_2_normalisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 
 - [ ] Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4 min)
 - [ ] Recompute error rates under three rule sets (7 min)
@@ -863,7 +863,7 @@ Lab 2.3 · 25 min
 
 Slice error rates by dialect, channel and code-switched speech, add bootstrap intervals and flag the slices that are worse than the whole set.
 
-[D2_3_dialect_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
 
 - [ ] Error rate per dialect, channel and code-switching (7 min)
 - [ ] A clip-level bootstrap interval per slice (10 min)
@@ -965,7 +965,7 @@ Lab 2.4 · 25 min
 
 Stream a synthetic call through voice activity detection to a recogniser and catch the text it produces on silent segments.
 
-[D2_4_streaming_silence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
 
 - [ ] An energy detector over 20 ms frames (8 min)
 - [ ] Stream speech segments and time the partial results (6 min)
@@ -1097,7 +1097,7 @@ Lab 3.1 · 25 min
 
 Turn booking confirmations into spoken Arabic and English, synthesise them, and score a short listening test on names, numbers and dates.
 
-[D3_1_readback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
 
 - [ ] Spoken forms of dates, numbers and codes in two languages (10 min)
 - [ ] Chunk the booking code for the ear (4 min)
@@ -1205,7 +1205,7 @@ Lab 3.2 · 25 min
 
 Trace per-stage latency of a cascaded agent over 20 turns and compare time to first audio with provided traces of a speech-to-speech session.
 
-[D3_2_latency_trace.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
 
 - [ ] Read the traces into stages (5 min)
 - [ ] Per-stage time and time to first audio, median and 90th percentile (8 min)
@@ -1292,7 +1292,7 @@ Lab 3.3 · 25 min
 
 Tune end-of-turn detection on scripted calls and count false cut-ins and missed turns for each threshold.
 
-[D3_3_end_of_turn.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
 
 - [ ] Replay the scripted calls frame by frame (5 min)
 - [ ] An end-of-turn rule on silence (7 min)
@@ -1397,7 +1397,7 @@ Lab 3.4 · 25 min
 
 Add a booking tool to a provided agent that confirms the key fields aloud before it books, and measure the latency it adds.
 
-[D3_4_booking_tool.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
 
 - [ ] The booking tool and its argument checks (5 min)
 - [ ] Confirm site, date and party size aloud before the call (8 min)
@@ -1552,7 +1552,7 @@ Lab 4.1 · 25 min
 
 Build a 60-item test set across image, audio and dialects from a pool of candidates, with a coverage table and its gaps.
 
-[D4_1_test_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
 
 - [ ] Read the pool of 240 candidates (4 min)
 - [ ] Write the coverage targets (6 min)
@@ -1653,7 +1653,7 @@ Lab 4.2 · 25 min
 
 Run 20 simulated calls against a provided agent and grade task success from the booking store and transcript errors from the recogniser.
 
-[D4_2_simulated_callers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
 
 - [ ] Read the 20 caller cards (3 min)
 - [ ] Run the calls against the agent (8 min)
@@ -1757,7 +1757,7 @@ Lab 4.3 · 25 min
 
 Compare open-weight and hosted pipelines on provided measurements, compute cost per call and draft a decision record that re-runs to the same figures.
 
-[D4_3_decision_record.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
 
 - [ ] Load the measurements of two pipelines (4 min)
 - [ ] Cost per call and the break-even volume (7 min)
@@ -1836,7 +1836,7 @@ Lab 4.4 · 25 min
 
 Write the data-handling note for recordings and photos and the synthetic-voice disclosure callers hear, with tests for blurring, redaction and disclosure timing.
 
-[D4_4_consent_note.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
 
 - [ ] Inventory and classification of what the service keeps (6 min)
 - [ ] Blur faces in photos and check (7 min)

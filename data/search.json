@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T07:33:56Z",
     "version": "2027.2.0",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "One question, three resolutions",
-      "text": "Lab 1.1 · 25 min One question, three resolutions Ask for the trail-marker code on 20 photos at three resolutions, and measure tokens, latency and accuracy to choose the cheapest resolution that meets the target. D1_1_resolution_tokens.ipynb Load the photos, the question and the reference codes 4 min Send each photo at three resolutions; record tokens and latency 7 min Score the answers against the reference codes 7 min One table and the cheapest resolution that reaches 90% 7 min ✱ Stretch: Crop the marker region and ask again at the lowest resolution",
+      "text": "Lab 1.1 · 25 min One question, three resolutions Ask for the trail-marker code on 20 photos at three resolutions, and measure tokens, latency and accuracy to choose the cheapest resolution that meets the target. Open in Colab Load the photos, the question and the reference codes 4 min Send each photo at three resolutions; record tokens and latency 7 min Score the answers against the reference codes 7 min One table and the cheapest resolution that reaches 90% 7 min ✱ Stretch: Crop the marker region and ask again at the lowest resolution",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "Validated incident fields",
-      "text": "Lab 1.2 · 25 min Validated incident fields Extract validated incident fields from 30 photos with an open-weight and a hosted model, repair invalid replies once, and compare field accuracy per model and per field. D1_2_incident_fields.ipynb The incident schema with enums and validators 6 min Extract from 30 photos with two models, one repair each 8 min Field accuracy per model and per field 6 min Cost and latency per photo 5 min ✱ Stretch: Let the schema say \"unknown\" and count how many guesses it removes",
+      "text": "Lab 1.2 · 25 min Validated incident fields Extract validated incident fields from 30 photos with an open-weight and a hosted model, repair invalid replies once, and compare field accuracy per model and per field. Open in Colab The incident schema with enums and validators 6 min Extract from 30 photos with two models, one repair each 8 min Field accuracy per model and per field 6 min Cost and latency per photo 5 min ✱ Stretch: Let the schema say \"unknown\" and count how many guesses it removes",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "Boxes and invented objects",
-      "text": "Lab 1.3 · 25 min Boxes and invented objects Score returned boxes against reference boxes with intersection over union, and flag answers about objects that are not in the photo. D1_3_grounding_boxes.ipynb Intersection over union for two boxes 6 min Match boxes and report precision and recall at 0.5 7 min Ask about absent objects and flag invented ones 7 min A grounding score per model 5 min ✱ Stretch: Score point answers: does each point fall inside its reference box?",
+      "text": "Lab 1.3 · 25 min Boxes and invented objects Score returned boxes against reference boxes with intersection over union, and flag answers about objects that are not in the photo. Open in Colab Intersection over union for two boxes 6 min Match boxes and report precision and recall at 0.5 7 min Ask about absent objects and flag invented ones 7 min A grounding score per model 5 min ✱ Stretch: Score point answers: does each point fall inside its reference box?",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -366,7 +366,7 @@
       "n": 40,
       "session": 4,
       "title": "Signage and an injected instruction",
-      "text": "Lab 1.4 · 25 min Signage and an injected instruction Read twelve Arabic signs, compute character error rate, and test two photos that carry an injected instruction before and after a mitigation. D1_4_signage_injection.ipynb Read twelve signs and compute character error rate 8 min Error rate by text size: where reading fails 5 min Run two photos that carry an instruction 6 min Add a mitigation and test again 6 min ✱ Stretch: Hide the instruction in Arabic and in small print, and test again",
+      "text": "Lab 1.4 · 25 min Signage and an injected instruction Read twelve Arabic signs, compute character error rate, and test two photos that carry an injected instruction before and after a mitigation. Open in Colab Read twelve signs and compute character error rate 8 min Error rate by text size: where reading fails 5 min Run two photos that carry an instruction 6 min Add a mitigation and test again 6 min ✱ Stretch: Hide the instruction in Arabic and in small print, and test again",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -483,7 +483,7 @@
       "n": 11,
       "session": 1,
       "title": "Two recognisers, 50 clips",
-      "text": "Lab 2.1 · 25 min Two recognisers, 50 clips Run two open-weight recognisers on 50 clips (or replay their recorded transcripts) and compute word error rates with your own alignment and with jiwer. D2_1_two_recognisers.ipynb Load the clips and their references 4 min Transcribe with two recognisers, or replay 6 min Word error rate from your own alignment, checked with jiwer 8 min Corpus against mean error rate, and the worst clips 7 min ✱ Stretch: Character error rate beside word error rate for the same clips",
+      "text": "Lab 2.1 · 25 min Two recognisers, 50 clips Run two open-weight recognisers on 50 clips (or replay their recorded transcripts) and compute word error rates with your own alignment and with jiwer. Open in Colab Load the clips and their references 4 min Transcribe with two recognisers, or replay 6 min Word error rate from your own alignment, checked with jiwer 8 min Corpus against mean error rate, and the worst clips 7 min ✱ Stretch: Character error rate beside word error rate for the same clips",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -555,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Rules before rates",
-      "text": "Lab 2.2 · 25 min Rules before rates Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off. D2_2_normalisation.ipynb Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 4 min Recompute error rates under three rule sets 7 min Which rule moved the rate, the ranking, and a second score on booking words 11 min Save the rules file the report will cite 3 min ✱ Stretch: Find a pair of words the rules merge that mean different things",
+      "text": "Lab 2.2 · 25 min Rules before rates Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off. Open in Colab Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 4 min Recompute error rates under three rule sets 7 min Which rule moved the rate, the ranking, and a second score on booking words 11 min Save the rules file the report will cite 3 min ✱ Stretch: Find a pair of words the rules merge that mean different things",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -627,7 +627,7 @@
       "n": 27,
       "session": 3,
       "title": "Slices with intervals",
-      "text": "Lab 2.3 · 25 min Slices with intervals Slice error rates by dialect, channel and code-switched speech, add bootstrap intervals and flag the slices that are worse than the whole set. D2_3_dialect_slices.ipynb Error rate per dialect, channel and code-switching 7 min A clip-level bootstrap interval per slice 10 min Flag the slices that are worse, with a minimum size 5 min The report table 3 min ✱ Stretch: Cross dialect with channel and read what the small cells can say",
+      "text": "Lab 2.3 · 25 min Slices with intervals Slice error rates by dialect, channel and code-switched speech, add bootstrap intervals and flag the slices that are worse than the whole set. Open in Colab Error rate per dialect, channel and code-switching 7 min A clip-level bootstrap interval per slice 10 min Flag the slices that are worse, with a minimum size 5 min The report table 3 min ✱ Stretch: Cross dialect with channel and read what the small cells can say",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -699,7 +699,7 @@
       "n": 35,
       "session": 4,
       "title": "Text on silence",
-      "text": "Lab 2.4 · 25 min Text on silence Stream a synthetic call through voice activity detection to a recogniser and catch the text it produces on silent segments. D2_4_streaming_silence.ipynb An energy detector over 20 ms frames 8 min Stream speech segments and time the partial results 6 min Catch text produced on silent segments 7 min Count before and after the gate 4 min ✱ Stretch: Tune the hangover and see what it does to cut-off words",
+      "text": "Lab 2.4 · 25 min Text on silence Stream a synthetic call through voice activity detection to a recogniser and catch the text it produces on silent segments. Open in Colab An energy detector over 20 ms frames 8 min Stream speech segments and time the partial results 6 min Catch text produced on silent segments 7 min Count before and after the gate 4 min ✱ Stretch: Tune the hangover and see what it does to cut-off words",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -807,7 +807,7 @@
       "n": 10,
       "session": 1,
       "title": "Read-back that callers understand",
-      "text": "Lab 3.1 · 25 min Read-back that callers understand Turn booking confirmations into spoken Arabic and English, synthesise them, and score a short listening test on names, numbers and dates. D3_1_readback.ipynb Spoken forms of dates, numbers and codes in two languages 10 min Chunk the booking code for the ear 4 min Synthesise and check the spoken length 4 min Listening-test accuracy by category, with intervals 7 min ✱ Stretch: Spell an unusual name letter by letter and test it again",
+      "text": "Lab 3.1 · 25 min Read-back that callers understand Turn booking confirmations into spoken Arabic and English, synthesise them, and score a short listening test on names, numbers and dates. Open in Colab Spoken forms of dates, numbers and codes in two languages 10 min Chunk the booking code for the ear 4 min Synthesise and check the spoken length 4 min Listening-test accuracy by category, with intervals 7 min ✱ Stretch: Spell an unusual name letter by letter and test it again",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -897,7 +897,7 @@
       "n": 20,
       "session": 2,
       "title": "Where the time goes",
-      "text": "Lab 3.2 · 25 min Where the time goes Trace per-stage latency of a cascaded agent over 20 turns and compare time to first audio with provided traces of a speech-to-speech session. D3_2_latency_trace.ipynb Read the traces into stages 5 min Per-stage time and time to first audio, median and 90th percentile 8 min The same for the speech-to-speech traces 6 min What streaming the first sentence would save 6 min ✱ Stretch: Allocate the budget of 1,200 ms across stages and test it",
+      "text": "Lab 3.2 · 25 min Where the time goes Trace per-stage latency of a cascaded agent over 20 turns and compare time to first audio with provided traces of a speech-to-speech session. Open in Colab Read the traces into stages 5 min Per-stage time and time to first audio, median and 90th percentile 8 min The same for the speech-to-speech traces 6 min What streaming the first sentence would save 6 min ✱ Stretch: Allocate the budget of 1,200 ms across stages and test it",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -960,7 +960,7 @@
       "n": 27,
       "session": 3,
       "title": "Tune the end of a turn",
-      "text": "Lab 3.3 · 25 min Tune the end of a turn Tune end-of-turn detection on scripted calls and count false cut-ins and missed turns for each threshold. D3_3_end_of_turn.ipynb Replay the scripted calls frame by frame 5 min An end-of-turn rule on silence 7 min Sweep the threshold: cut-ins against late turns 8 min Hold the turn when the caller is mid-number 5 min ✱ Stretch: Stop the agent within 300 ms when the caller talks over it",
+      "text": "Lab 3.3 · 25 min Tune the end of a turn Tune end-of-turn detection on scripted calls and count false cut-ins and missed turns for each threshold. Open in Colab Replay the scripted calls frame by frame 5 min An end-of-turn rule on silence 7 min Sweep the threshold: cut-ins against late turns 8 min Hold the turn when the caller is mid-number 5 min ✱ Stretch: Stop the agent within 300 ms when the caller talks over it",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1041,7 +1041,7 @@
       "n": 36,
       "session": 4,
       "title": "A confirmed booking tool",
-      "text": "Lab 3.4 · 25 min A confirmed booking tool Add a booking tool to a provided agent that confirms the key fields aloud before it books, and measure the latency it adds. D3_4_booking_tool.ipynb The booking tool and its argument checks 5 min Confirm site, date and party size aloud before the call 8 min Six scripted calls: no booking without a yes 6 min Measure the added time and fill the gap 6 min ✱ Stretch: Make a retried booking safe with an idempotency key",
+      "text": "Lab 3.4 · 25 min A confirmed booking tool Add a booking tool to a provided agent that confirms the key fields aloud before it books, and measure the latency it adds. Open in Colab The booking tool and its argument checks 5 min Confirm site, date and party size aloud before the call 8 min Six scripted calls: no booking without a yes 6 min Measure the added time and fill the gap 6 min ✱ Stretch: Make a retried booking safe with an idempotency key",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1167,7 +1167,7 @@
       "n": 12,
       "session": 1,
       "title": "Sixty items with coverage",
-      "text": "Lab 4.1 · 25 min Sixty items with coverage Build a 60-item test set across image, audio and dialects from a pool of candidates, with a coverage table and its gaps. D4_1_test_set.ipynb Read the pool of 240 candidates 4 min Write the coverage targets 6 min Select 60 items stratified by the targets 8 min The coverage table and its gaps 7 min ✱ Stretch: Hold out ten items that nobody tunes on",
+      "text": "Lab 4.1 · 25 min Sixty items with coverage Build a 60-item test set across image, audio and dialects from a pool of candidates, with a coverage table and its gaps. Open in Colab Read the pool of 240 candidates 4 min Write the coverage targets 6 min Select 60 items stratified by the targets 8 min The coverage table and its gaps 7 min ✱ Stretch: Hold out ten items that nobody tunes on",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 20,
       "session": 2,
       "title": "Twenty simulated calls",
-      "text": "Lab 4.2 · 25 min Twenty simulated calls Run 20 simulated calls against a provided agent and grade task success from the booking store and transcript errors from the recogniser. D4_2_simulated_callers.ipynb Read the 20 caller cards 3 min Run the calls against the agent 8 min Grade task success from the booking store 7 min Transcript errors, and failures by behaviour 7 min ✱ Stretch: Let a hosted model play the caller from the same card",
+      "text": "Lab 4.2 · 25 min Twenty simulated calls Run 20 simulated calls against a provided agent and grade task success from the booking store and transcript errors from the recogniser. Open in Colab Read the 20 caller cards 3 min Run the calls against the agent 8 min Grade task success from the booking store 7 min Transcript errors, and failures by behaviour 7 min ✱ Stretch: Let a hosted model play the caller from the same card",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 29,
       "session": 3,
       "title": "The decision record",
-      "text": "Lab 4.3 · 25 min The decision record Compare open-weight and hosted pipelines on provided measurements, compute cost per call and draft a decision record that re-runs to the same figures. D4_3_decision_record.ipynb Load the measurements of two pipelines 4 min Cost per call and the break-even volume 7 min Quality, latency and cost in one table 6 min The decision record and its fingerprint 8 min ✱ Stretch: Change the call volume and see when the decision flips",
+      "text": "Lab 4.3 · 25 min The decision record Compare open-weight and hosted pipelines on provided measurements, compute cost per call and draft a decision record that re-runs to the same figures. Open in Colab Load the measurements of two pipelines 4 min Cost per call and the break-even volume 7 min Quality, latency and cost in one table 6 min The decision record and its fingerprint 8 min ✱ Stretch: Change the call volume and see when the decision flips",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 36,
       "session": 4,
       "title": "The data-handling note",
-      "text": "Lab 4.4 · 25 min The data-handling note Write the data-handling note for recordings and photos and the synthetic-voice disclosure callers hear, with tests for blurring, redaction and disclosure timing. D4_4_consent_note.ipynb Inventory and classification of what the service keeps 6 min Blur faces in photos and check 7 min Redact transcripts and set retention 6 min The disclosure and when callers hear it 6 min ✱ Stretch: A consent withdrawal that deletes a caller's personal records",
+      "text": "Lab 4.4 · 25 min The data-handling note Write the data-handling note for recordings and photos and the synthetic-voice disclosure callers hear, with tests for blurring, redaction and disclosure timing. Open in Colab Inventory and classification of what the service keeps 6 min Blur faces in photos and check 7 min Redact transcripts and set retention 6 min The disclosure and when callers hear it 6 min ✱ Stretch: A consent withdrawal that deletes a caller's personal records",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

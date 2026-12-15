@@ -127,7 +127,7 @@ Lab 2.1 · 25 min
 
 Run two open-weight recognisers on 50 clips (or replay their recorded transcripts) and compute word error rates with your own alignment and with jiwer.
 
-[D2_1_two_recognisers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 
 - [ ] Load the clips and their references (4 min)
 - [ ] Transcribe with two recognisers, or replay (6 min)
@@ -233,7 +233,7 @@ Lab 2.2 · 25 min
 
 Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.
 
-[D2_2_normalisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 
 - [ ] Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4 min)
 - [ ] Recompute error rates under three rule sets (7 min)
@@ -328,7 +328,7 @@ Lab 2.3 · 25 min
 
 Slice error rates by dialect, channel and code-switched speech, add bootstrap intervals and flag the slices that are worse than the whole set.
 
-[D2_3_dialect_slices.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
 
 - [ ] Error rate per dialect, channel and code-switching (7 min)
 - [ ] A clip-level bootstrap interval per slice (10 min)
@@ -430,7 +430,7 @@ Lab 2.4 · 25 min
 
 Stream a synthetic call through voice activity detection to a recogniser and catch the text it produces on silent segments.
 
-[D2_4_streaming_silence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
 
 - [ ] An energy detector over 20 ms frames (8 min)
 - [ ] Stream speech segments and time the partial results (6 min)

@@ -142,7 +142,7 @@ Lab 4.1 · 25 min
 
 Build a 60-item test set across image, audio and dialects from a pool of candidates, with a coverage table and its gaps.
 
-[D4_1_test_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
 
 - [ ] Read the pool of 240 candidates (4 min)
 - [ ] Write the coverage targets (6 min)
@@ -243,7 +243,7 @@ Lab 4.2 · 25 min
 
 Run 20 simulated calls against a provided agent and grade task success from the booking store and transcript errors from the recogniser.
 
-[D4_2_simulated_callers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
 
 - [ ] Read the 20 caller cards (3 min)
 - [ ] Run the calls against the agent (8 min)
@@ -347,7 +347,7 @@ Lab 4.3 · 25 min
 
 Compare open-weight and hosted pipelines on provided measurements, compute cost per call and draft a decision record that re-runs to the same figures.
 
-[D4_3_decision_record.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
 
 - [ ] Load the measurements of two pipelines (4 min)
 - [ ] Cost per call and the break-even volume (7 min)
@@ -426,7 +426,7 @@ Lab 4.4 · 25 min
 
 Write the data-handling note for recordings and photos and the synthetic-voice disclosure callers hear, with tests for blurring, redaction and disclosure timing.
 
-[D4_4_consent_note.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
 
 - [ ] Inventory and classification of what the service keeps (6 min)
 - [ ] Blur faces in photos and check (7 min)

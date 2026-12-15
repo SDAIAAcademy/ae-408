@@ -119,7 +119,7 @@ Lab 3.1 · 25 min
 
 Turn booking confirmations into spoken Arabic and English, synthesise them, and score a short listening test on names, numbers and dates.
 
-[D3_1_readback.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
 
 - [ ] Spoken forms of dates, numbers and codes in two languages (10 min)
 - [ ] Chunk the booking code for the ear (4 min)
@@ -227,7 +227,7 @@ Lab 3.2 · 25 min
 
 Trace per-stage latency of a cascaded agent over 20 turns and compare time to first audio with provided traces of a speech-to-speech session.
 
-[D3_2_latency_trace.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
 
 - [ ] Read the traces into stages (5 min)
 - [ ] Per-stage time and time to first audio, median and 90th percentile (8 min)
@@ -314,7 +314,7 @@ Lab 3.3 · 25 min
 
 Tune end-of-turn detection on scripted calls and count false cut-ins and missed turns for each threshold.
 
-[D3_3_end_of_turn.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
 
 - [ ] Replay the scripted calls frame by frame (5 min)
 - [ ] An end-of-turn rule on silence (7 min)
@@ -419,7 +419,7 @@ Lab 3.4 · 25 min
 
 Add a booking tool to a provided agent that confirms the key fields aloud before it books, and measure the latency it adds.
 
-[D3_4_booking_tool.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
 
 - [ ] The booking tool and its argument checks (5 min)
 - [ ] Confirm site, date and party size aloud before the call (8 min)

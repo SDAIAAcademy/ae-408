@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day1.md
   - Explain how an image becomes visual tokens and what resolution costs
   - Measure tokens, latency and accuracy for one question at three resolutions
   - Choose the cheapest resolution that meets an accuracy target
-  - [Lab 1.1: One question, three resolutions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
+  - [Lab 1.1: One question, three resolutions](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
 - **Session 2: Structured extraction from photos**
   - Write a schema whose fields and enums catch wrong extractions
   - Validate and repair a model reply once before giving up
   - Compare two models on field accuracy, cost and latency
-  - [Lab 1.2: Validated incident fields (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
+  - [Lab 1.2: Validated incident fields](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
 - **Session 3: Grounding answers in pixels**
   - Compute intersection over union and match boxes to references
   - Report box precision and recall at a stated threshold
   - Probe for invented objects on scenes that do not contain them
-  - [Lab 1.3: Boxes and invented objects (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
+  - [Lab 1.3: Boxes and invented objects](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
 - **Session 4: Arabic text and hidden instructions**
   - Compute character error rate for Arabic text read from images
   - Explain how an instruction hidden in an image reaches the model
   - Test a mitigation against an injected instruction and log the result
-  - [Lab 1.4: Signage and an injected instruction (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
+  - [Lab 1.4: Signage and an injected instruction](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
 
 ### Day 2: Listening
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day2.md
   - Describe the path from waveform to features to text in two recogniser families
   - Compute word error rate from an alignment of substitutions, deletions and insertions
   - Explain why corpus error rate differs from the mean of clip error rates
-  - [Lab 2.1: Two recognisers, 50 clips (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
+  - [Lab 2.1: Two recognisers, 50 clips](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 - **Session 2: Normalisation decides the error rate**
   - State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
   - Recompute error rates under each rule set and explain the change
   - Score the booking words without the letter rules, to catch errors a rule would hide
-  - [Lab 2.2: Rules before rates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
+  - [Lab 2.2: Rules before rates](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 - **Session 3: Dialects and code-switching**
   - Slice error rates by dialect, channel and code-switching
   - Add clip-level bootstrap intervals to each slice
   - Decide which slice differences are real given their size
-  - [Lab 2.3: Slices with intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
+  - [Lab 2.3: Slices with intervals](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_3_dialect_slices.ipynb)
 - **Session 4: Streaming and silence**
   - Detect speech frames with an energy-based voice activity detector
   - Stream segments to a recogniser and measure when text arrives
   - Catch and suppress text produced on silent segments
-  - [Lab 2.4: Text on silence (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
+  - [Lab 2.4: Text on silence](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_4_streaming_silence.ipynb)
 
 ### Day 3: Speaking
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day3.md
   - Write spoken forms of dates, party sizes and booking codes in Arabic and English
   - Chunk a booking code so that it can be heard and repeated
   - Score a listening test by category with intervals
-  - [Lab 3.1: Read-back that callers understand (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
+  - [Lab 3.1: Read-back that callers understand](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_1_readback.ipynb)
 - **Session 2: Cascaded versus speech-to-speech**
   - Trace per-stage latency of a cascaded voice agent
   - Compute time to first audio at the median and the 90th percentile
   - Compare a cascaded and a speech-to-speech design on the same calls
-  - [Lab 3.2: Where the time goes (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
+  - [Lab 3.2: Where the time goes](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_2_latency_trace.ipynb)
 - **Session 3: Turn-taking and interruption**
   - Explain end-of-turn detection by silence and by content
   - Count false cut-ins and late or missed turns for a threshold
   - Handle a caller who interrupts the agent
-  - [Lab 3.3: Tune the end of a turn (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
+  - [Lab 3.3: Tune the end of a turn](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_3_end_of_turn.ipynb)
 - **Session 4: Tool calls during speech**
   - Confirm key booking fields aloud before a write
   - Measure the latency a tool call adds to a turn
   - Mask a slow tool with a short spoken line without misleading the caller
-  - [Lab 3.4: A confirmed booking tool (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
+  - [Lab 3.4: A confirmed booking tool](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D3_4_booking_tool.ipynb)
 
 ### Day 4: Evaluating and choosing
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day4.md
   - Define coverage targets across modality, dialect and task
   - Select a stratified test set from a pool of candidates
   - Report the coverage table and the gaps it leaves
-  - [Lab 4.1: Sixty items with coverage (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
+  - [Lab 4.1: Sixty items with coverage](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_1_test_set.ipynb)
 - **Session 2: Simulated callers**
   - Write simulated callers with a goal, a dialect and a behaviour
   - Grade a call on its outcome in the booking store
   - Separate task failures from transcript errors
-  - [Lab 4.2: Twenty simulated calls (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
+  - [Lab 4.2: Twenty simulated calls](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_2_simulated_callers.ipynb)
 - **Session 3: Choosing by quality, latency and cost**
   - Compute cost per call for a self-hosted and a hosted pipeline
   - Compare pipelines on quality, latency and cost with their uncertainty
   - Write a decision record that a reviewer re-runs to the same figures
-  - [Lab 4.3: The decision record (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
+  - [Lab 4.3: The decision record](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_3_decision_record.ipynb)
 - **Session 4: Voice, faces and consent**
   - Classify recordings, transcripts and photos and set their retention
   - Minimise what is stored: blur faces and redact transcripts
   - Write the synthetic-voice disclosure and test when callers hear it
-  - [Lab 4.4: The data-handling note (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
+  - [Lab 4.4: The data-handling note](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D4_4_consent_note.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 7d777f0
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 7d777f0

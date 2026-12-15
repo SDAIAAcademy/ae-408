@@ -172,7 +172,7 @@ Lab 1.1 · 25 min
 
 Ask for the trail-marker code on 20 photos at three resolutions, and measure tokens, latency and accuracy to choose the cheapest resolution that meets the target.
 
-[D1_1_resolution_tokens.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_1_resolution_tokens.ipynb)
 
 - [ ] Load the photos, the question and the reference codes (4 min)
 - [ ] Send each photo at three resolutions; record tokens and latency (7 min)
@@ -288,7 +288,7 @@ Lab 1.2 · 25 min
 
 Extract validated incident fields from 30 photos with an open-weight and a hosted model, repair invalid replies once, and compare field accuracy per model and per field.
 
-[D1_2_incident_fields.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_2_incident_fields.ipynb)
 
 - [ ] The incident schema with enums and validators (6 min)
 - [ ] Extract from 30 photos with two models, one repair each (8 min)
@@ -411,7 +411,7 @@ Lab 1.3 · 25 min
 
 Score returned boxes against reference boxes with intersection over union, and flag answers about objects that are not in the photo.
 
-[D1_3_grounding_boxes.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_3_grounding_boxes.ipynb)
 
 - [ ] Intersection over union for two boxes (6 min)
 - [ ] Match boxes and report precision and recall at 0.5 (7 min)
@@ -506,7 +506,7 @@ Lab 1.4 · 25 min
 
 Read twelve Arabic signs, compute character error rate, and test two photos that carry an injected instruction before and after a mitigation.
 
-[D1_4_signage_injection.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D1_4_signage_injection.ipynb)
 
 - [ ] Read twelve signs and compute character error rate (8 min)
 - [ ] Error rate by text size: where reading fails (5 min)
