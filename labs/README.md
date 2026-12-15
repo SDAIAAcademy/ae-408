@@ -1,7 +1,7 @@
 # Multimodal and Speech Systems Engineering: labs
 
-Sixteen notebooks, one per session, on the Heritage Trails case: Lamha (photo reports from visitors and rangers) and
-Rahhal (the bilingual booking line). Every notebook starts from a supplied reference state and has a solution in
+Sixteen notebooks, one per session, on the case of a fictional authority that runs twelve heritage sites and trails (the case organisation): the photo-reporting
+service (photo reports from visitors and rangers) and the booking line (bilingual, by voice). Every notebook starts from a supplied reference state and has a solution in
 `solutions/`. All photos, clips, traces and measurements are synthetic and generated with a fixed seed; no real voice
 is used.
 
@@ -64,7 +64,7 @@ Results in quick mode are not the ones on the slides.
 | File | What it is |
 |---|---|
 | `trails.py` | Shared helpers: photos, the vision stand-in, box matching, transcripts, normalisation, WER, Wilson intervals, synthesis |
-| `rahhal.py` | The booking line: the store, the scripted agent with its modelled clock, the simulated callers |
+| `booking_line.py` | The booking line: the store, the scripted agent with its modelled clock, the simulated callers |
 | `prepare_data.py` | Writes everything in `data/` from seed 408 |
 | `make_audio.py` | Optional: synthesises the clips with a Groq key |
 | `data/` | Photos with reference fields and boxes, clips with recorded transcripts, traces, scripted calls, caller cards, the test pool, pipeline measurements, transcript samples |

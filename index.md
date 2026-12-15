@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-408/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 400
 
 Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost
 
-Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For the fictional Heritage Trails Authority they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
+Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
 
 **Who it is for:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 
@@ -23,7 +23,7 @@ Participants build and evaluate applications that see, listen and speak, with Ar
 
 ## The case study
 
-**Heritage Trails Authority.** Heritage Trails Authority is a fictional authority that runs twelve heritage sites and trails, with a photo-reporting service for visitors and rangers (Lamha) and a bilingual voice line for booking guided visits (Rahhal). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used.
+**An authority that runs heritage sites and trails.** A fictional authority that runs twelve heritage sites and trails (the case organisation), with a photo-reporting service for visitors and rangers and a bilingual voice line for booking guided visits (the booking line). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used.
 
 ## The course
 
@@ -62,9 +62,9 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day2.md
   - Explain why corpus error rate differs from the mean of clip error rates
   - [Lab 2.1: Two recognisers, 50 clips (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 - **Session 2: Normalisation decides the error rate**
-  - Write explicit Arabic normalisation rules for diacritics, letter variants and numerals
+  - State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
   - Recompute error rates under each rule set and explain the change
-  - Spot a rule that hides a real recognition error
+  - Score the booking words without the letter rules, to catch errors a rule would hide
   - [Lab 2.2: Rules before rates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 - **Session 3: Dialects and code-switching**
   - Slice error rates by dialect, channel and code-switching
@@ -133,7 +133,7 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/capstone.md
 
 ## Capstone
 
-The Heritage Trails booking line and photo-reporting service, or an equivalent system, with test set, sliced evaluation, latency trace and decision record, in a public repository whose README reports measured results, defended live
+The heritage sites booking line and photo-reporting service, or an equivalent system, with test set, sliced evaluation, latency trace and decision record, in a public repository whose README reports measured results, defended live
 
 **What you submit:** A public GitHub repository with the image pipeline, the speech evaluation, the voice agent, the test set and its simulation, the latency traces and the decision record, whose README reports the measured results and links the script that reproduces them. Then a live defence: the participant runs the system on a call and a photo the assessor supplies and explains one failure from its log.
 
@@ -167,7 +167,8 @@ The Heritage Trails booking line and photo-reporting service, or an equivalent s
 
 ## Prerequisites
 
-- AE-301 Applied Natural Language Processing Engineering
+- AE-202 Deep Learning and Generative AI Fundamentals
+- AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models
 - AE-303 Evaluation-Driven Development for Language Model Applications
 - Has built a language model application with structured outputs and tool calls
 - Computes precision, recall and an error rate with an interval
@@ -212,4 +213,4 @@ The Heritage Trails booking line and photo-reporting service, or an equivalent s
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.1.0 · engine 1.0.3 · built 2026-12-14 · commit a43e376
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 7d777f0

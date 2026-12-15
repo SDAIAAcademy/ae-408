@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pillow>=11.0", "arabic-reshaper>=3.0", "python-bidi>=0.6", "matplotlib>=3.9"]
 # ///
-"""Writes the synthetic case study of Heritage Trails Authority into labs/data/.
+"""Writes the synthetic case study (a fictional authority that runs heritage sites and trails) into labs/data/.
 
     uv run python prepare_data.py           # writes everything (same bytes on every run)
     uv run python prepare_data.py --check   # writes, then checks every planted problem

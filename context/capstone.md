@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-408/slides/capstone.html"
 
 ## Capstone: Capstone project presentations
 
-The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo
+The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo
 
 #### [capstone#title] Capstone project presentations
 
 *SDAIA Academy · Multimodal and Speech Systems Engineering*
 
-Capstone: The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo
+Capstone: The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo
 
 AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo · 5 min Q&A · AE-408
 
@@ -49,7 +49,7 @@ AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo �
 
 *Format*
 
-- **1 · The system · 2 min.** Lamha and Rahhal, or your equivalent: the design and the decision record in one slide.
+- **1 · The system · 2 min.** The photo-reporting service and the booking line, or your equivalent: the design and the decision record in one slide.
 - **2 · The results · 5 min.** Field accuracy, WER by slice, the latency trace, simulated calls: each with its interval and its test set.
 - **3 · One failure · 3 min.** One failure from your log: the cause, the mitigation and the number before and after.
 

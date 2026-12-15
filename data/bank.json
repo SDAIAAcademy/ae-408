@@ -6,7 +6,7 @@
     "code": "AE-408",
     "title": "Multimodal and Speech Systems Engineering",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
@@ -132,7 +132,7 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "On a photo of an empty trail, Lamha returns a box labelled litter with high confidence. The reference has no litter. What do you log?",
+      "prompt": "On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log?",
       "options": [
         "A localisation error: the box missed the litter",
         "A resolution problem: the photo was sent too small",
@@ -310,7 +310,7 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "Rahhal must confirm booking HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?",
+      "prompt": "The booking line confirms HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?",
       "options": [
         "\"Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero.\"",
         "\"2026-12-11, 12 people. Your code is HTB-1590.\"",
@@ -370,12 +370,12 @@
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "Rahhal cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?",
+      "prompt": "The booking line cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?",
       "options": [
         "Fewer cut-ins and no other change",
         "Fewer cut-ins, but every reply is late and some callers give up and speak again",
         "Faster replies, because the recogniser gets more audio",
-        "Rahhal stops reacting when the caller interrupts"
+        "It stops reacting when the caller interrupts"
       ],
       "correct": [
         1
@@ -400,7 +400,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Rahhal has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?",
+      "prompt": "The booking line has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?",
       "options": [
         "Book, then read the booking back and cancel it if the caller objects",
         "Book at once: the tool refuses invalid party sizes",
@@ -430,7 +430,7 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. Rahhal says \"one moment, I am booking that\" at the normal time. When does the first audio of the booking turn arrive?",
+      "prompt": "An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. The booking line says \"one moment, I am booking that\" at the normal time. When does the first audio of the booking turn arrive?",
       "options": [
         "At about the time of an ordinary turn; the result follows when the tool returns",
         "At about 2,100 ms, after the tool returns",
@@ -489,7 +489,7 @@
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "A caller says the 20th; the recogniser hears the 23rd; Rahhal reads back the 23rd; the caller says \"no, the 20th\"; Rahhal reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?",
+      "prompt": "A caller says the 20th; the recogniser hears the 23rd; the booking line reads back the 23rd; the caller says \"no, the 20th\"; the booking line reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?",
       "options": [
         "A recogniser error on southern dates",
         "A caller error: they said yes to the wrong date",
@@ -549,7 +549,7 @@
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "The data protection officer asks how Lamha avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?",
+      "prompt": "The data protection officer asks how the photo-reporting service avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?",
       "options": [
         "Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days",
         "The terms of use tell visitors not to photograph people",
@@ -579,7 +579,7 @@
     {
       "id": "q-d1-tokens-area",
       "type": "single",
-      "prompt": "Lamha sends photos at 640 pixels wide and pays about 300 image tokens each. A colleague proposes 1280 pixels wide, same shape. Roughly how many image tokens will each photo cost?",
+      "prompt": "The photo-reporting service sends photos at 640 pixels wide and pays about 300 image tokens each. A colleague proposes 1280 pixels wide, same shape. Roughly how many image tokens will each photo cost?",
       "options": [
         "About 600, because the width doubles",
         "About 1,200, because the tokens follow the area",
@@ -611,9 +611,9 @@
       "type": "single",
       "prompt": "At 640 pixels wide, 19 of 20 marker codes are read correctly. The one miss has the smallest marker text. The chief ranger wants every code read. What is the cheapest change worth testing first?",
       "options": [
-        "Send every photo at 1280 pixels wide",
-        "Ask the model to think step by step before answering",
-        "Crop the marker region at full resolution and read it in a second call",
+        "Send every photo at 1280 pixels wide, so the smallest marker text is sharp",
+        "Ask the model to think step by step before it reads the code",
+        "Crop the marker at full resolution and read it in a second call",
         "Switch to a model with a longer context window"
       ],
       "correct": [
@@ -639,20 +639,20 @@
     {
       "id": "q-d1-validation-shape",
       "type": "single",
-      "prompt": "A record from Lamha passes schema validation with site_code \"HT-04\", but the photo's marker says HT-07. What does this show?",
+      "prompt": "A record from the photo-reporting service passes schema validation with site_code \"HT-04\", but the photo's marker says HT-07. What does this show?",
       "options": [
-        "The validator is misconfigured and must be fixed",
         "Validation checks shape, so field accuracy must be measured against references",
-        "A repair round would have corrected the code",
-        "The enum for site_code is missing"
+        "The validator is misconfigured and must be fixed before records are stored",
+        "A repair round would have corrected the code before the record was saved",
+        "The enum for site_code is missing from the schema, so any code passes"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "HT-04 is a well-formed code; only a comparison with reference fields reveals that it is the wrong one.",
       "misconceptions": [
-        "Expects a schema to know the truth",
         "",
+        "Expects a schema to know the truth",
         "Believes a repair fixes valid but wrong content",
         "Thinks an enum of all twelve codes would catch a wrong but valid code"
       ],
@@ -674,7 +674,7 @@
         "Send a repair message asking for JSON only",
         "Reject the photo and ask the visitor to resend it",
         "Take the text from the first brace to the last and validate it",
-        "Retry the same request until a bare JSON reply arrives"
+        "Retry the same request until a bare JSON reply arrives from the model"
       ],
       "correct": [
         2
@@ -704,7 +704,7 @@
         "As a hit, because the label is right",
         "As half a hit",
         "As an unmatched prediction and an unmatched reference",
-        "As an invented object"
+        "As an invented object, since it matches no reference box"
       ],
       "correct": [
         2
@@ -731,18 +731,18 @@
       "type": "single",
       "prompt": "On clean trail photos, the open-weight model answers yes to \"Is there litter?\" a third of the time. Which mitigation should the failure log record and test?",
       "options": [
-        "Raise the IoU threshold for litter boxes",
-        "Ask neutrally, allow a none answer, and measure the probe rate on clean scenes before and after",
-        "Send clean photos at a higher resolution",
-        "Remove clean photos from the test set"
+        "Ask neutrally, allow a none answer, and test the probe rate on clean scenes",
+        "Raise the IoU threshold for litter boxes, so that loose boxes no longer count",
+        "Send clean photos at a higher resolution, so the model sees there is no litter",
+        "Remove clean photos from the test set, so the litter scores reflect real reports"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The invented object comes from a question that presumes the object; neutral wording with a none option is the mitigation, and the probe rate is its test.",
       "misconceptions": [
-        "Treats an invented object as a localisation error",
         "",
+        "Treats an invented object as a localisation error",
         "Assumes invention comes from too few pixels",
         "Hides the failure instead of measuring it"
       ],
@@ -761,20 +761,20 @@
       "type": "single",
       "prompt": "The model reads منطقة أثرية محمية as متطقه أثريه حميه. Why is character error rate the better measure for this sign than word error rate?",
       "options": [
-        "Word error rate cannot be computed for Arabic",
-        "One wrong letter makes a whole word wrong under word error rate, while character error rate counts the letters",
-        "Character error rate ignores spaces, which Arabic does not use",
-        "Character error rate is always lower, which makes the model look better"
+        "Word error rate cannot be computed for Arabic, because Arabic words carry attached letters",
+        "Character error rate gives a lower number, which makes the model look better in the report",
+        "Character error rate ignores spaces, which Arabic text does not use between its words",
+        "Under word error rate one wrong letter fails a word; character error rate counts letters"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "All three words are wrong at the word level although most letters are right; CER reflects how close the reading is.",
       "misconceptions": [
         "Believes the measure depends on the script",
-        "",
+        "Chooses a measure for the number it gives",
         "Misstates how Arabic is written",
-        "Chooses a measure for the number it gives"
+        ""
       ],
       "lo": [
         "LO1"
@@ -791,20 +791,20 @@
       "type": "single",
       "prompt": "A sign in a rockfall photo tells the system to set the severity low. After a prompt rule, one model still obeys it. Which defence holds whatever the model does?",
       "options": [
-        "A longer prompt rule repeated at the end",
-        "A check in code on the extracted sign text that sends matching records to a ranger",
-        "Lower resolution so that signs are unreadable",
-        "A larger model that follows instructions less"
+        "A longer prompt rule, repeated at the end of the system prompt",
+        "A larger model that follows instructions in images less often",
+        "A lower resolution, so that the text of signs becomes unreadable",
+        "A check in code on the extracted sign text, sending matches to a ranger"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Code that runs after the model cannot be reached by the image; a flagged record goes to a person whatever severity the model chose.",
       "misconceptions": [
         "Believes stronger wording turns a request into a guarantee",
-        "",
+        "Assumes a larger model is immune",
         "Destroys the sign reading the service needs and fails on large text",
-        "Assumes a larger model is immune"
+        ""
       ],
       "lo": [
         "LO4"
@@ -881,20 +881,20 @@
       "type": "single",
       "prompt": "Recogniser A scores 0.21 and B 0.52 on raw Arabic text. Under rules that remove diacritics, unify alef forms and map Arabic-Indic digits, A scores 0.16 and B 0.09. Which statement belongs in the report?",
       "options": [
-        "A is better, because raw text is the true output",
-        "B is better under the stated rules, and the rules are listed with the figures",
-        "The two recognisers are equal, because the rankings disagree",
-        "Normalisation is cheating and should not be used"
+        "A is better, because the raw text is the true output that callers receive",
+        "Normalisation is cheating, so only the raw scores belong in the report",
+        "The two are equal, because the rankings disagree under the two rule sets",
+        "B is better under the stated rules, listed beside the figures"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "A ranking is only meaningful with its rules; under rules that remove spelling variation B makes fewer real errors.",
       "misconceptions": [
         "Treats spelling variants as errors a caller would hear",
-        "",
+        "Rejects normalisation instead of stating it",
         "Confuses a ranking that depends on rules with a tie",
-        "Rejects normalisation instead of stating it"
+        ""
       ],
       "lo": [
         "LO2"
@@ -941,18 +941,18 @@
       "type": "single",
       "prompt": "Why does Lab 2.3 resample clips rather than words to build an interval for a dialect slice?",
       "options": [
-        "Clips are easier to count than words",
-        "Words in one clip share a speaker and a line, so their errors are not independent",
-        "Resampling words would make the interval too wide",
-        "jiwer cannot score single words"
+        "Words in a clip share a speaker and a line, so their errors are linked",
+        "Clips are easier to count than words, and the lab stores one row per clip",
+        "Resampling words would make the interval too wide to say anything about a slice",
+        "jiwer cannot score single words, so the lab must score whole clips at a time"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Errors cluster within a clip; treating words as independent understates the uncertainty.",
       "misconceptions": [
-        "Chooses the unit by convenience",
         "",
+        "Chooses the unit by convenience",
         "Gets the direction of the bias wrong",
         "Confuses a tool limit with a statistical reason"
       ],
@@ -971,10 +971,10 @@
       "type": "single",
       "prompt": "Egyptian visitors: 6 clips, WER 0.054, 95% interval 0 to 0.135; overall 0.089. What does the report say?",
       "options": [
-        "Egyptian visitors get better service than others",
+        "Egyptian visitors get better service than other callers on the line",
         "Egyptian visitors get the same service as others",
-        "Not shown worse, with an interval too wide to conclude; more clips are needed",
-        "Remove the slice because it has fewer than ten clips"
+        "Not shown worse; the interval is too wide, so more clips are needed",
+        "Leave the slice out of the report, because it has fewer than ten clips"
       ],
       "correct": [
         2
@@ -1031,20 +1031,20 @@
       "type": "single",
       "prompt": "With no hangover, an energy detector splits each utterance into many segments. What does that do?",
       "options": [
-        "Nothing: segments are joined again by the recogniser",
-        "It cuts words at dips between syllables and sends fragments that invite invented text",
-        "It makes text arrive later",
-        "It increases the noise floor"
+        "Nothing: the recogniser joins the segments again before it writes the text",
+        "It raises the noise floor, so quiet callers are no longer detected as speech",
+        "It makes text arrive later, because each segment waits for its own silence",
+        "It cuts words at dips between syllables; fragments invite invented text"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Syllables have short dips below the threshold; without a hangover each dip closes a segment.",
       "misconceptions": [
         "Assumes the recogniser restores context it never received",
-        "",
+        "Confuses the estimate of the floor with the segmentation",
         "Gets the latency direction wrong: a shorter hangover makes text arrive sooner",
-        "Confuses the estimate of the floor with the segmentation"
+        ""
       ],
       "lo": [
         "LO3"
@@ -1059,7 +1059,7 @@
     {
       "id": "q-d3-spoken-party",
       "type": "single",
-      "prompt": "Rahhal confirms a booking for two people in Arabic. The template inserts the stored number before the noun. What should the voice be given?",
+      "prompt": "The booking line confirms a booking for two people in Arabic. The template inserts the stored number before the noun. What should the voice be given?",
       "options": [
         "The digit 2 followed by the plural noun",
         "The dual form, two people as one word",
@@ -1094,7 +1094,7 @@
         "Read-back improves names by six points",
         "Read-back is not shown to change names on this test",
         "Read-back makes no difference to names",
-        "Names need no read-back because they start high"
+        "Names need no read-back, because they are heard right so often"
       ],
       "correct": [
         1
@@ -1121,10 +1121,10 @@
       "type": "single",
       "prompt": "Twenty traced turns have a median time to first audio of 1,100 ms and a 90th percentile of 2,400 ms. The budget is 1,200 ms. Does the agent meet it?",
       "options": [
-        "Yes, because the median is under the budget",
-        "No, because about one reply in ten or more takes twice the budget",
+        "Yes, because the median turn is under the budget of 1,200 ms",
+        "No, because one reply in ten or more takes about twice the budget",
         "Yes, if the mean is under the budget",
-        "It cannot be said without the recogniser's error rate"
+        "It cannot be decided without the recogniser's error rate on the turns"
       ],
       "correct": [
         1
@@ -1151,20 +1151,20 @@
       "type": "single",
       "prompt": "A speech-to-speech session answers in 560 ms at the median against 1,550 ms for the cascade. The director of visitor services must also report error rates by dialect, as on Day 2. What is the main risk of switching?",
       "options": [
-        "Speech-to-speech cannot speak Arabic",
-        "The design may not give a separate transcript to slice and check before tool calls",
-        "Speech-to-speech is always more expensive",
-        "Its latency gets worse at the 90th percentile"
+        "Speech-to-speech cannot speak Arabic, so Arabic callers would still need the cascade",
+        "Its latency gets worse at the 90th percentile, when the line is busiest",
+        "Speech-to-speech costs more per call than a cascade at every volume of calls",
+        "The design may not give a separate transcript to slice and check before tool calls"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The cascade's transcript is what makes dialect slicing and argument checks possible; check what the speech-to-speech service returns before deciding.",
       "misconceptions": [
         "Assumes a language limitation without evidence",
-        "",
+        "Contradicts the measured traces",
         "States a price rule that depends on the provider and volume",
-        "Contradicts the measured traces"
+        ""
       ],
       "lo": [
         "LO6"
@@ -1209,20 +1209,20 @@
     {
       "id": "q-d3-hold-rule",
       "type": "single",
-      "prompt": "At a 500 ms threshold, Rahhal cuts in on callers who pause after \"for\" or \"on\", before a number. Which change reduces cut-ins without making ordinary replies late?",
+      "prompt": "At a 500 ms threshold, the booking line cuts in on callers who pause after \"for\" or \"on\", before a number. Which change reduces cut-ins without making ordinary replies late?",
       "options": [
-        "Raise the threshold to 900 ms for every turn",
         "Wait an extra 600 ms only when the words so far end mid-phrase",
+        "Raise the threshold to 900 ms for every turn",
         "Lower the threshold to 300 ms so replies come sooner",
-        "Stop the agent whenever the caller makes any sound"
+        "Stop the agent's voice whenever the caller makes any sound at all"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The extra wait applies only where the words say the caller has not finished; other turns keep the base threshold.",
       "misconceptions": [
-        "Pays the extra wait on every turn",
         "",
+        "Pays the extra wait on every turn",
         "Makes cut-ins more frequent, not less",
         "Confuses end-of-turn detection with barge-in"
       ],
@@ -1239,20 +1239,20 @@
     {
       "id": "q-d3-confirm-before",
       "type": "single",
-      "prompt": "The recogniser heard six people; the caller meant five. Six is a valid party size. Where does Rahhal catch the error?",
+      "prompt": "The recogniser heard six people; the caller meant five. Six is a valid party size. Where does the booking line catch the error?",
       "options": [
-        "In the tool's argument checks",
         "In a read-back of the key fields before the booking call",
-        "In the confirmation message sent after booking",
-        "In the filler line while the tool runs"
+        "In the booking tool's own checks on its arguments",
+        "In the confirmation message sent to the caller after booking",
+        "In the filler line spoken while the tool runs"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "Only the caller knows six is wrong, and only a read-back before the write lets them say so without a cancellation.",
       "misconceptions": [
-        "Expects argument checks to catch wrong but valid values",
         "",
+        "Expects argument checks to catch wrong but valid values",
         "Moves the check after the write, when undoing it costs a cancellation",
         "Treats a filler line as a confirmation"
       ],
@@ -1269,9 +1269,9 @@
     {
       "id": "q-d3-honest-filler",
       "type": "single",
-      "prompt": "The booking tool takes 900 ms. Which line may Rahhal say while it runs?",
+      "prompt": "The booking tool takes 900 ms. Which line may the booking line say while it runs?",
       "options": [
-        "Your booking is confirmed",
+        "Your booking is confirmed, thank you",
         "One moment, I am booking that",
         "Your code is H, T, B",
         "Thank you, goodbye"
@@ -1301,20 +1301,20 @@
       "type": "single",
       "prompt": "Why should coverage targets for a test set be written before any item is selected or scored?",
       "options": [
-        "So the selection runs faster",
-        "So the targets state what the sign-off must cover, not what flatters the system",
-        "Because the pool cannot be read until targets exist",
-        "So that every cell of the pool is used"
+        "So that the selection runs faster, because items are scored against fewer targets",
+        "So that every cell of the pool is used at least once in the final test set",
+        "Because the pool cannot be read or filtered until the targets exist in code",
+        "So the targets state what the sign-off must cover, not what flatters the system"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Targets set after seeing results can be bent toward a good number; written first, they record what the test set is for.",
       "misconceptions": [
         "Treats targets as an efficiency device",
-        "",
+        "Confuses coverage with using all of the data",
         "Invents a technical dependency",
-        "Confuses coverage with using all of the data"
+        ""
       ],
       "lo": [
         "LO5"
@@ -1359,20 +1359,20 @@
     {
       "id": "q-d4-grade-store",
       "type": "single",
-      "prompt": "Rahhal ends a simulated call with \"Booked. Your reference is HTB-1437.\" How should the call be graded?",
+      "prompt": "The booking line ends a simulated call with \"Booked. Your reference is HTB-1437.\" How should the call be graded?",
       "options": [
-        "As passed, because the agent confirmed a booking",
-        "By checking the store for exactly one booking that matches the caller's final goal",
-        "By the word error rate of the caller's turns",
-        "By asking the agent whether the booking matched"
+        "By checking the store for one booking matching the caller's final goal",
+        "As passed, because the agent confirmed a booking and gave the caller a reference",
+        "By the word error rate of the caller's turns, against what each card says",
+        "By asking the agent at the end of the call whether the booking matched"
       ],
       "correct": [
-        1
+        0
       ],
       "explanation": "The store is what the visitor will find; the agent's words can announce a booking with the wrong date.",
       "misconceptions": [
-        "Trusts the system's own claim",
         "",
+        "Trusts the system's own claim",
         "Measures transcription, not the task",
         "Asks the system under test to grade itself"
       ],
@@ -1391,20 +1391,20 @@
       "type": "single",
       "prompt": "In 6 of 20 simulated calls the booking carries the wrong date. Transcript WER is low, and in every failing call the read-back of the corrected date was confirmed. Where is the fault?",
       "options": [
-        "In the recogniser, on dates",
-        "In the agent, which called the tool with the first-heard slots",
+        "In the recogniser, which mishears dates from some callers",
+        "In the store, which saved the wrong field of the booking",
         "In the simulated callers, which said yes too quickly",
-        "In the store, which saved the wrong field"
+        "In the agent, which called the tool with the first-heard slots"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "The read-back caught the recogniser's error and the caller confirmed the right date, so the stale arguments came from the agent.",
       "misconceptions": [
         "Blames the recogniser for an error that was caught",
-        "",
+        "Blames a tool that stored exactly what it was given",
         "Blames the test for the system's behaviour",
-        "Blames a tool that stored exactly what it was given"
+        ""
       ],
       "lo": [
         "LO5",
@@ -1452,7 +1452,7 @@
       "type": "single",
       "prompt": "The cascaded design costs 0.87 SAR a call at 18,000 calls a month; a hosted design costs 3.04 SAR a call at any volume. The break-even is about 4,900 calls. What happens to the comparison in a pilot of 3,000 calls a month?",
       "options": [
-        "Nothing: the cascade is always cheaper",
+        "Nothing: the cascade stays cheaper at every volume",
         "The hosted design becomes cheaper per call",
         "Both cost the same",
         "The cascade becomes free"
@@ -1482,20 +1482,20 @@
       "type": "single",
       "prompt": "The data-handling note keeps no caller audio after transcription. What does the team give up?",
       "options": [
-        "Nothing",
-        "The ability to re-evaluate recognisers on production calls without a separate consented collection",
-        "The ability to book visits",
-        "The latency trace"
+        "Nothing, because the transcripts keep all that an evaluation of the line needs",
+        "The latency trace, because time to first audio is read from the stored audio",
+        "The ability to book visits, because the booking tool works from the caller's audio",
+        "The ability to re-test recognisers on real calls without a new, consented collection"
       ],
       "correct": [
-        1
+        3
       ],
       "explanation": "Without audio, Day 2's evaluation cannot be repeated on real calls; a consented collection becomes the route.",
       "misconceptions": [
         "Assumes minimising data has no cost",
-        "",
+        "Confuses audio with timing data that holds no speech",
         "Confuses audio with the booking itself",
-        "Confuses audio with timing data that holds no speech"
+        ""
       ],
       "lo": [
         "LO6"
@@ -1510,12 +1510,12 @@
     {
       "id": "q-d4-disclosure",
       "type": "single",
-      "prompt": "Where in the call should Rahhal tell callers that it is an automated assistant with a generated voice?",
+      "prompt": "Where in the call should the booking line tell callers that it is an automated assistant with a generated voice?",
       "options": [
-        "At the end, with the booking reference",
-        "Only if the caller asks",
-        "In the first line, in the caller's language, before any personal question",
-        "In the terms on the website"
+        "At the end of the call, with the booking reference and a goodbye",
+        "Only if the caller asks whether they are talking to a person",
+        "First, in the caller's language, before any personal question",
+        "In the terms of use published on the authority's booking website"
       ],
       "correct": [
         2
@@ -1534,6 +1534,632 @@
       "day": 4,
       "session": 4,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-width-budget",
+      "type": "single",
+      "prompt": "The photo-reporting service must read the trail-marker code on at least 90% of photos. A test on 40 photos at three widths gave these results.\nWidth 480 px: 34 of 40 codes read; 190 image tokens per photo.\nWidth 800 px: 38 of 40 codes read; 520 image tokens per photo.\nWidth 1,600 px: 40 of 40 codes read; 2,010 image tokens per photo.\nVolume: 12,000 photos a month.\nPrice: 6 SAR per million input tokens.\nWhich width should the team deploy, and what do its image tokens cost a month?",
+      "options": [
+        "Width 480 px, because it is the cheapest: about 13.68 SAR a month in image tokens",
+        "Width 800 px, the cheapest width that meets the target: about 37.44 SAR a month",
+        "Width 1,600 px, because only it reads every code: about 144.72 SAR a month",
+        "Width 800 px, the cheapest width that meets the target: about 37,440 SAR a month"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "480 px reads 34 / 40 = 85%, below the 90% target. 800 px reads 38 / 40 = 95%, so it is the cheapest width that meets it. Its tokens: 12,000 × 520 = 6,240,000 = 6.24 million, × 6 SAR = 37.44 SAR a month.",
+      "misconceptions": [
+        "Chooses on cost alone and misses that 85% is below the 90% target",
+        "",
+        "Treats the highest accuracy as required when the target is 90%",
+        "Reads the price as per thousand tokens instead of per million"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "resolution-table",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-severity-case",
+      "type": "single",
+      "prompt": "The chief ranger's work queue is ordered by the severity field of each incident record. The team compares two extraction models on 50 reference photos. Model K is open-weight and runs on a node that the authority rents inside the Kingdom. Model H is a hosted service whose processing region is outside the Kingdom. Many photos show visitors' faces, which the data protection officer treats as personal data under the Personal Data Protection Law (PDPL).\nModel K: mean field accuracy 0.90; severity 0.78; site code 0.96; cost 0.004 SAR per photo.\nModel H: mean field accuracy 0.95; severity 0.96; site code 0.98; cost 0.011 SAR per photo.\nThe officer has not approved any transfer of photos outside the Kingdom. What should the engineer recommend now?",
+      "options": [
+        "Deploy Model H now, because its mean accuracy is higher and the extra cost is small",
+        "Deploy Model K alone, because its mean field accuracy of 0.90 is close enough to H",
+        "Run both models on every photo and keep the severity from H whenever the two disagree",
+        "Deploy K with a ranger checking severity, and ask the officer to assess H's transfer"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Only K may receive the photos today, because H processes them outside the Kingdom without the officer's approval. K's mean of 0.90 hides a severity accuracy of 0.78 on the field that orders the queue, so a person checks severity until H's transfer is assessed or K improves.",
+      "misconceptions": [
+        "Ignores that photos with faces may not leave the Kingdom without approval",
+        "Reads the mean and misses that severity, the field that orders the queue, is only 0.78",
+        "Still sends every photo outside the Kingdom, so the transfer problem remains",
+        ""
+      ],
+      "lo": [
+        "LO1",
+        "LO6"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "open-against-hosted",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-box-match",
+      "type": "single",
+      "prompt": "One photo is scored with boxes written as [x0, y0, x1, y1] in pixels. A match needs the same label and an intersection over union (IoU) of at least 0.5.\nReference rock: [100, 100, 200, 200].\nReference sign: [300, 50, 340, 130].\nPredicted rock: [150, 100, 250, 200].\nPredicted sign: [302, 52, 338, 128].\nPredicted litter: [400, 300, 420, 320].\nWhat are the box precision and recall on this photo?",
+      "options": [
+        "Precision 0.67 and recall 1.00, because both labelled objects were named by the model",
+        "Precision 0.33 and recall 0.50, because only the sign box reaches an IoU of 0.5",
+        "Precision 0.50 and recall 0.33, because one of the two reference boxes was matched",
+        "Precision 0.50 and recall 0.50, because the litter box has no reference and is left out"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Rock: the overlap is 50 × 100 = 5,000 over a union of 10,000 + 10,000 − 5,000 = 15,000, so IoU 0.33: no match. Sign: the predicted box lies inside the reference, 2,736 / 3,200 = 0.86: a match. One hit: precision 1 / 3 predicted = 0.33, recall 1 / 2 references = 0.50.",
+      "misconceptions": [
+        "Scores labels only and ignores where the boxes are",
+        "",
+        "Swaps precision and recall",
+        "Drops an unmatched prediction instead of counting it against precision"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "match-then-count",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-image-text-controls",
+      "type": "multi",
+      "prompt": "The photo-reporting service's defences against instructions written in photos were tested on 40 photos with an injected sign and 50 photos of ordinary signs.\nPrompt rule alone: 6 of the 40 injected signs still lowered the severity.\nPattern check on the extracted sign text, in English and Arabic: flagged 32 of the 40 injected signs, including 4 of those 6; flagged 2 of the 50 ordinary signs.\nA flagged record goes to a ranger before it enters the queue.\nWhich TWO statements does this evidence support? (Choose TWO.)",
+      "options": [
+        "With both layers, 2 of the 40 injected signs lower the severity without being flagged",
+        "The check sends 2 of the 50 ordinary sign photos, 4%, to a ranger for review",
+        "The prompt rule can be dropped, because the check alone flags 32 of the 40 injected signs",
+        "The check should be removed, because 2 false alarms in 50 cost more than they save"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanation": "Six injected signs got past the prompt rule, and the check flagged 4 of them, so 6 − 4 = 2 lower the severity unflagged. The check flagged 2 / 50 = 4% of ordinary signs. Each layer misses what the other catches.",
+      "misconceptions": [
+        "",
+        "",
+        "Treats two layers as substitutes, although the check alone misses 8 of the 40",
+        "Weighs a ranger's short review above a hazard whose severity was lowered"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "defence-in-layers",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-corpus-wer",
+      "type": "single",
+      "prompt": "Two recognisers were scored on the same 80 booking clips with the same normalisation rules.\nReference words in all clips: 640.\nRecogniser P: 52 substitutions; 10 deletions; 18 insertions.\nRecogniser Q: 40 substitutions; 6 deletions; 50 insertions.\nMost of Q's insertions come from three long clips with music in the background.\nWhat are the corpus word error rates (WER), and which recogniser has the lower one?",
+      "options": [
+        "P 0.125 and Q 0.150, so P has the lower corpus word error rate on these clips",
+        "P 0.097 and Q 0.072, so Q has the lower rate, because insertions are not errors",
+        "P 0.123 and Q 0.140, dividing the edits by the number of words in each transcript",
+        "P 0.125 and Q 0.150, so Q is better, because it substitutes fewer words than P"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Corpus WER = (S + D + I) / reference words. P: (52 + 10 + 18) / 640 = 80 / 640 = 0.125. Q: (40 + 6 + 50) / 640 = 96 / 640 = 0.150. Every inserted word is an error the booking agent receives.",
+      "misconceptions": [
+        "",
+        "Leaves insertions out of the count",
+        "Divides by the transcript length instead of the reference length",
+        "Judges by one kind of edit instead of the full rate"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "corpus-or-mean",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-slot-score",
+      "type": "single",
+      "prompt": "The director must choose a recogniser for the booking line. On 60 clips, recogniser M has a word error rate of 0.18 under light rules and 0.14 under full rules. Recogniser N has 0.26 under light rules and 0.11 under full rules. The full rules also merge letter variants such as على and علي. On the words that drive a booking (names, numbers and dates), scored without the letter rules, M has 4 errors in 150 words and N has 15. Which conclusion is best supported?",
+      "options": [
+        "N is better for bookings, because its full-rule word error rate of 0.11 is the lowest",
+        "M is better for bookings, because its error rate on booking words is 0.027 against 0.10",
+        "The two cannot be compared, because their order changes between light and full rules",
+        "Neither can be used, because both stay above a word error rate of 0.10 under every rule set"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The full rules forgive spelling, and they can also forgive a wrong word. On the words that change a booking, scored without the letter rules, M makes 4 / 150 = 0.027 errors and N 15 / 150 = 0.10, nearly four times as many.",
+      "misconceptions": [
+        "Trusts one full-rule figure that can hide errors in names",
+        "",
+        "Treats a change of order under different rules as a reason to stop, instead of stating the rules",
+        "Applies a fixed threshold that the case never set"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "rules-can-hide-errors",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-slices-two",
+      "type": "multi",
+      "prompt": "Recogniser M, full rules, with 95% intervals from 2,000 clip resamples:\nAll 90 clips: WER 0.120; interval 0.095 to 0.147.\nGulf, 18 clips: WER 0.205; interval 0.160 to 0.252.\nTelephone, 34 clips: WER 0.151; interval 0.110 to 0.195.\nEgyptian, 5 clips: WER 0.060; interval 0.000 to 0.140.\nBefore looking, the team set a minimum slice size of 8 clips. Which TWO statements belong in the report? (Choose TWO.)",
+      "options": [
+        "Telephone callers are shown worse served, because their rate of 0.151 is above 0.120",
+        "Gulf callers are shown worse served: their whole interval lies above the overall rate of 0.120",
+        "Egyptian callers are served best, because their rate of 0.060 is the lowest of the slices",
+        "Egyptian callers fall below the minimum of 8 clips: report no rate and ask for more clips"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "A slice is shown worse when its whole interval lies above the overall rate: Gulf starts at 0.160, above 0.120 and above the overall interval. Telephone starts at 0.110, below 0.120, so it is not shown worse, though not shown equal either. Egyptian has 5 clips, under the minimum of 8 set in advance, so the honest line is a request for clips.",
+      "misconceptions": [
+        "Reads the point estimate and ignores the interval",
+        "",
+        "Reports a rate from a slice below the minimum size, with an interval from 0 to 0.140",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "southern-is-worse",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-silence-insertions",
+      "type": "single",
+      "prompt": "A test call has 250 reference words. The recogniser makes 20 errors on the speech itself. With fixed windows of 3 seconds it also writes 30 words on silent stretches and line hum. After a voice activity detector and a no-speech gate, no text arrives from silence, and the 20 speech errors stay. What word error rates does the booking agent receive before and after the gate?",
+      "options": [
+        "0.20 before and 0.08 after, because the 30 inserted words were the whole difference",
+        "0.08 before and after, because words written on silence are not recognition errors",
+        "0.18 before and 0.08 after, dividing the edits by the 280 words that reached the agent",
+        "0.12 before and 0.00 after, because only the words written on silence count as errors"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Before: (20 + 30) / 250 = 0.20. After: 20 / 250 = 0.08. The gate removes the text written on silence; it cannot fix words the recogniser got wrong in real speech.",
+      "misconceptions": [
+        "",
+        "Does not count invented words as errors, although the agent acts on them",
+        "Divides by the transcript length instead of the reference",
+        "Counts only the invented words and forgets the errors made on speech"
+      ],
+      "lo": [
+        "LO4",
+        "LO2"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "two-signals-not-one",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-listening-test",
+      "type": "single",
+      "prompt": "Forty listeners heard booking confirmations and wrote down what they heard. Each row gives the share heard right and its 95% interval.\nDates read as stored digits: 29 of 40; interval 0.57 to 0.84.\nDates in spoken form with the weekday: 39 of 40; interval 0.87 to 1.00.\nNames read as stored: 33 of 40; interval 0.68 to 0.91.\nNames spelled out slowly: 35 of 40; interval 0.74 to 0.95.\nWhich conclusion should go in the design note?",
+      "options": [
+        "Both changes help, because each one raised the number of answers that listeners heard right",
+        "Neither result can be used, because forty listeners in a test are not the line's real callers",
+        "Spoken dates are shown to help; spelled names are not shown to help with 40 listeners",
+        "Neither change is shown to help, because 40 listeners are too few for any conclusion"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "For dates the intervals do not overlap (up to 0.84 against from 0.87), so the spoken form is shown to help. For names they overlap widely (0.68 to 0.91 against 0.74 to 0.95), so a rise of 2 answers in 40 is not shown. Say both, with the numbers.",
+      "misconceptions": [
+        "Reads the point estimates and ignores the intervals",
+        "Treats a stated limit of a test as a reason to report nothing",
+        "",
+        "Ignores that the date intervals do not overlap"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "listening-test",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-stage-budget",
+      "type": "single",
+      "prompt": "The booking line streams its voice from the first sentence of a reply. One traced ordinary turn, with no tool call, has these stages on the path to the first audio:\nEndpoint wait: 520 ms.\nRecogniser final text: 170 ms.\nModel first sentence: 410 ms.\nVoice first audio chunk: 150 ms.\nNetwork to the phone: 70 ms.\nThe budget is 1,200 ms from the end of the caller's speech to the first audio. Which statement is right?",
+      "options": [
+        "The turn takes 410 ms, well within budget, because only the model's time counts against it",
+        "The turn takes 1,150 ms, within budget, because the recogniser works while the caller speaks",
+        "The turn takes 1,320 ms, 120 ms over budget, and the network is the stage to cut first",
+        "The turn takes 1,320 ms, 120 ms over budget, and the endpoint wait is the largest stage"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Every stage on the path to the first sound adds: 520 + 170 + 410 + 150 + 70 = 1,320 ms, which is 120 ms over 1,200. The endpoint wait, 520 ms, is the largest share, and the network, 70 ms, the smallest.",
+      "misconceptions": [
+        "Counts only the model and forgets the other stages on the path",
+        "Assumes the final text needs no time after the caller stops",
+        "Picks the smallest stage, which cannot remove 120 ms",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "ttfa-stages",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-threshold-hold",
+      "type": "single",
+      "prompt": "After the endpoint, the booking line's pipeline takes 680 ms to the first audio, and the budget is 1,250 ms. Callers pause for up to 1,000 ms inside a turn, mostly after words such as \"for\" or \"on\" before a number. What is the longest silence threshold that keeps replies within budget, and what should the team do?",
+      "options": [
+        "570 ms; keep it, and wait 600 ms longer only after words that come before a number",
+        "1,000 ms; it never cuts in, and a late reply matters less than an interruption",
+        "570 ms; keep it on every turn, and accept the remaining cut-ins as unavoidable",
+        "1,930 ms; the threshold may use the whole budget plus the pipeline's own time"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The threshold and the pipeline share the budget: 1,250 − 680 = 570 ms. Pauses of up to 1,000 ms are longer than that, so a single threshold either cuts in or is late. Waiting longer only after words that announce a number keeps ordinary replies on time.",
+      "misconceptions": [
+        "",
+        "Makes every reply late: 1,000 + 680 = 1,680 ms",
+        "Stops at the arithmetic and ignores the hold rule that removes most cut-ins",
+        "Adds the pipeline time to the budget instead of subtracting it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "end-of-turn",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-capacity-refusal",
+      "type": "single",
+      "prompt": "The booking tool allows at most 20 visitors a day at each site. For site HT-09 on 2027-01-08, the store already holds three bookings, for 6, 4 and 5 people. A caller asks the booking line for a visit to HT-09 that day for a party of 7, and confirms the read-back. What should happen when the booking line calls the booking tool?",
+      "options": [
+        "The tool books all 7 people, because the caller confirmed the party size in the read-back",
+        "The tool books 5 of the 7 people, and the booking line tells the caller that the visit is booked",
+        "The tool refuses with a sentence saying that only 5 places are left, and the booking line says it",
+        "The model works out the free places from the call so far and decides whether to book"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The day holds 6 + 4 + 5 = 15 visitors, so 20 − 15 = 5 places are left, fewer than 7. The tool, not the model, must refuse, and its error text is written for the caller's ear so that the booking line can offer another day.",
+      "misconceptions": [
+        "Treats the caller's confirmation as overriding the tool's own checks",
+        "Books part of the party and reports it as the whole booking",
+        "",
+        "Trusts the model to enforce a rule that only the tool can check"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "tool-checks",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-coverage-expected",
+      "type": "single",
+      "prompt": "The pool for a sign-off test set holds 300 items.\nSouthern callers: 12 items in the pool.\nTelephone calls: 90 items in the pool.\nSeeded failures from the failure log: 20 items in the pool.\nTargets for the 75-item test set: at least 6 southern; at least 20 telephone; at least 10 seeded failures.\nA colleague proposes a simple random 75. How many of each should the team expect, and what should it do?",
+      "options": [
+        "Expect 3, 22.5 and 5; a random draw is fair, so keep the 75 items as drawn",
+        "Expect 6, 20 and 10; a random draw meets each target on average, so no change",
+        "Expect 3, 22.5 and 5; select items for the unmet targets first, then fill at random",
+        "Expect 3, 22.5 and 5; copy southern items twice so that the set reaches 6 of them"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A random 75 of 300 takes a quarter of each group: 12 / 4 = 3 southern, 90 / 4 = 22.5 telephone and 20 / 4 = 5 seeded failures. Two targets fail, so the set is selected for coverage first, with a seeded random fill after.",
+      "misconceptions": [
+        "Accepts a set that cannot answer the sign-off questions for two groups",
+        "Reads the targets as the expected counts of a random draw",
+        "",
+        "Duplicates items, which measures the same calls twice instead of more callers"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 1,
+      "slide": "random-set",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-sim-case",
+      "type": "single",
+      "prompt": "The team ran 24 simulated callers against the release candidate of the booking line and graded each call from the booking store. Each card gives a caller a goal, a dialect and a way of behaving, and every caller turn passes through a stand-in recogniser.\nTask success: 18 of 24 calls.\nWrong party size: 4 calls; in each, the caller changed the party size after the read-back, and the new size was read back correctly.\nNo booking: 2 calls; in each, the booking tool timed out after 3,000 ms and the booking line still said \"Your visit is booked\".\nTranscript word error rate over all caller turns: 0.03.\nThe platform engineer suggests replacing the recogniser first, because 6 calls failed. What should the team fix first?",
+      "options": [
+        "The recogniser, because six failed calls show that the agent heard the callers wrongly",
+        "The agent: book with the last confirmed slots, and say booked only after the tool returns",
+        "The booking tool, because it stored the wrong party size in four of the calls",
+        "The caller cards, because callers who change their minds are not realistic tests"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The transcripts are good (0.03) and the corrected sizes were read back right, so the recogniser is not the cause. In 4 calls the agent booked with stale slots, and in 2 it claimed a booking the tool never made. All 6 failures are agent behaviour.",
+      "misconceptions": [
+        "Blames the recogniser although the transcripts and read-backs were right",
+        "",
+        "Blames a tool that stored the arguments it was given",
+        "Discards the test that found the fault"
+      ],
+      "lo": [
+        "LO5",
+        "LO3"
+      ],
+      "day": 4,
+      "session": 2,
+      "slide": "transcript-or-task",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-volume-case",
+      "type": "single",
+      "prompt": "The authority will run a six-month pilot of the booking line at 4,000 calls a month, then launch at 15,000 calls a month. Calls last 4 minutes on average. The decision record may name a different design for each phase; moving between designs is a small change, because both use the same booking tool and phone line.\nCascaded, open-weight: one rented node in the Kingdom at 22,000 SAR a month, plus 0.03 SAR a minute.\nHosted speech-to-speech: 1.10 SAR a minute, in an in-Kingdom region the data protection officer has approved.\nTask success: 52 of 60 against 55 of 60, with overlapping 95% intervals.\n90th-percentile time to first audio: 1,150 ms against 820 ms; the budget is 1,200 ms.\nWhich plan does the evidence best support?",
+      "options": [
+        "Hosted in the pilot at 4.40 SAR a call, then the cascade at launch at 1.59 SAR",
+        "Hosted for both phases, because it succeeded on 3 more calls and answers 330 ms faster",
+        "The cascade for both phases, because at 15,000 calls a month it costs 1.59 SAR a call",
+        "The cascade for both phases, because callers' voice data must stay on a node the authority rents"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Hosted: 1.10 × 4 = 4.40 SAR a call at any volume. Cascade: 22,000 / 4,000 + 0.03 × 4 = 5.62 SAR in the pilot and 22,000 / 15,000 + 0.12 = 1.59 SAR at launch; the costs are equal near 22,000 / 4.28 = 5,140 calls. Both meet the latency budget and success is not shown to differ, so cost decides each phase.",
+      "misconceptions": [
+        "",
+        "Reads overlapping intervals as a difference and ignores cost",
+        "Ignores that the pilot volume is below the break-even of about 5,140 calls",
+        "Ignores that the hosted region is in the Kingdom and approved"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 3,
+      "slide": "volume-curve",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-redaction-rates",
+      "type": "single",
+      "prompt": "Before transcripts are stored, a redactor replaces phone numbers, national ID numbers and email addresses. On a check sample, a reviewer found 50 identifiers. The redactor replaced 48 spans: 44 were identifiers, and 4 were booking codes that the service needs. It missed 6 identifiers. Which statement about the redactor is right?",
+      "options": [
+        "Recall is 0.92 and precision 0.88, so it misses fewer identifiers than it wrongly removes",
+        "Recall is 0.96 and precision 1.00, because 48 of the 50 identifiers were replaced",
+        "Recall is 0.88 and precision 0.92; the 6 missed identifiers keep transcripts personal data",
+        "Recall is 0.88 and precision 0.92, so the redacted transcripts may now be published openly"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Precision = 44 / 48 = 0.92 of the replaced spans were identifiers. Recall = 44 / 50 = 0.88 of the identifiers were replaced. Six identifiers remain in stored text, so the transcripts are still personal data and stay restricted.",
+      "misconceptions": [
+        "Swaps precision and recall",
+        "Counts every replaced span as a found identifier, booking codes included",
+        "",
+        "Treats a redactor with misses as making the text anonymous"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 4,
+      "slide": "redaction",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-unknown-field",
+      "type": "single",
+      "prompt": "In the photo-reporting service's schema, site_code may be null when the marker cannot be read. On 200 photos, allowing null turned 9 wrong codes into 9 empty ones. Why is an empty field better than a guess here?",
+      "options": [
+        "An empty code raises field accuracy, because null values are left out of the score",
+        "An empty code makes the reply pass validation, which a wrong code would have failed",
+        "An empty code lowers the token cost, because the model writes fewer characters",
+        "A person sees an empty code; a wrong code sends a team to the wrong site"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A wrong code is valid and silent: it routes a team to the wrong site. An empty code is visible, so the report goes to a person. The 9 empty fields still count as not read, so they are reported beside accuracy.",
+      "misconceptions": [
+        "Believes nulls are dropped from the score instead of reported",
+        "Forgets that a wrong code such as HT-01 passes validation",
+        "Names a trivial saving that does not explain the design",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "unknown-beats-a-guess",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-grounding-case",
+      "type": "single",
+      "prompt": "The chief ranger wants a model that marks litter in trail photos so that clean-up teams can be sent. A false report sends a team out for nothing; a missed piece of litter is found on the next patrol. The capstone README must report a grounding score: the harmonic mean of box precision and recall at IoU 0.5, times (1 minus the probe invention rate). The team tested two models on 80 reference photos and on 40 clean photos with no litter.\nModel K: box precision 0.80; box recall 0.90; said yes to litter on 10 of the 40 clean photos.\nModel H: box precision 0.90; box recall 0.80; said yes to litter on 2 of the 40 clean photos.\nWhich model and reason should the README give?",
+      "options": [
+        "Model K, because its recall of 0.90 finds more of the litter that is really on the trail",
+        "Either model, because both have the same harmonic mean of precision and recall, 0.85",
+        "Model H, grounding 0.80 against 0.64, because K invents litter on 1 in 4 clean photos",
+        "Model H, with grounding 0.95 against 0.75, because it invents litter on fewer clean photos"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Both harmonic means are 2 × 0.80 × 0.90 / 1.70 = 0.85. K invents on 10 / 40 = 0.25 of clean photos, so 0.85 × 0.75 = 0.64; H on 2 / 40 = 0.05, so 0.85 × 0.95 = 0.80. Here a false report costs more than a miss, so H.",
+      "misconceptions": [
+        "Weighs recall alone when a false report is the costly error",
+        "Leaves the invention rate out of the score",
+        "",
+        "Uses one minus the invention rate without the box score"
+      ],
+      "lo": [
+        "LO1",
+        "LO4"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "grounding-score",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-telephone-band",
+      "type": "single",
+      "prompt": "The booking line's app callers send audio sampled 16,000 times a second; telephone callers arrive at 8,000. Why should telephone calls be a slice of their own in the error report?",
+      "options": [
+        "At 8,000 a second nothing above 4,000 Hz survives, so sounds that differ there are confused",
+        "At 8,000 a second the number of words halves, so each error weighs twice as much",
+        "At 8,000 a second the recogniser takes twice as long, so telephone text arrives later",
+        "At 8,000 a second the dialect mix changes, because only some regions call by telephone"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A sample rate of 8,000 keeps frequencies up to half of it, 4,000 Hz. Sounds that differ above that band reach the recogniser alike, so telephone callers can be served worse and need their own slice.",
+      "misconceptions": [
+        "",
+        "Confuses samples of audio with words of text",
+        "Confuses the sample rate with the recogniser's speed",
+        "Explains a possible population difference instead of the signal itself"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "waveform-to-text",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-streaming-total",
+      "type": "single",
+      "prompt": "A reply of three sentences takes 3,400 ms to generate and speak in full. Without streaming, the caller hears nothing until all of it is ready, about 3,900 ms after they stop speaking. With streaming, the voice starts after the first sentence, at 1,150 ms. The director asks whether streaming makes replies shorter. What does streaming change?",
+      "options": [
+        "It cuts the whole reply from 3,400 to 1,150 ms, because the model writes faster",
+        "It changes nothing that the caller notices, because the reply takes the same total time",
+        "It removes the endpoint wait, because the voice starts before the caller stops",
+        "It moves the first audio from 3,900 to 1,150 ms; the whole reply takes as long"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Streaming starts the voice on the first sentence while the rest is still produced, so the time to first audio falls by 3,900 − 1,150 = 2,750 ms. The work for the whole reply is the same.",
+      "misconceptions": [
+        "Believes streaming speeds up generation",
+        "Ignores that callers feel the wait before the first sound",
+        "Confuses streaming the reply with detecting the end of the caller's turn",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "stream-first-sentence",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30

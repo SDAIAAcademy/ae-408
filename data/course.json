@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.3",
   "build": {
-    "at": "2026-12-14T18:27:39Z",
-    "version": "2027.1.0",
-    "commit": "a43e376"
+    "at": "2026-12-15T07:33:56Z",
+    "version": "2027.2.0",
+    "commit": "7d777f0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-408",
     "code": "AE-408",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Multimodal and Speech Systems Engineering",
     "tagline": "Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost",
-    "description": "Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For the fictional Heritage Trails Authority they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.",
+    "description": "Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 400,
@@ -28,7 +28,8 @@
     },
     "audience": "Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
     "prerequisites": [
-      "AE-301 Applied Natural Language Processing Engineering",
+      "AE-202 Deep Learning and Generative AI Fundamentals",
+      "AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models",
       "AE-303 Evaluation-Driven Development for Language Model Applications",
       "Has built a language model application with structured outputs and tool calls",
       "Computes precision, recall and an error rate with an interval",
@@ -88,8 +89,8 @@
       }
     ],
     "case_study": {
-      "name": "Heritage Trails Authority",
-      "summary": "Heritage Trails Authority is a fictional authority that runs twelve heritage sites and trails, with a photo-reporting service for visitors and rangers (Lamha) and a bilingual voice line for booking guided visits (Rahhal). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used."
+      "name": "An authority that runs heritage sites and trails",
+      "summary": "A fictional authority that runs twelve heritage sites and trails (the case organisation), with a photo-reporting service for visitors and rangers and a bilingual voice line for booking guided visits (the booking line). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used."
     },
     "days": [
       {
@@ -333,9 +334,9 @@
             "title": "Normalisation decides the error rate",
             "summary": "Arabic normalisation rules, written down, change the numbers and the ranking",
             "outcomes": [
-              "Write explicit Arabic normalisation rules for diacritics, letter variants and numerals",
+              "State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts",
               "Recompute error rates under each rule set and explain the change",
-              "Spot a rule that hides a real recognition error"
+              "Score the booking words without the letter rules, to catch errors a rule would hide"
             ],
             "lo": [
               "LO2"
@@ -344,21 +345,21 @@
             "lab": {
               "id": "2.2",
               "title": "Rules before rates",
-              "summary": "Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off.",
+              "summary": "Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.",
               "minutes": 25,
               "href": "../labs/D2_2_normalisation.ipynb",
               "steps": [
                 {
-                  "text": "Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits",
-                  "minutes": 10
+                  "text": "Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670",
+                  "minutes": 4
                 },
                 {
                   "text": "Recompute error rates under three rule sets",
                   "minutes": 7
                 },
                 {
-                  "text": "Which rule moved the rate, and the ranking",
-                  "minutes": 5
+                  "text": "Which rule moved the rate, the ranking, and a second score on booking words",
+                  "minutes": 11
                 },
                 {
                   "text": "Save the rules file the report will cite",
@@ -821,7 +822,7 @@
         "number": null,
         "label": "Capstone",
         "title": "Capstone project presentations",
-        "subtitle": "The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo",
+        "subtitle": "The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo",
         "shape": "",
         "deck": "../slides/capstone.html",
         "md": "../slides/capstone.md",
@@ -830,7 +831,7 @@
       }
     ],
     "capstone": {
-      "summary": "The Heritage Trails booking line and photo-reporting service, or an equivalent system, with test set, sliced evaluation, latency trace and decision record, in a public repository whose README reports measured results, defended live",
+      "summary": "The heritage sites booking line and photo-reporting service, or an equivalent system, with test set, sliced evaluation, latency trace and decision record, in a public repository whose README reports measured results, defended live",
       "submission": "A public GitHub repository with the image pipeline, the speech evaluation, the voice agent, the test set and its simulation, the latency traces and the decision record, whose README reports the measured results and links the script that reproduces them. Then a live defence: the participant runs the system on a call and a photo the assessor supplies and explains one failure from its log.",
       "talk_minutes": 10,
       "qa_minutes": 5,

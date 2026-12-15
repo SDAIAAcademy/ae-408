@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. Rahhal says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?
+**Question:** An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. The booking line says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?
 
 - A. At about the time of an ordinary turn; the result follows when the tool returns
 - B. At about 2,100 ms, after the tool returns
@@ -67,11 +67,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Write them before selecting*
 
+AE-303 sampled traces by language for review. A sign-off set is designed instead: targets first.
+
 | Column | Target in the 60 | Why |
 | --- | --- | --- |
 | Modality | exactly 40 audio, 20 image | both services signed off together |
 | Dialect | at least 5 of each of six | the error-rate report by dialect |
-| Channel | at least 15 telephone | Rahhal is a phone line |
+| Channel | at least 15 telephone | The booking line is a phone line |
 | Code-switched | at least 6 | English words in Arabic calls |
 | Seeded failures | at least 10 | every mode of the failure log tested |
 | Task | 6 per audio task, 4 per image task | every task the services perform |
@@ -117,7 +119,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 #### [day4#hold-out] Keep ten items that nobody tunes on
 
-*Lab 4.1 stretch*
+*Recall · AE-303, golden sets · Lab 4.1 stretch*
 
 - Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone.
 - Stratify it too: a plain random 10 from the 60 held **no seeded failure**; one per modality on purpose gives two.
@@ -174,13 +176,13 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 ```
 
 - **Six behaviours.** cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind.
-- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: what Rahhal hears is not what the card says.
+- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: what the booking line hears is not what the card says.
 
-#### [day4#grade-the-store] Grade the booking in the store, not what Rahhal said
+#### [day4#grade-the-store] Grade the booking in the store, not what the booking line said
 
-*What counts as success*
+*Recall · AE-303, outcome grading*
 
-- **What Rahhal said.** "Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.
+- **What the booking line said.** "Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.
 - **What the store holds.** Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.
 
 > **Reasons, not just pass or fail:** no booking, duplicate, wrong site, wrong date, wrong party.
@@ -208,9 +210,9 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - **0.053** for southern callers, the highest
 
 - heard: Clay Village on 2026-12-23 for 6 people
-- Rahhal: To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?
+- Booking line: To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?
 - heard: no, on 2026-12-20
-- Rahhal: To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?
+- Booking line: To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?
 - heard: yes book it
 - store: HT-06, 2026-12-23, 6
 
@@ -221,14 +223,14 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - The fix: book with the slots the caller **last confirmed**.
 - Re-run the **same** cards: a change that fixes one caller can break another.
 - 20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready.
-- Keep the cards as a **regression suite**: every future change runs them.
+- Keep the cards as a **regression suite**, as in AE-303: every future change runs them.
 - The same run writes the **per-stage latency trace** of the twenty calls: p90 2,086 ms.
 
 #### [day4#checkpoint-2] Whose error is it?
 
 *Checkpoint*
 
-**Question:** A caller says the 20th; the recogniser hears the 23rd; Rahhal reads back the 23rd; the caller says "no, the 20th"; Rahhal reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?
+**Question:** A caller says the 20th; the recogniser hears the 23rd; the booking line reads back the 23rd; the caller says "no, the 20th"; the booking line reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?
 
 - A. A recogniser error on southern dates
 - B. A caller error: they said yes to the wrong date
@@ -401,9 +403,9 @@ Mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) an
 
 *Lab 4.4, step 4*
 
-**Arabic, 4.5 s (good example):** مسارات التراث. أنا رحّال، مساعد آلي بصوت مولّد.
+**Arabic, 4.5 s (good example):** خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.
 
-**English, 4.9 s (good example):** This is Rahhal, an automated assistant with a generated voice.
+**English, 5.0 s (good example):** This booking line is an automated assistant with a generated voice.
 
 > **The case study's rule:** first, in the caller's language, under 6 seconds, before any question about a name or a number.
 
@@ -411,7 +413,7 @@ Mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) an
 
 *Checkpoint*
 
-**Question:** The data protection officer asks how Lamha avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?
+**Question:** The data protection officer asks how the photo-reporting service avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?
 
 - A. Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days
 - B. The terms of use tell visitors not to photograph people

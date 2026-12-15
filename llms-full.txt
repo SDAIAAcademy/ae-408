@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,11 +12,11 @@ source: "https://sdaiaacademy.github.io/ae-408/"
 
 Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost
 
-Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For the fictional Heritage Trails Authority they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
+Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
 
 - **Audience:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
-- **Prerequisites:** AE-301 Applied Natural Language Processing Engineering; AE-303 Evaluation-Driven Development for Language Model Applications; Has built a language model application with structured outputs and tool calls; Computes precision, recall and an error rate with an interval; Setup: a laptop CPU with uv, or Google Colab. Every lab runs without a key on supplied inputs and a scripted stand-in; free keys for OpenRouter and Groq let the model-calling labs use hosted open-weight models. Nothing downloads a model. See labs/README.md.
-- **Case study:** Heritage Trails Authority: Heritage Trails Authority is a fictional authority that runs twelve heritage sites and trails, with a photo-reporting service for visitors and rangers (Lamha) and a bilingual voice line for booking guided visits (Rahhal). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used.
+- **Prerequisites:** AE-202 Deep Learning and Generative AI Fundamentals; AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models; AE-303 Evaluation-Driven Development for Language Model Applications; Has built a language model application with structured outputs and tool calls; Computes precision, recall and an error rate with an interval; Setup: a laptop CPU with uv, or Google Colab. Every lab runs without a key on supplied inputs and a scripted stand-in; free keys for OpenRouter and Groq let the model-calling labs use hosted open-weight models. Nothing downloads a model. See labs/README.md.
+- **Case study:** An authority that runs heritage sites and trails: A fictional authority that runs twelve heritage sites and trails (the case organisation), with a photo-reporting service for visitors and rangers and a bilingual voice line for booking guided visits (the booking line). Participants extract grounded fields from 60 synthetic trail photos, benchmark two open-weight recognisers on 50 sliced clips, build and trace the booking line, test it with simulated callers and write the decision record; all photos, clips, traces and measurements are synthetic and generated with a fixed seed, and no real voice is used.
 
 ## Outcomes
 
@@ -50,14 +50,14 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 > **Day 5 · Capstone.** The booking line and the photo service in a public repository with measured results, defended live on a call and a photo you have not seen.
 
-#### [day1#heritage-trails-authority] Heritage Trails Authority and its two services
+#### [day1#heritage-trails-authority] A heritage authority and its two services
 
 *One case study all week*
 
 A fictional authority with twelve heritage sites and trails, HT-01 to HT-12. You build both services.
 
-- **Lamha لمحة · photo reports.** Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. Lamha turns each photo into an incident record with boxes.
-- **Rahhal رحّال · the booking line.** Callers book guided visits by voice, in Arabic dialects or English. Rahhal listens, confirms, books and reads the booking back.
+- **The photo-reporting service.** Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. The photo-reporting service turns each photo into an incident record with boxes.
+- **The booking line.** Callers book guided visits by voice, in Arabic dialects or English. The booking line listens, confirms, books and reads the booking back.
 
 #### [day1#labs-run-without-a-key] Every lab runs on a laptop, with or without a key
 
@@ -98,7 +98,9 @@ uv run jupyter lab
 
 #### [day1#image-becomes-tokens] An image reaches the model as a grid of visual tokens
 
-*What the model receives*
+*Recall · AE-202, vision-language models*
+
+AE-202 showed patches becoming tokens. New here: the pixels you send set how many, and so the cost.
 
 1. **1 · Resize** to the size the endpoint or your code chose
 2. **2 · Cut** into square patches
@@ -541,7 +543,7 @@ Read twelve Arabic signs, compute character error rate, and test two photos that
 *Tomorrow · Day 2*
 
 - Read the labs README section on speech: how the 50 clips and their recorded transcripts were made.
-- The normalisation lab is AI-off: no assistant writes your rules.
+- The normalisation lab is AI-off: no assistant states your rules or computes your rates.
 - Bring one Arabic word you know is spelled two ways.
 
 ## Day 2: Listening
@@ -569,7 +571,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** On a photo of an empty trail, Lamha returns a box labelled litter with high confidence. The reference has no litter. What do you log?
+**Question:** On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log?
 
 - A. A localisation error: the box missed the litter
 - B. A resolution problem: the photo was sent too small
@@ -674,13 +676,15 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 
 *Session 2*
 
-- Write explicit Arabic normalisation rules for diacritics, letter variants and numerals
+- State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
 - Recompute error rates under each rule set and explain the change
-- Spot a rule that hides a real recognition error
+- Score the booking words without the letter rules, to catch errors a rule would hide
 
 #### [day2#one-word-many-spellings] The same spoken word has several correct spellings
 
-*Why Arabic needs rules first*
+*Recall · AE-202, Arabic normalisation*
+
+AE-202 normalised these for tokens and search. New here: they decide a recogniser's error rate.
 
 | Variation | Written | Also written | Heard the same? |
 | --- | --- | --- | --- |
@@ -691,17 +695,18 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 | Digits | 1288 | ١٢٨٨ | yes |
 | Tatweel | للاطفال | للـاطفال | yes |
 
-#### [day2#rules-as-code] Write each rule as a function, test it, and name the set you report
+#### [day2#rules-as-code] One function per rule, tested, and a named set you report
 
 *Rules you can cite*
 
 ```python
 # file: Lab 2.2
-def diacritics(t):
-    return re.sub("[ً-ْٰ]", "", t)
-
+# AE-202's rules, plus what speech needs
 def alef(t):
-    return re.sub("[أإآٱ]", "ا", t)
+    return alef_ae202(t).replace("ٱ", "ا")
+
+def diacritics(t):
+    return diacritics_ae202(t).replace("\u0670", "")
 
 SETS = {
   "none":  [],
@@ -761,13 +766,13 @@ From 0.517 with no rules to 0.089 with all seven. Punctuation changed nothing: t
 
 Lab 2.2 · 25 min
 
-Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off.
+Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.
 
 [D2_2_normalisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 
-- [ ] Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits (10 min)
+- [ ] Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4 min)
 - [ ] Recompute error rates under three rule sets (7 min)
-- [ ] Which rule moved the rate, and the ranking (5 min)
+- [ ] Which rule moved the rate, the ranking, and a second score on booking words (11 min)
 - [ ] Save the rules file the report will cite (3 min)
 - [ ] ✱ Stretch: Find a pair of words the rules merge that mean different things
 
@@ -793,7 +798,7 @@ Apply three sets of Arabic normalisation rules to supplied transcripts, recomput
 
 #### [day2#resample-clips] Resample clips, not words: words of one clip share a speaker and a line
 
-*Intervals that are honest about dependence*
+*Recall · AE-303, the bootstrap. New: the unit*
 
 ```python
 # file: Lab 2.3
@@ -1079,7 +1084,7 @@ Each digit is said on its own: "forty-eight twenty-one" makes the caller transla
 
 *Checkpoint*
 
-**Question:** Rahhal must confirm booking HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?
+**Question:** The booking line confirms HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?
 
 - A. "Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero."
 - B. "2026-12-11, 12 people. Your code is HTB-1590."
@@ -1117,7 +1122,7 @@ Turn booking confirmations into spoken Arabic and English, synthesise them, and 
 - **Cascaded.** Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said.
 - **Speech-to-speech.** Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model.
 
-> **Rahhal today** is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.
+> **The booking line today** is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.
 
 #### [day3#ttfa-stages] Time to first audio adds every stage on the path to the first sound
 
@@ -1222,7 +1227,7 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 
 *Has the caller finished?*
 
-- The pipeline after the endpoint takes **620 ms** on Rahhal's clock.
+- The pipeline after the endpoint takes **620 ms** on the booking line's clock.
 - So the silence threshold can be at most **580 ms** before every reply is late.
 - Callers pause **up to 1,096 ms** inside a turn, longest before a number or a date.
 
@@ -1230,7 +1235,7 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 - pause: a long silence while the caller thinks
 - caller: the eleventh
 
-> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns: Rahhal cuts in.
+> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns: the booking line cuts in.
 
 #### [day3#threshold-sweep] On silence alone, the best threshold gets half the turns right
 
@@ -1263,7 +1268,7 @@ def hold(text_before):
 
 #### [day3#barge-in] Stop for an interruption; keep talking through "mm"
 
-*When the caller talks over Rahhal*
+*When the caller talks over the booking line*
 
 - **Backchannel.** "mm", "aha", إيه: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter.
 - **Interruption.** "No, the eleventh": 600 ms or more. Stop within 300 ms, and listen.
@@ -1274,12 +1279,12 @@ def hold(text_before):
 
 *Checkpoint*
 
-**Question:** Rahhal cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?
+**Question:** The booking line cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?
 
 - A. Fewer cut-ins and no other change
 - B. Fewer cut-ins, but every reply is late and some callers give up and speak again
 - C. Faster replies, because the recogniser gets more audio
-- D. Rahhal stops reacting when the caller interrupts
+- D. It stops reacting when the caller interrupts
 
 #### [day3#lab-3-3] Tune the end of a turn
 
@@ -1311,7 +1316,7 @@ Tune end-of-turn detection on scripted calls and count false cut-ins and missed 
 
 **Caller, as heard:** أبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص
 
-**Rahhal, booking at once (weak example):** تم الحجز، رقمه HTB-1408.
+**The booking line, booking at once (weak example):** تم الحجز، رقمه HTB-1408.
 
 > **The caller said the 11th.** The booking exists before anyone could notice the 14th.
 
@@ -1379,7 +1384,7 @@ The cost is one turn per call. The wrong bookings were K2 (the 14th for the 11th
 
 *Checkpoint*
 
-**Question:** Rahhal has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?
+**Question:** The booking line has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?
 
 - A. Book, then read the booking back and cancel it if the caller objects
 - B. Book at once: the tool refuses invalid party sizes
@@ -1413,7 +1418,7 @@ Add a booking tool to a provided agent that confirms the key fields aloud before
 *Tomorrow · Day 4*
 
 - Keep today's artifacts: the latency trace and the threshold sweep feed the decision record.
-- Think of one caller who would break Rahhal: the simulated callers of Lab 4.2 are built from such cards.
+- Think of one caller who would break the booking line: the simulated callers of Lab 4.2 are built from such cards.
 - Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.
 
 ## Day 4: Evaluating and choosing
@@ -1441,7 +1446,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 3*
 
-**Question:** An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. Rahhal says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?
+**Question:** An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. The booking line says "one moment, I am booking that" at the normal time. When does the first audio of the booking turn arrive?
 
 - A. At about the time of an ordinary turn; the result follows when the tool returns
 - B. At about 2,100 ms, after the tool returns
@@ -1472,11 +1477,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Write them before selecting*
 
+AE-303 sampled traces by language for review. A sign-off set is designed instead: targets first.
+
 | Column | Target in the 60 | Why |
 | --- | --- | --- |
 | Modality | exactly 40 audio, 20 image | both services signed off together |
 | Dialect | at least 5 of each of six | the error-rate report by dialect |
-| Channel | at least 15 telephone | Rahhal is a phone line |
+| Channel | at least 15 telephone | The booking line is a phone line |
 | Code-switched | at least 6 | English words in Arabic calls |
 | Seeded failures | at least 10 | every mode of the failure log tested |
 | Task | 6 per audio task, 4 per image task | every task the services perform |
@@ -1522,7 +1529,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 #### [day4#hold-out] Keep ten items that nobody tunes on
 
-*Lab 4.1 stretch*
+*Recall · AE-303, golden sets · Lab 4.1 stretch*
 
 - Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone.
 - Stratify it too: a plain random 10 from the 60 held **no seeded failure**; one per modality on purpose gives two.
@@ -1579,13 +1586,13 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 ```
 
 - **Six behaviours.** cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind.
-- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: what Rahhal hears is not what the card says.
+- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: what the booking line hears is not what the card says.
 
-#### [day4#grade-the-store] Grade the booking in the store, not what Rahhal said
+#### [day4#grade-the-store] Grade the booking in the store, not what the booking line said
 
-*What counts as success*
+*Recall · AE-303, outcome grading*
 
-- **What Rahhal said.** "Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.
+- **What the booking line said.** "Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.
 - **What the store holds.** Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.
 
 > **Reasons, not just pass or fail:** no booking, duplicate, wrong site, wrong date, wrong party.
@@ -1613,9 +1620,9 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - **0.053** for southern callers, the highest
 
 - heard: Clay Village on 2026-12-23 for 6 people
-- Rahhal: To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?
+- Booking line: To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?
 - heard: no, on 2026-12-20
-- Rahhal: To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?
+- Booking line: To confirm: Clay Village, on 2026-12-20, for 6. Shall I book?
 - heard: yes book it
 - store: HT-06, 2026-12-23, 6
 
@@ -1626,14 +1633,14 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - The fix: book with the slots the caller **last confirmed**.
 - Re-run the **same** cards: a change that fixes one caller can break another.
 - 20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready.
-- Keep the cards as a **regression suite**: every future change runs them.
+- Keep the cards as a **regression suite**, as in AE-303: every future change runs them.
 - The same run writes the **per-stage latency trace** of the twenty calls: p90 2,086 ms.
 
 #### [day4#checkpoint-2] Whose error is it?
 
 *Checkpoint*
 
-**Question:** A caller says the 20th; the recogniser hears the 23rd; Rahhal reads back the 23rd; the caller says "no, the 20th"; Rahhal reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?
+**Question:** A caller says the 20th; the recogniser hears the 23rd; the booking line reads back the 23rd; the caller says "no, the 20th"; the booking line reads back the 20th; the caller says yes. The store holds the 23rd. What do you log?
 
 - A. A recogniser error on southern dates
 - B. A caller error: they said yes to the wrong date
@@ -1806,9 +1813,9 @@ Mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) an
 
 *Lab 4.4, step 4*
 
-**Arabic, 4.5 s (good example):** مسارات التراث. أنا رحّال، مساعد آلي بصوت مولّد.
+**Arabic, 4.5 s (good example):** خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.
 
-**English, 4.9 s (good example):** This is Rahhal, an automated assistant with a generated voice.
+**English, 5.0 s (good example):** This booking line is an automated assistant with a generated voice.
 
 > **The case study's rule:** first, in the caller's language, under 6 seconds, before any question about a name or a number.
 
@@ -1816,7 +1823,7 @@ Mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) an
 
 *Checkpoint*
 
-**Question:** The data protection officer asks how Lamha avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?
+**Question:** The data protection officer asks how the photo-reporting service avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete?
 
 - A. Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days
 - B. The terms of use tell visitors not to photograph people
@@ -1855,13 +1862,13 @@ Write the data-handling note for recordings and photos and the synthetic-voice d
 
 ## Capstone: Capstone project presentations
 
-The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo
+The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo
 
 #### [capstone#title] Capstone project presentations
 
 *SDAIA Academy · Multimodal and Speech Systems Engineering*
 
-Capstone: The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo
+Capstone: The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo
 
 AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo · 5 min Q&A · AE-408
 
@@ -1891,7 +1898,7 @@ AI Engineering Track · 4 teaching days + capstone day · 10 min talk and demo �
 
 *Format*
 
-- **1 · The system · 2 min.** Lamha and Rahhal, or your equivalent: the design and the decision record in one slide.
+- **1 · The system · 2 min.** The photo-reporting service and the booking line, or your equivalent: the design and the decision record in one slide.
 - **2 · The results · 5 min.** Field accuracy, WER by slice, the latency trace, simulated calls: each with its interval and its test set.
 - **3 · One failure · 3 min.** One failure from your log: the cause, the mitigation and the number before and after.
 

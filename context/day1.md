@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -34,14 +34,14 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 > **Day 5 · Capstone.** The booking line and the photo service in a public repository with measured results, defended live on a call and a photo you have not seen.
 
-#### [day1#heritage-trails-authority] Heritage Trails Authority and its two services
+#### [day1#heritage-trails-authority] A heritage authority and its two services
 
 *One case study all week*
 
 A fictional authority with twelve heritage sites and trails, HT-01 to HT-12. You build both services.
 
-- **Lamha لمحة · photo reports.** Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. Lamha turns each photo into an incident record with boxes.
-- **Rahhal رحّال · the booking line.** Callers book guided visits by voice, in Arabic dialects or English. Rahhal listens, confirms, books and reads the booking back.
+- **The photo-reporting service.** Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. The photo-reporting service turns each photo into an incident record with boxes.
+- **The booking line.** Callers book guided visits by voice, in Arabic dialects or English. The booking line listens, confirms, books and reads the booking back.
 
 #### [day1#labs-run-without-a-key] Every lab runs on a laptop, with or without a key
 
@@ -82,7 +82,9 @@ uv run jupyter lab
 
 #### [day1#image-becomes-tokens] An image reaches the model as a grid of visual tokens
 
-*What the model receives*
+*Recall · AE-202, vision-language models*
+
+AE-202 showed patches becoming tokens. New here: the pixels you send set how many, and so the cost.
 
 1. **1 · Resize** to the size the endpoint or your code chose
 2. **2 · Cut** into square patches
@@ -525,5 +527,5 @@ Read twelve Arabic signs, compute character error rate, and test two photos that
 *Tomorrow · Day 2*
 
 - Read the labs README section on speech: how the 50 clips and their recorded transcripts were made.
-- The normalisation lab is AI-off: no assistant writes your rules.
+- The normalisation lab is AI-off: no assistant states your rules or computes your rates.
 - Bring one Arabic word you know is spelled two ways.

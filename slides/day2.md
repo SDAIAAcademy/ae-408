@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 1*
 
-**Question:** On a photo of an empty trail, Lamha returns a box labelled litter with high confidence. The reference has no litter. What do you log?
+**Question:** On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log?
 
 - A. A localisation error: the box missed the litter
 - B. A resolution problem: the photo was sent too small
@@ -141,13 +141,15 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 
 *Session 2*
 
-- Write explicit Arabic normalisation rules for diacritics, letter variants and numerals
+- State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
 - Recompute error rates under each rule set and explain the change
-- Spot a rule that hides a real recognition error
+- Score the booking words without the letter rules, to catch errors a rule would hide
 
 #### [day2#one-word-many-spellings] The same spoken word has several correct spellings
 
-*Why Arabic needs rules first*
+*Recall · AE-202, Arabic normalisation*
+
+AE-202 normalised these for tokens and search. New here: they decide a recogniser's error rate.
 
 | Variation | Written | Also written | Heard the same? |
 | --- | --- | --- | --- |
@@ -158,17 +160,18 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 | Digits | 1288 | ١٢٨٨ | yes |
 | Tatweel | للاطفال | للـاطفال | yes |
 
-#### [day2#rules-as-code] Write each rule as a function, test it, and name the set you report
+#### [day2#rules-as-code] One function per rule, tested, and a named set you report
 
 *Rules you can cite*
 
 ```python
 # file: Lab 2.2
-def diacritics(t):
-    return re.sub("[ً-ْٰ]", "", t)
-
+# AE-202's rules, plus what speech needs
 def alef(t):
-    return re.sub("[أإآٱ]", "ا", t)
+    return alef_ae202(t).replace("ٱ", "ا")
+
+def diacritics(t):
+    return diacritics_ae202(t).replace("\u0670", "")
 
 SETS = {
   "none":  [],
@@ -228,13 +231,13 @@ From 0.517 with no rules to 0.089 with all seven. Punctuation changed nothing: t
 
 Lab 2.2 · 25 min
 
-Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off.
+Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.
 
 [D2_2_normalisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
 
-- [ ] Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits (10 min)
+- [ ] Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4 min)
 - [ ] Recompute error rates under three rule sets (7 min)
-- [ ] Which rule moved the rate, and the ranking (5 min)
+- [ ] Which rule moved the rate, the ranking, and a second score on booking words (11 min)
 - [ ] Save the rules file the report will cite (3 min)
 - [ ] ✱ Stretch: Find a pair of words the rules merge that mean different things
 
@@ -260,7 +263,7 @@ Apply three sets of Arabic normalisation rules to supplied transcripts, recomput
 
 #### [day2#resample-clips] Resample clips, not words: words of one clip share a speaker and a line
 
-*Intervals that are honest about dependence*
+*Recall · AE-303, the bootstrap. New: the unit*
 
 ```python
 # file: Lab 2.3

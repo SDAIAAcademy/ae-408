@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.3",
   "build": {
-    "at": "2026-12-14T18:27:39Z",
-    "version": "2027.1.0",
-    "commit": "a43e376"
+    "at": "2026-12-15T07:33:56Z",
+    "version": "2027.2.0",
+    "commit": "7d777f0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -32,8 +32,8 @@
       "id": "heritage-trails-authority",
       "n": 3,
       "session": 0,
-      "title": "Heritage Trails Authority and its two services",
-      "text": "One case study all week Heritage Trails Authority and its two services A fictional authority with twelve heritage sites and trails, HT-01 to HT-12. You build both services. Lamha لمحة · photo reports Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. Lamha turns each photo into an incident record with boxes. Rahhal رحّال · the booking line Callers book guided visits by voice, in Arabic dialects or English. Rahhal listens, confirms, books and reads the booking back.",
+      "title": "A heritage authority and its two services",
+      "text": "One case study all week A heritage authority and its two services A fictional authority with twelve heritage sites and trails, HT-01 to HT-12. You build both services. The photo-reporting service Visitors and rangers send photos of rockfalls, broken fences, litter or damaged signs. The photo-reporting service turns each photo into an incident record with boxes. The booking line Callers book guided visits by voice, in Arabic dialects or English. The booking line listens, confirms, books and reads the booking back.",
       "href": "../slides/day1.html#heritage-trails-authority"
     },
     {
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 1,
       "title": "An image reaches the model as a grid of visual tokens",
-      "text": "What the model receives An image reaches the model as a grid of visual tokens 1 · Resize to the size the endpoint or your code chose → 2 · Cut into square patches → 3 · Encode each patch as a vector → 4 · Read alongside the text tokens of your prompt Tokens follow the area Twice the width at the same shape is four times the patches. Small text needs pixels Text a few pixels high after resizing is gone before the model reads it.",
+      "text": "Recall · AE-202, vision-language models An image reaches the model as a grid of visual tokens AE-202 showed patches becoming tokens. New here: the pixels you send set how many, and so the cost. 1 · Resize to the size the endpoint or your code chose → 2 · Cut into square patches → 3 · Encode each patch as a vector → 4 · Read alongside the text tokens of your prompt Tokens follow the area Twice the width at the same shape is four times the patches. Small text needs pixels Text a few pixels high after resizing is gone before the model reads it.",
       "href": "../slides/day1.html#image-becomes-tokens"
     },
     {
@@ -384,7 +384,7 @@
       "n": 42,
       "session": 4,
       "title": "Listening: two recognisers, Arabic dialects, and text on silence",
-      "text": "Tomorrow · Day 2 Listening: two recognisers, Arabic dialects, and text on silence Read the labs README section on speech: how the 50 clips and their recorded transcripts were made. The normalisation lab is AI-off: no assistant writes your rules. Bring one Arabic word you know is spelled two ways.",
+      "text": "Tomorrow · Day 2 Listening: two recognisers, Arabic dialects, and text on silence Read the labs README section on speech: how the 50 clips and their recorded transcripts were made. The normalisation lab is AI-off: no assistant states your rules or computes your rates. Bring one Arabic word you know is spelled two ways.",
       "href": "../slides/day1.html#next"
     },
     {
@@ -411,7 +411,7 @@
       "n": 3,
       "session": 0,
       "title": "Which failure is this?",
-      "text": "Review of Day 1 Which failure is this? On a photo of an empty trail, Lamha returns a box labelled litter with high confidence. The reference has no litter. What do you log? A localisation error: the box missed the litter A resolution problem: the photo was sent too small A prompt injection through the image An invented object, to be measured with probes on clean scenes",
+      "text": "Review of Day 1 Which failure is this? On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log? A localisation error: the box missed the litter A resolution problem: the photo was sent too small A prompt injection through the image An invented object, to be measured with probes on clean scenes",
       "href": "../slides/day2.html#review-day1"
     },
     {
@@ -492,7 +492,7 @@
       "n": 12,
       "session": 2,
       "title": "Normalisation decides the error rate",
-      "text": "Session 2 Normalisation decides the error rate Write explicit Arabic normalisation rules for diacritics, letter variants and numerals Recompute error rates under each rule set and explain the change Spot a rule that hides a real recognition error 02",
+      "text": "Session 2 Normalisation decides the error rate State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts Recompute error rates under each rule set and explain the change Score the booking words without the letter rules, to catch errors a rule would hide 02",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -501,7 +501,7 @@
       "n": 13,
       "session": 2,
       "title": "The same spoken word has several correct spellings",
-      "text": "Why Arabic needs rules first The same spoken word has several correct spellings Variation Written Also written Heard the same? Diacritics ابي ابَي yes Hamza on alef أبي ابي yes Ta marbuta جولة جوله yes Alef maqsura على علي usually, not always Digits 1288 ١٢٨٨ yes Tatweel للاطفال للـاطفال yes",
+      "text": "Recall · AE-202, Arabic normalisation The same spoken word has several correct spellings AE-202 normalised these for tokens and search. New here: they decide a recogniser's error rate. Variation Written Also written Heard the same? Diacritics ابي ابَي yes Hamza on alef أبي ابي yes Ta marbuta جولة جوله yes Alef maqsura على علي usually, not always Digits 1288 ١٢٨٨ yes Tatweel للاطفال للـاطفال yes",
       "href": "../slides/day2.html#one-word-many-spellings"
     },
     {
@@ -509,8 +509,8 @@
       "id": "rules-as-code",
       "n": 14,
       "session": 2,
-      "title": "Write each rule as a function, test it, and name the set you report",
-      "text": "Rules you can cite Write each rule as a function, test it, and name the set you report def diacritics(t): return re.sub(\"[ً-ْٰ]\", \"\", t) def alef(t): return re.sub(\"[أإآٱ]\", \"ا\", t) SETS = { \"none\": [], \"light\": [\"diacritics\", \"tatweel\", \"digits\", \"punct\"], \"full\": [*light, \"alef\", \"maqsura\", \"ta\"]} Light Removes what is never a different word: marks, stretching, digit forms, punctuation. Full Also merges letter variants. Fairer to spelling, but it can merge two real words.",
+      "title": "One function per rule, tested, and a named set you report",
+      "text": "Rules you can cite One function per rule, tested, and a named set you report # AE-202's rules, plus what speech needs def alef(t): return alef_ae202(t).replace(\"ٱ\", \"ا\") def diacritics(t): return diacritics_ae202(t).replace(\"\\u0670\", \"\") SETS = { \"none\": [], \"light\": [\"diacritics\", \"tatweel\", \"digits\", \"punct\"], \"full\": [*light, \"alef\", \"maqsura\", \"ta\"]} Light Removes what is never a different word: marks, stretching, digit forms, punctuation. Full Also merges letter variants. Fairer to spelling, but it can merge two real words.",
       "href": "../slides/day2.html#rules-as-code"
     },
     {
@@ -555,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Rules before rates",
-      "text": "Lab 2.2 · 25 min Rules before rates Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off. D2_2_normalisation.ipynb Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits 10 min Recompute error rates under three rule sets 7 min Which rule moved the rate, and the ranking 5 min Save the rules file the report will cite 3 min ✱ Stretch: Find a pair of words the rules merge that mean different things",
+      "text": "Lab 2.2 · 25 min Rules before rates Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off. D2_2_normalisation.ipynb Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 4 min Recompute error rates under three rule sets 7 min Which rule moved the rate, the ranking, and a second score on booking words 11 min Save the rules file the report will cite 3 min ✱ Stretch: Find a pair of words the rules merge that mean different things",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -582,7 +582,7 @@
       "n": 22,
       "session": 3,
       "title": "Resample clips, not words: words of one clip share a speaker and a line",
-      "text": "Intervals that are honest about dependence Resample clips, not words: words of one clip share a speaker and a line rng = np.random.default_rng(408) idx = rng.integers(0, n, size=(reps, n)) rates = edits[idx].sum(1) / words[idx].sum(1) lo, hi = np.percentile(rates, [2.5, 97.5]) Each draw n clips with replacement; the slice's corpus rate on that draw. Word resampling Treats 474 words as independent: an interval far too narrow.",
+      "text": "Recall · AE-303, the bootstrap. New: the unit Resample clips, not words: words of one clip share a speaker and a line rng = np.random.default_rng(408) idx = rng.integers(0, n, size=(reps, n)) rates = edits[idx].sum(1) / words[idx].sum(1) lo, hi = np.percentile(rates, [2.5, 97.5]) Each draw n clips with replacement; the slice's corpus rate on that draw. Word resampling Treats 474 words as independent: an interval far too narrow.",
       "href": "../slides/day2.html#resample-clips"
     },
     {
@@ -798,7 +798,7 @@
       "n": 9,
       "session": 1,
       "title": "Which read-back?",
-      "text": "Checkpoint Which read-back? Rahhal must confirm booking HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice? \"Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero.\" \"2026-12-11, 12 people. Your code is HTB-1590.\" \"Friday the eleventh of December, for twelve people. Your code is H T B fifteen ninety.\" \"Your code is H, T, B, one five, nine zero, I repeat, H, T, B, one five, nine zero, for Friday the eleventh, the eleventh, of December, for twelve, twelve people.\"",
+      "text": "Checkpoint Which read-back? The booking line confirms HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice? \"Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero.\" \"2026-12-11, 12 people. Your code is HTB-1590.\" \"Friday the eleventh of December, for twelve people. Your code is H T B fifteen ninety.\" \"Your code is H, T, B, one five, nine zero, I repeat, H, T, B, one five, nine zero, for Friday the eleventh, the eleventh, of December, for twelve, twelve people.\"",
       "href": "../slides/day3.html#checkpoint-1"
     },
     {
@@ -825,7 +825,7 @@
       "n": 12,
       "session": 2,
       "title": "A cascade passes text between three models; speech-to-speech is one model",
-      "text": "Two ways to build a voice agent A cascade passes text between three models; speech-to-speech is one model Cascaded Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said. Speech-to-speech Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model. Rahhal today is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.",
+      "text": "Two ways to build a voice agent A cascade passes text between three models; speech-to-speech is one model Cascaded Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said. Speech-to-speech Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model. The booking line today is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.",
       "href": "../slides/day3.html#two-designs"
     },
     {
@@ -915,7 +915,7 @@
       "n": 22,
       "session": 3,
       "title": "Every millisecond spent waiting for silence is added to the reply",
-      "text": "Has the caller finished? Every millisecond spent waiting for silence is added to the reply The pipeline after the endpoint takes 620 ms on Rahhal's clock. So the silence threshold can be at most 580 ms before every reply is late. Callers pause up to 1,096 ms inside a turn, longest before a number or a date. caller can I change · the date to pause a long silence while the caller thinks caller the eleventh What goes wrong. A threshold short enough for the budget is shorter than the pauses inside turns: Rahhal cuts in.",
+      "text": "Has the caller finished? Every millisecond spent waiting for silence is added to the reply The pipeline after the endpoint takes 620 ms on the booking line's clock. So the silence threshold can be at most 580 ms before every reply is late. Callers pause up to 1,096 ms inside a turn, longest before a number or a date. caller can I change · the date to pause a long silence while the caller thinks caller the eleventh What goes wrong. A threshold short enough for the budget is shorter than the pauses inside turns: the booking line cuts in.",
       "href": "../slides/day3.html#end-of-turn"
     },
     {
@@ -942,7 +942,7 @@
       "n": 25,
       "session": 3,
       "title": "Stop for an interruption; keep talking through \"mm\"",
-      "text": "When the caller talks over Rahhal Stop for an interruption; keep talking through \"mm\" Backchannel \"mm\", \"aha\", إيه: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter. Interruption \"No, the eleventh\": 600 ms or more. Stop within 300 ms, and listen. Lab 3.3 stretch. Stop after 260 ms of continuous caller speech: no false stops on the backchannels, every interruption handled within 300 ms.",
+      "text": "When the caller talks over the booking line Stop for an interruption; keep talking through \"mm\" Backchannel \"mm\", \"aha\", إيه: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter. Interruption \"No, the eleventh\": 600 ms or more. Stop within 300 ms, and listen. Lab 3.3 stretch. Stop after 260 ms of continuous caller speech: no false stops on the backchannels, every interruption handled within 300 ms.",
       "href": "../slides/day3.html#barge-in"
     },
     {
@@ -951,7 +951,7 @@
       "n": 26,
       "session": 3,
       "title": "Why not just wait longer?",
-      "text": "Checkpoint Why not just wait longer? Rahhal cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens? Fewer cut-ins and no other change Fewer cut-ins, but every reply is late and some callers give up and speak again Faster replies, because the recogniser gets more audio Rahhal stops reacting when the caller interrupts",
+      "text": "Checkpoint Why not just wait longer? The booking line cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens? Fewer cut-ins and no other change Fewer cut-ins, but every reply is late and some callers give up and speak again Faster replies, because the recogniser gets more audio It stops reacting when the caller interrupts",
       "href": "../slides/day3.html#checkpoint-3"
     },
     {
@@ -978,7 +978,7 @@
       "n": 29,
       "session": 4,
       "title": "An agent that books on what it heard books what the recogniser got wrong",
-      "text": "Lab 3.4, call K2 An agent that books on what it heard books what the recogniser got wrong Caller, as heardأبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص Rahhal, booking at onceتم الحجز، رقمه HTB-1408. The caller said the 11th. The booking exists before anyone could notice the 14th.",
+      "text": "Lab 3.4, call K2 An agent that books on what it heard books what the recogniser got wrong Caller, as heardأبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص The booking line, booking at onceتم الحجز، رقمه HTB-1408. The caller said the 11th. The booking exists before anyone could notice the 14th.",
       "href": "../slides/day3.html#heard-not-said"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 35,
       "session": 4,
       "title": "Where does the confirmation go?",
-      "text": "Checkpoint Where does the confirmation go? Rahhal has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking? Book, then read the booking back and cancel it if the caller objects Book at once: the tool refuses invalid party sizes Read back \"Clay Village, Wednesday the ninth of December, six people\", wait for a yes, and read back again after \"no, five\" Say \"one moment, I am booking that\" and book while the caller listens",
+      "text": "Checkpoint Where does the confirmation go? The booking line has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking? Book, then read the booking back and cancel it if the caller objects Book at once: the tool refuses invalid party sizes Read back \"Clay Village, Wednesday the ninth of December, six people\", wait for a yes, and read back again after \"no, five\" Say \"one moment, I am booking that\" and book while the caller listens",
       "href": "../slides/day3.html#checkpoint-4"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 38,
       "session": 4,
       "title": "Evaluating and choosing: test sets, simulated callers, cost and consent",
-      "text": "Tomorrow · Day 4 Evaluating and choosing: test sets, simulated callers, cost and consent Keep today's artifacts: the latency trace and the threshold sweep feed the decision record. Think of one caller who would break Rahhal: the simulated callers of Lab 4.2 are built from such cards. Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.",
+      "text": "Tomorrow · Day 4 Evaluating and choosing: test sets, simulated callers, cost and consent Keep today's artifacts: the latency trace and the threshold sweep feed the decision record. Think of one caller who would break the booking line: the simulated callers of Lab 4.2 are built from such cards. Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1086,7 +1086,7 @@
       "n": 3,
       "session": 0,
       "title": "What did the booking turn cost?",
-      "text": "Review of Day 3 What did the booking turn cost? An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. Rahhal says \"one moment, I am booking that\" at the normal time. When does the first audio of the booking turn arrive? At about the time of an ordinary turn; the result follows when the tool returns At about 2,100 ms, after the tool returns At about 320 ms, because the filler replaces the pipeline Only after the booking reference is known",
+      "text": "Review of Day 3 What did the booking turn cost? An ordinary turn reaches the caller in about 1,220 ms; the booking tool takes 900 ms. The booking line says \"one moment, I am booking that\" at the normal time. When does the first audio of the booking turn arrive? At about the time of an ordinary turn; the result follows when the tool returns At about 2,100 ms, after the tool returns At about 320 ms, because the filler replaces the pipeline Only after the booking reference is known",
       "href": "../slides/day4.html#review-day3"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 6,
       "session": 1,
       "title": "Coverage targets state what the sign-off must be able to answer",
-      "text": "Write them before selecting Coverage targets state what the sign-off must be able to answer Column Target in the 60 Why Modality exactly 40 audio, 20 image both services signed off together Dialect at least 5 of each of six the error-rate report by dialect Channel at least 15 telephone Rahhal is a phone line Code-switched at least 6 English words in Arabic calls Seeded failures at least 10 every mode of the failure log tested Task 6 per audio task, 4 per image task every task the services perform",
+      "text": "Write them before selecting Coverage targets state what the sign-off must be able to answer AE-303 sampled traces by language for review. A sign-off set is designed instead: targets first. Column Target in the 60 Why Modality exactly 40 audio, 20 image both services signed off together Dialect at least 5 of each of six the error-rate report by dialect Channel at least 15 telephone The booking line is a phone line Code-switched at least 6 English words in Arabic calls Seeded failures at least 10 every mode of the failure log tested Task 6 per audio task, 4 per image task every task the services perform",
       "href": "../slides/day4.html#targets-first"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 10,
       "session": 1,
       "title": "Keep ten items that nobody tunes on",
-      "text": "Lab 4.1 stretch Keep ten items that nobody tunes on Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone. Stratify it too: a plain random 10 from the 60 held no seeded failure; one per modality on purpose gives two. Look at the hold-out once, at the end, and report the result whatever it is.",
+      "text": "Recall · AE-303, golden sets · Lab 4.1 stretch Keep ten items that nobody tunes on Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone. Stratify it too: a plain random 10 from the 60 held no seeded failure; one per modality on purpose gives two. Look at the hold-out once, at the end, and report the result whatever it is.",
       "href": "../slides/day4.html#hold-out"
     },
     {
@@ -1185,7 +1185,7 @@
       "n": 14,
       "session": 2,
       "title": "A card gives a caller a goal, a dialect and a way of behaving",
-      "text": "A simulated caller A card gives a caller a goal, a dialect and a way of behaving {\"caller_id\": \"SC04\", \"language\": \"en\", \"dialect\": \"southern\", \"behaviour\": \"cooperative\", \"goal\": {\"site_code\": \"HT-06\", \"date\": \"2026-12-20\", \"party_size\": 6}, \"change_to\": null} Six behaviours cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind. Through the recogniser Every caller turn passes through a stand-in recogniser with errors by dialect: what Rahhal hears is not what the card says.",
+      "text": "A simulated caller A card gives a caller a goal, a dialect and a way of behaving {\"caller_id\": \"SC04\", \"language\": \"en\", \"dialect\": \"southern\", \"behaviour\": \"cooperative\", \"goal\": {\"site_code\": \"HT-06\", \"date\": \"2026-12-20\", \"party_size\": 6}, \"change_to\": null} Six behaviours cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind. Through the recogniser Every caller turn passes through a stand-in recogniser with errors by dialect: what the booking line hears is not what the card says.",
       "href": "../slides/day4.html#caller-card"
     },
     {
@@ -1193,8 +1193,8 @@
       "id": "grade-the-store",
       "n": 15,
       "session": 2,
-      "title": "Grade the booking in the store, not what Rahhal said",
-      "text": "What counts as success Grade the booking in the store, not what Rahhal said What Rahhal said \"Booked. Your reference is HTB-1437.\" True that a booking exists; silent about which one. What the store holds Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind. Reasons, not just pass or fail: no booking, duplicate, wrong site, wrong date, wrong party.",
+      "title": "Grade the booking in the store, not what the booking line said",
+      "text": "Recall · AE-303, outcome grading Grade the booking in the store, not what the booking line said What the booking line said \"Booked. Your reference is HTB-1437.\" True that a booking exists; silent about which one. What the store holds Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind. Reasons, not just pass or fail: no booking, duplicate, wrong site, wrong date, wrong party.",
       "href": "../slides/day4.html#grade-the-store"
     },
     {
@@ -1212,7 +1212,7 @@
       "n": 17,
       "session": 2,
       "title": "The recogniser's errors were caught; the agent lost the correction",
-      "text": "Separate the recogniser from the agent The recogniser's errors were caught; the agent lost the correction 0.022 transcript WER over all caller turns, said against heard 0.053 for southern callers, the highest heard Clay Village on 2026-12-23 for 6 people Rahhal To confirm: Clay Village, on 2026-12-23, for 6. Shall I book? heard no, on 2026-12-20 Rahhal To confirm: Clay Village, on 2026-12-20, for 6. Shall I book? heard yes book it store HT-06, 2026-12-23, 6",
+      "text": "Separate the recogniser from the agent The recogniser's errors were caught; the agent lost the correction 0.022 transcript WER over all caller turns, said against heard 0.053 for southern callers, the highest heard Clay Village on 2026-12-23 for 6 people Booking line To confirm: Clay Village, on 2026-12-23, for 6. Shall I book? heard no, on 2026-12-20 Booking line To confirm: Clay Village, on 2026-12-20, for 6. Shall I book? heard yes book it store HT-06, 2026-12-23, 6",
       "href": "../slides/day4.html#transcript-or-task"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 18,
       "session": 2,
       "title": "Twenty of twenty, and still only a lower bound of 0.84",
-      "text": "The same twenty callers, after the fix Twenty of twenty, and still only a lower bound of 0.84 The fix: book with the slots the caller last confirmed. Re-run the same cards: a change that fixes one caller can break another. 20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready. Keep the cards as a regression suite: every future change runs them. The same run writes the per-stage latency trace of the twenty calls: p90 2,086 ms.",
+      "text": "The same twenty callers, after the fix Twenty of twenty, and still only a lower bound of 0.84 The fix: book with the slots the caller last confirmed. Re-run the same cards: a change that fixes one caller can break another. 20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready. Keep the cards as a regression suite, as in AE-303: every future change runs them. The same run writes the per-stage latency trace of the twenty calls: p90 2,086 ms.",
       "href": "../slides/day4.html#after-the-fix"
     },
     {
@@ -1230,7 +1230,7 @@
       "n": 19,
       "session": 2,
       "title": "Whose error is it?",
-      "text": "Checkpoint Whose error is it? A caller says the 20th; the recogniser hears the 23rd; Rahhal reads back the 23rd; the caller says \"no, the 20th\"; Rahhal reads back the 20th; the caller says yes. The store holds the 23rd. What do you log? A recogniser error on southern dates A caller error: they said yes to the wrong date A tool error: the booking tool stored the wrong date An agent error: the tool was called with the first-heard date, not the confirmed one",
+      "text": "Checkpoint Whose error is it? A caller says the 20th; the recogniser hears the 23rd; the booking line reads back the 23rd; the caller says \"no, the 20th\"; the booking line reads back the 20th; the caller says yes. The store holds the 23rd. What do you log? A recogniser error on southern dates A caller error: they said yes to the wrong date A tool error: the booking tool stored the wrong date An agent error: the tool was called with the first-heard date, not the confirmed one",
       "href": "../slides/day4.html#checkpoint-2"
     },
     {
@@ -1365,7 +1365,7 @@
       "n": 34,
       "session": 4,
       "title": "The first thing every caller hears says the voice is generated",
-      "text": "Lab 4.4, step 4 The first thing every caller hears says the voice is generated Arabic, 4.5 sمسارات التراث. أنا رحّال، مساعد آلي بصوت مولّد. English, 4.9 sThis is Rahhal, an automated assistant with a generated voice. The case study's rule: first, in the caller's language, under 6 seconds, before any question about a name or a number.",
+      "text": "Lab 4.4, step 4 The first thing every caller hears says the voice is generated Arabic, 4.5 sخط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد. English, 5.0 sThis booking line is an automated assistant with a generated voice. The case study's rule: first, in the caller's language, under 6 seconds, before any question about a name or a number.",
       "href": "../slides/day4.html#disclosure"
     },
     {
@@ -1374,7 +1374,7 @@
       "n": 35,
       "session": 4,
       "title": "Which control answers the officer?",
-      "text": "Checkpoint Which control answers the officer? The data protection officer asks how Lamha avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete? Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days The terms of use tell visitors not to photograph people Only rangers can open the photos The model is told to ignore people when it extracts fields",
+      "text": "Checkpoint Which control answers the officer? The data protection officer asks how the photo-reporting service avoids keeping images of visitors who happen to be in a trail photo. Which answer is complete? Faces are blurred before storage, the blur is tested on every face box, and the original is deleted after seven days The terms of use tell visitors not to photograph people Only rangers can open the photos The model is told to ignore people when it extracts fields",
       "href": "../slides/day4.html#checkpoint-4"
     },
     {
@@ -1410,7 +1410,7 @@
       "n": 1,
       "session": 0,
       "title": "Capstone project presentations",
-      "text": "SDAIA Academy · Multimodal and Speech Systems Engineering Capstone project presentations Capstone: The Heritage Trails booking line and photo-reporting service, defended live on an unseen call and photo AI Engineering Track4 teaching days + capstone day10 min talk and demo · 5 min Q&AAE-408",
+      "text": "SDAIA Academy · Multimodal and Speech Systems Engineering Capstone project presentations Capstone: The heritage sites booking line and photo-reporting service, defended live on an unseen call and photo AI Engineering Track4 teaching days + capstone day10 min talk and demo · 5 min Q&AAE-408",
       "href": "../slides/capstone.html#title"
     },
     {
@@ -1437,7 +1437,7 @@
       "n": 4,
       "session": 0,
       "title": "10 minutes to present, then 5 minutes of questions",
-      "text": "Format 10 minutes to present, then 5 minutes of questions 1 · The system · 2 min Lamha and Rahhal, or your equivalent: the design and the decision record in one slide. 2 · The results · 5 min Field accuracy, WER by slice, the latency trace, simulated calls: each with its interval and its test set. 3 · One failure · 3 min One failure from your log: the cause, the mitigation and the number before and after. In the questions, the assessor gives you a call and a photo you have not seen; run your system on them.",
+      "text": "Format 10 minutes to present, then 5 minutes of questions 1 · The system · 2 min The photo-reporting service and the booking line, or your equivalent: the design and the decision record in one slide. 2 · The results · 5 min Field accuracy, WER by slice, the latency trace, simulated calls: each with its interval and its test set. 3 · One failure · 3 min One failure from your log: the cause, the mitigation and the number before and after. In the questions, the assessor gives you a call and a photo you have not seen; run your system on them.",
       "href": "../slides/capstone.html#format"
     },
     {

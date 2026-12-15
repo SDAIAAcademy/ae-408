@@ -1,10 +1,10 @@
-"""Rahhal (رحّال), the reference booking line of the AE-408 labs, and the pieces around it.
+"""The reference booking line of the AE-408 labs, and the pieces around it.
 
-    import rahhal as R
+    import booking_line as R
 
 - `Store`: the booking store, with a capacity per site and day.
 - `parse_slots(text)`: the stand-in language model's understanding of a caller turn (site, date, party size, yes/no).
-- `Rahhal`: a cascaded voice agent over text turns. Its policy is scripted (deterministic), its clock is modelled
+- `BookingLine`: a cascaded voice agent over text turns. Its policy is scripted (deterministic), its clock is modelled
   per stage: endpointing, recognition, the model's first token, a tool call, synthesis and the network. A trace of
   every turn is kept in `agent.trace`.
 - `Caller` and `run_call`: simulated callers from the cards of data/callers.jsonl (Lab 4.2).
@@ -124,7 +124,7 @@ ASK = {"site_code": ("Which site would you like to visit?", "أي موقع تح�
 
 
 @dataclass
-class Rahhal:
+class BookingLine:
     """A cascaded booking agent over text turns.
 
     book_tool: a function (site_code, date, party_size, name) -> booking reference, or None for no tool.
@@ -283,7 +283,7 @@ class Caller:
         return "شكرا" if lang == "ar" else "thank you"
 
 
-def run_call(card: dict, agent: "Rahhal", max_turns: int = 8) -> dict:
+def run_call(card: dict, agent: "BookingLine", max_turns: int = 8) -> dict:
     """Run one simulated call. Returns the turns (what was said, what the recogniser heard, the agent's reply)."""
     card = json.loads(json.dumps(card))
     caller = Caller(card)

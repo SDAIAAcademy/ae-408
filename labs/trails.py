@@ -1,4 +1,4 @@
-"""Helpers for the AE-408 labs: the Heritage Trails Authority case.
+"""Helpers for the AE-408 labs: the case of a fictional authority that runs heritage sites and trails.
 
     import trails as U
 

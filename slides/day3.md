@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -106,7 +106,7 @@ Each digit is said on its own: "forty-eight twenty-one" makes the caller transla
 
 *Checkpoint*
 
-**Question:** Rahhal must confirm booking HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?
+**Question:** The booking line confirms HTB-1590 for twelve people on 2026-12-11. Which line goes to the voice?
 
 - A. "Friday the eleventh of December, for twelve people. Your code is H, T, B, one five, nine zero."
 - B. "2026-12-11, 12 people. Your code is HTB-1590."
@@ -144,7 +144,7 @@ Turn booking confirmations into spoken Arabic and English, synthesise them, and 
 - **Cascaded.** Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said.
 - **Speech-to-speech.** Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model.
 
-> **Rahhal today** is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.
+> **The booking line today** is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.
 
 #### [day3#ttfa-stages] Time to first audio adds every stage on the path to the first sound
 
@@ -249,7 +249,7 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 
 *Has the caller finished?*
 
-- The pipeline after the endpoint takes **620 ms** on Rahhal's clock.
+- The pipeline after the endpoint takes **620 ms** on the booking line's clock.
 - So the silence threshold can be at most **580 ms** before every reply is late.
 - Callers pause **up to 1,096 ms** inside a turn, longest before a number or a date.
 
@@ -257,7 +257,7 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 - pause: a long silence while the caller thinks
 - caller: the eleventh
 
-> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns: Rahhal cuts in.
+> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns: the booking line cuts in.
 
 #### [day3#threshold-sweep] On silence alone, the best threshold gets half the turns right
 
@@ -290,7 +290,7 @@ def hold(text_before):
 
 #### [day3#barge-in] Stop for an interruption; keep talking through "mm"
 
-*When the caller talks over Rahhal*
+*When the caller talks over the booking line*
 
 - **Backchannel.** "mm", "aha", إيه: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter.
 - **Interruption.** "No, the eleventh": 600 ms or more. Stop within 300 ms, and listen.
@@ -301,12 +301,12 @@ def hold(text_before):
 
 *Checkpoint*
 
-**Question:** Rahhal cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?
+**Question:** The booking line cuts in on callers who pause before a date. The pipeline after the endpoint takes 620 ms and the budget is 1,200 ms. A colleague proposes raising the silence threshold from 500 to 900 ms for every turn. What happens?
 
 - A. Fewer cut-ins and no other change
 - B. Fewer cut-ins, but every reply is late and some callers give up and speak again
 - C. Faster replies, because the recogniser gets more audio
-- D. Rahhal stops reacting when the caller interrupts
+- D. It stops reacting when the caller interrupts
 
 #### [day3#lab-3-3] Tune the end of a turn
 
@@ -338,7 +338,7 @@ Tune end-of-turn detection on scripted calls and count false cut-ins and missed 
 
 **Caller, as heard:** أبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص
 
-**Rahhal, booking at once (weak example):** تم الحجز، رقمه HTB-1408.
+**The booking line, booking at once (weak example):** تم الحجز، رقمه HTB-1408.
 
 > **The caller said the 11th.** The booking exists before anyone could notice the 14th.
 
@@ -406,7 +406,7 @@ The cost is one turn per call. The wrong bookings were K2 (the 14th for the 11th
 
 *Checkpoint*
 
-**Question:** Rahhal has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?
+**Question:** The booking line has heard: Clay Village, 9 December, six people. The caller meant five. Which sequence prevents a wrong booking?
 
 - A. Book, then read the booking back and cancel it if the caller objects
 - B. Book at once: the tool refuses invalid party sizes
@@ -440,5 +440,5 @@ Add a booking tool to a provided agent that confirms the key fields aloud before
 *Tomorrow · Day 4*
 
 - Keep today's artifacts: the latency trace and the threshold sweep feed the decision record.
-- Think of one caller who would break Rahhal: the simulated callers of Lab 4.2 are built from such cards.
+- Think of one caller who would break the booking line: the simulated callers of Lab 4.2 are built from such cards.
 - Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.
