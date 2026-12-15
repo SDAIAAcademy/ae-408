@@ -18,7 +18,7 @@ method and the shape of the result are what to check. In quick mode (`HT_QUICK=1
 | Lab | Key result |
 |---|---|
 | 2.1 Two recognisers | Raw WER: A 0.213, B 0.517 (CER 0.076 and 0.159). Almost all of B's errors are substitutions. |
-| 2.2 Normalisation | Full rules: A 0.160, B 0.089: the ranking flips. Diacritics alone take 0.186 off B. |
+| 2.2 Normalisation | Full rules: A 0.160, B 0.089: the ranking flips. Diacritics alone take 0.186 off B. Booking words under the light rules: B 13 of 108 wrong, A 21; the full rules would forgive 6 of B's 13, all spelling variants. |
 | 2.3 Dialect slices | Overall 0.089 [0.060, 0.120]; southern 0.219 [0.145, 0.309], shown worse; telephone 0.133 [0.085, 0.186], not shown worse. |
 | 2.4 Streaming and silence | Texts on silence reaching the agent: 6 with fixed windows, 0 with the detector and the no-speech gate; WER of what the agent received 0.714 to 0. |
 

@@ -133,13 +133,14 @@
 
 <section class="slide" data-label="Rules" id="rules-as-code" data-lo="LO2">
   <div class="kicker">Rules you can cite</div>
-  <h2>Write each rule as a function, test it, and name the set you report</h2>
+  <h2>One function per rule, tested, and a named set you report</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.2"><code class="language-python">def diacritics(t):
-    return re.sub("[ً-ْٰ]", "", t)
-
+    <pre class="code s" data-file="Lab 2.2"><code class="language-python"># AE-202's rules, plus what speech needs
 def alef(t):
-    return re.sub("[أإآٱ]", "ا", t)
+    return alef_ae202(t).replace("ٱ", "ا")
+
+def diacritics(t):
+    return diacritics_ae202(t).replace("\u0670", "")
 
 SETS = {
   "none":  [],
@@ -150,7 +151,7 @@ SETS = {
       <div class="card c-coral flat"><h4>Full</h4><p class="small mb0">Also merges letter variants. Fairer to spelling, but it can merge two real words.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The lab is AI-off: participants write these seven functions themselves, each with an example test. The supervised check of the course asks exactly this without help: compute error rates under two normalisation rules. The course's reference version is trails.normalise, used by every later lab, so a participant who did not finish still gets the same numbers tomorrow.</p></aside>
+  <aside class="notes"><p>The six letter and digit rules are AE-202's normaliser, supplied in the lab as one function each; participants add only what speech transcripts need (punctuation, the alef wasla ٱ, the dagger alef U+0670) and spend the time on the rates. The lab is AI-off because the supervised check of the course asks exactly this without help: compute error rates under two stated normalisation rules, and a second score on the words that drive a booking. The course's reference version is trails.normalise, used by every later lab, so a participant who did not finish still gets the same numbers tomorrow.</p></aside>
 </section>
 
 <section class="slide" data-label="Flip" id="ranking-flips" data-lo="LO2">
@@ -188,7 +189,7 @@ SETS = {
     <div class="card c-coral"><h4>Merged by the full rules</h4><p class="small mb0"><span class="ar">على</span> and <span class="ar">علي</span>; <span class="ar">أبغى</span> and <span class="ar">أبغي</span>; <span class="ar">جولة</span> and <span class="ar">جوله</span>.</p></div>
     <div class="card c-teal"><h4>What to do</h4><p class="small mb0">Report the full-rule WER, and a second score on the slots that drive a booking (names, numbers, dates) without the letter rules.</p></div>
   </div>
-  <aside class="notes"><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless; على against علي can change who a booking is for. This is the "rule that hides a real error" the checkpoint asks about.</p></aside>
+  <aside class="notes"><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless; على against علي can change who a booking is for. This is the "rule that hides a real error" the checkpoint asks about. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO2">
@@ -208,7 +209,7 @@ SETS = {
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>AI-off lab: assistants closed. Common problems: a diacritics range that also deletes letters (stay within U+064B to U+0652 and U+0670); replacing ى everywhere instead of at the end (the data has no medial ى, so both pass here, but say which is meant); forgetting to lower-case English words in code-switched clips. The rules file saved in step 4 is cited by the capstone report.</p></aside>
+  <aside class="notes"><p>AI-off lab: assistants closed. Common problems: a punctuation rule run before the diacritics rule, which turns every short vowel into a space (the sets put diacritics first); counting a booking word as wrong when it is only shifted in the alignment (use the positions `matched` returns); forgetting to lower-case English words in code-switched clips. Task 3 (b) gives, on the 50 clips, 13 of 108 booking words wrong for B and 21 for A under the light rules; the full rules would forgive 6 of B's 13, all spelling variants such as ممشي for ممشى. The rules file saved in step 4 is cited by the capstone report.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->

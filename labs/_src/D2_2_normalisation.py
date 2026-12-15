@@ -5,18 +5,19 @@
 # %% [markdown]
 # # Lab 2.2 · Rules before rates
 #
-# Day 2 · Session 2 (Normalisation decides the error rate) · 25 min. **AI off**: no assistant writes your rules.
+# Day 2 · Session 2 (Normalisation decides the error rate) · 25 min. **AI off**: no assistant writes your rules or computes your rates.
 #
-# Lab 2.1 ranked whisper-large-v3 far ahead of whisper-large-v3-turbo. Before the director of visitor services signs anything, you write the
+# Lab 2.1 ranked whisper-large-v3 far ahead of whisper-large-v3-turbo. Before the director of visitor services signs anything, you state the
 # Arabic normalisation rules explicitly, recompute the error rates under three rule sets, and see whether the ranking
-# survives. The rules file you save is the one the capstone report cites.
+# survives. The letter and digit rules are the normaliser you wrote in AE-202 Lab 3.1, supplied here as one function per
+# rule; you add what speech transcripts need. The rules file you save is the one the capstone report cites.
 #
 # **Reference state.** `data/clips.jsonl` with both recorded transcripts. Nothing from Lab 2.1.
 #
 # **Tasks**
-# - [ ] 1 · Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits (10')
+# - [ ] 1 · Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4')
 # - [ ] 2 · Recompute error rates under three rule sets (7')
-# - [ ] 3 · Which rule moved the rate, and the ranking (5')
+# - [ ] 3 · Which rule moved the rate, the ranking, and a second score on booking words (11')
 # - [ ] 4 · Save the rules file the report will cite (3')
 # - [ ] ✱ Stretch · Find a pair of words the rules merge that mean different things
 
@@ -51,39 +52,47 @@ HYPS = {"A": [c["whisper-large-v3"] for c in clips], "B": [c["whisper-large-v3-t
 print(len(clips), "clips")
 
 # %% [markdown]
-# ## 1 · The rules (10')
+# ## 1 · The rules (4')
 #
-# ✏️ **Exercise** · Write one small function per rule. Each takes a string and returns a string.
+# The six rules below are the normaliser you wrote in AE-202 Lab 3.1, split into one function per rule so that each can
+# be switched on and off. They were written for catalogue text. Speech transcripts need three more things:
 #
-# | Rule | What it does | Example |
+# | Rule | What it adds | Example |
 # |---|---|---|
-# | `diacritics` | removes the short-vowel marks, shadda and sukun (U+064B to U+0652, and U+0670) | `ابَي` → `ابي` |
-# | `tatweel` | removes the stretching character U+0640 | `للـاطفال` → `للاطفال` |
-# | `digits` | turns Arabic-Indic digits into Western digits | `١٢٨٨` → `1288` |
-# | `punct` | turns punctuation into spaces and squeezes spaces | `نعم، شكرا.` → `نعم شكرا` |
-# | `alef` | turns أ إ آ ٱ into ا | `أبي` → `ابي` |
-# | `maqsura` | turns final ى into ي | `على` → `علي` |
-# | `ta` | turns ة into ه | `جولة` → `جوله` |
+# | `punct` | turns punctuation into spaces and squeezes spaces: recognisers write commas and full stops | `نعم، شكرا.` → `نعم شكرا` |
+# | `alef` | AE-202's rule, plus the alef wasla ٱ that some recognisers write | `ٱلحجز أبي` → `الحجز ابي` |
+# | `diacritics` | AE-202's rule, plus the dagger alef U+0670 | `هٰذا ابَي` → `هذا ابي` |
+#
+# ✏️ **Exercise** · Write `punct`, `alef` and `diacritics`. Each takes a string and returns a string; `alef` and
+# `diacritics` may call the AE-202 versions.
 
 # %%
-def diacritics(t):
-    # BEGIN SOLUTION
-    return re.sub("[ً-ْٰ]", "", t)
-    # END SOLUTION
+# Supplied: the normaliser of AE-202 Lab 3.1, one function per rule.
+def diacritics_ae202(t):
+    return re.sub("[\u064b-\u0652]", "", t)  # short vowels, tanween, shadda, sukun
 
 
 def tatweel(t):
-    # BEGIN SOLUTION
-    return t.replace("ـ", "")
-    # END SOLUTION
+    return t.replace("\u0640", "")
 
 
 def digits(t):
-    # BEGIN SOLUTION
     return t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
-    # END SOLUTION
 
 
+def alef_ae202(t):
+    return re.sub("[أإآ]", "ا", t)
+
+
+def maqsura(t):
+    return t.replace("ى", "ي")
+
+
+def ta(t):
+    return t.replace("ة", "ه")
+
+
+# %%
 def punct(t):
     # BEGIN SOLUTION
     return " ".join(re.sub(r"[^\w\s]", " ", t).split())
@@ -92,30 +101,23 @@ def punct(t):
 
 def alef(t):
     # BEGIN SOLUTION
-    return re.sub("[أإآٱ]", "ا", t)
+    return alef_ae202(t).replace("ٱ", "ا")
     # END SOLUTION
 
 
-def maqsura(t):
+def diacritics(t):
     # BEGIN SOLUTION
-    return t.replace("ى", "ي")
-    # END SOLUTION
-
-
-def ta(t):
-    # BEGIN SOLUTION
-    return t.replace("ة", "ه")
+    return diacritics_ae202(t).replace("\u0670", "")
     # END SOLUTION
 
 
 # %%
-TESTS = {"diacritics": ("ابَي", "ابي"), "tatweel": ("للـاطفال", "للاطفال"), "digits": ("١٢٨٨", "1288"),
-         "punct": ("نعم، شكرا.", "نعم شكرا"), "alef": ("أبي إلى", "ابي الى"), "maqsura": ("على", "علي"), "ta": ("جولة", "جوله")}
-FALLBACK = {"diacritics": lambda t: re.sub("[ً-ْٰ]", "", t), "tatweel": lambda t: t.replace("ـ", ""),
-            "digits": lambda t: t.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")),
-            "punct": lambda t: " ".join(re.sub(r"[^\w\s]", " ", t).split()), "alef": lambda t: re.sub("[أإآٱ]", "ا", t),
-            "maqsura": lambda t: t.replace("ى", "ي"), "ta": lambda t: t.replace("ة", "ه")}
-RULES = {}
+TESTS = {"punct": ("نعم، شكرا.", "نعم شكرا"), "alef": ("ٱلحجز أبي إلى", "الحجز ابي الى"),
+         "diacritics": ("هٰذا ابَي", "هذا ابي")}
+FALLBACK = {"punct": lambda t: " ".join(re.sub(r"[^\w\s]", " ", t).split()),
+            "alef": lambda t: alef_ae202(t).replace("ٱ", "ا"),
+            "diacritics": lambda t: diacritics_ae202(t).replace("\u0670", "")}
+RULES = {"tatweel": tatweel, "digits": digits, "maqsura": maqsura, "ta": ta}
 for name, (src, want) in TESTS.items():
     fn = globals()[name]
     try:
@@ -124,7 +126,8 @@ for name, (src, want) in TESTS.items():
         fn, ok = FALLBACK[name], None
     RULES[name] = fn
     print(f"{name:10s}", "✅" if ok else ("✏️ not done yet: using the reference" if ok is None else "❌ " + fn(src)))
-U.check(all(RULES[n](s) == w for n, (s, w) in TESTS.items()), "every rule passes its example")
+U.check(all(RULES[n](s) == w for n, (s, w) in TESTS.items()), "the three speech rules pass their examples")
+U.check(RULES["diacritics"]("ابَي") == "ابي" and RULES["alef"]("أبي") == "ابي", "the AE-202 rules still apply inside them")
 
 # %% [markdown]
 # ## 2 · Three rule sets (7')
@@ -165,9 +168,9 @@ print(table.to_string())
 U.check(abs(table.loc[U.ASR_MODELS["B"], "full"] - U.wer(REFS, HYPS["B"], "full")) < 0.002, "full rules agree with the course reference")
 
 # %% [markdown]
-# ## 3 · Which rule moved the rate (5')
+# ## 3 · Which rule moved the rate, and a second score (11')
 #
-# ✏️ **Exercise** · Starting from `none`, add one rule at a time (in the order of `full`) and record recogniser B's WER
+# ✏️ **Exercise (a)** · Starting from `none`, add one rule at a time (in the order of `full`) and record recogniser B's WER
 # after each. Which rule cut the most? Does the ranking of A and B change, and under which set?
 
 # %%
@@ -200,6 +203,70 @@ U.check(better["none"] != better["full"], "the ranking changes between raw text 
 # anyone else's.
 
 # %% [markdown]
+# ✏️ **Exercise (b)** · The letter rules forgive spelling, and they would also forgive a wrong word (على and علي merge).
+# The words that drive a booking are the numbers and the words of the site names. Score them a second way: under the
+# `light` rules, count for each recogniser the booking words of the references that its transcript does not get exactly
+# right. `matched(ref, hyp)` gives the positions of the reference words that the alignment marks as equal.
+
+# %%
+def matched(ref, hyp):
+    """Positions of the reference words that the word alignment marks as equal."""
+    out = jiwer.process_words(ref, hyp)
+    return {i for ch in out.alignments[0] if ch.type == "equal" for i in range(ch.ref_start_idx, ch.ref_end_idx)}
+
+
+def site_words(names):
+    """The words of the twelve site names, normalised with the same rules."""
+    return {w for _, ar in U.SITES.values() for w in normalise(ar, names).split()}
+
+
+def booking_errors(r, names=SETS["light"]):
+    """(wrong, total): booking words (numbers and site-name words) of the references that recogniser r misses."""
+    wrong = total = 0
+    # BEGIN SOLUTION
+    sites = site_words(names)
+    for ref, hyp in zip(REFS, HYPS[r]):
+        rn, hn = normalise(ref, names), normalise(hyp, names)
+        ok = matched(rn, hn)
+        for i, w in enumerate(rn.split()):
+            if any(c.isdigit() for c in w) or w in sites:
+                total += 1
+                wrong += i not in ok
+    # END SOLUTION
+    return wrong, total
+
+
+# %%
+def _booking_errors(r, names=SETS["light"]):
+    sites, wrong, total = site_words(names), 0, 0
+    for ref, hyp in zip(REFS, HYPS[r]):
+        rn = normalise(ref, names)
+        ok = matched(rn, normalise(hyp, names))
+        flags = [i not in ok for i, w in enumerate(rn.split()) if any(c.isdigit() for c in w) or w in sites]
+        wrong, total = wrong + sum(flags), total + len(flags)
+    return wrong, total
+
+
+try:
+    second = {r: booking_errors(r) for r in ("A", "B")}
+except NotImplementedError:
+    booking_errors = _booking_errors
+    second = {r: booking_errors(r) for r in ("A", "B")}
+forgiving = {r: booking_errors(r, SETS["full"]) for r in ("A", "B")}
+for r in ("A", "B"):
+    (w, n), (wf, _) = second[r], forgiving[r]
+    print(f"{U.ASR_MODELS[r]:24s} full-rule WER {wer_under(SETS['full'], r):.3f} | booking words wrong, light rules: "
+          f"{w} of {n} ({w / n:.3f}); under the full rules {wf}")
+U.check(second == {r: _booking_errors(r) for r in ("A", "B")}, "the second score agrees with the reference count")
+U.check(all(forgiving[r][0] <= second[r][0] for r in ("A", "B")), "the letter rules can only forgive booking words")
+
+# %% [markdown]
+# 🔍 **Look at** the two scores side by side. On the 50 clips B still gets fewer booking words wrong (13 of 108
+# against 21; A misses 6 of the 15 booking numbers, B 3), so the flip of task 2 holds where a booking is decided. The
+# full rules would forgive 6 of B's 13: here all six are spellings such as ممشي for ممشى, but only a person reading the
+# list can say so. Report both numbers.
+
+# %% [markdown]
 # ## 4 · The rules file (3')
 #
 # ✏️ **Exercise** · Save `normalisation_rules.json` with the rule set you will report (name, the rules in order, one
@@ -214,7 +281,8 @@ DESCRIBE = {"diacritics": "remove short vowels, shadda, sukun (U+064B to U+0652,
 def save_rules(set_name):
     # BEGIN SOLUTION
     doc = {"rule_set": set_name, "lowercase": True, "rules": [{"name": n, "does": DESCRIBE[n]} for n in SETS[set_name]],
-           "wer": {U.ASR_MODELS[r]: round(wer_under(SETS[set_name], r), 3) for r in ("A", "B")}, "clips": len(clips)}
+           "wer": {U.ASR_MODELS[r]: round(wer_under(SETS[set_name], r), 3) for r in ("A", "B")}, "clips": len(clips),
+           "booking_words_light_rules": {U.ASR_MODELS[r]: {"wrong": second[r][0], "of": second[r][1]} for r in ("A", "B")}}
     path = U.artifacts("D2_2") / "normalisation_rules.json"
     path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     return path
@@ -252,12 +320,15 @@ print([sorted(v) for v in seen.values() if len(v) > 1])
 # 1. Under raw text which recogniser wins, and under the full rules?
 # 2. Which single rule cut B's error rate most?
 # 3. Name one rule you would not apply when the transcript feeds a booking, and why.
+# 4. On the booking words under the light rules, which recogniser makes fewer errors, and how many of its errors would
+#    the full rules forgive?
 #
 # <details><summary>Answers</summary>
 #
 # 1. A on raw text (0.213 against 0.517 on the full set); B under the full rules (0.089 against 0.160).
 # 2. Read the `cut` column; on the full set it is the diacritics rule (0.186), followed by alef (0.083) and alef maqsura (0.059); digits cut least (0.025).
 # 3. Merging ى and ي can hide the difference between على (on) and علي (Ali): for names, keep it in a second score.
+# 4. B: 13 of 108 booking words against 21 for A. The full rules would forgive 6 of B's 13, all spelling variants here.
 # </details>
 #
 # **Carry forward.** `artifacts/D2_2/normalisation_rules.json`; the course's reference rules are `trails.normalise`.

@@ -293,9 +293,9 @@
         {
           "title": "Normalisation decides the error rate",
           "outcomes": [
-            "Write explicit Arabic normalisation rules for diacritics, letter variants and numerals",
+            "State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts",
             "Recompute error rates under each rule set and explain the change",
-            "Spot a rule that hides a real recognition error"
+            "Score the booking words without the letter rules, to catch errors a rule would hide"
           ],
           "lo": [
             "LO2"
@@ -303,21 +303,21 @@
           "lab": {
             "id": "2.2",
             "title": "Rules before rates",
-            "summary": "Apply three sets of Arabic normalisation rules to supplied transcripts, recompute the error rates and see the ranking of the two recognisers change. AI off.",
+            "summary": "Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.",
             "minutes": 25,
             "href": "D2_2_normalisation.ipynb",
             "steps": [
               {
-                "text": "Write the rules: diacritics, alef, ta marbuta, alef maqsura, tatweel, digits",
-                "minutes": 10
+                "text": "Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670",
+                "minutes": 4
               },
               {
                 "text": "Recompute error rates under three rule sets",
                 "minutes": 7
               },
               {
-                "text": "Which rule moved the rate, and the ranking",
-                "minutes": 5
+                "text": "Which rule moved the rate, the ranking, and a second score on booking words",
+                "minutes": 11
               },
               {
                 "text": "Save the rules file the report will cite",
