@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 7d777f0
+Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit 7d777f0

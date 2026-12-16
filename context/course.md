@@ -96,6 +96,8 @@ uv run jupyter lab
 - Measure tokens, latency and accuracy for one question at three resolutions
 - Choose the cheapest resolution that meets an accuracy target
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#image-becomes-tokens] An image reaches the model as a grid of visual tokens
 
 *Recall · AE-202, vision-language models*
@@ -205,6 +207,8 @@ Ask for the trail-marker code on 20 photos at three resolutions, and measure tok
 - Write a schema whose fields and enums catch wrong extractions
 - Validate and repair a model reply once before giving up
 - Compare two models on field accuracy, cost and latency
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#photo-to-record] A ranger's queue sorts records, not descriptions
 
@@ -321,6 +325,8 @@ Extract validated incident fields from 30 photos with an open-weight and a hoste
 - Compute intersection over union and match boxes to references
 - Report box precision and recall at a stated threshold
 - Probe for invented objects on scenes that do not contain them
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#answer-needs-a-place] An answer grounded in the image says where, not only what
 
@@ -444,6 +450,8 @@ Score returned boxes against reference boxes with intersection over union, and f
 - Compute character error rate for Arabic text read from images
 - Explain how an instruction hidden in an image reaches the model
 - Test a mitigation against an injected instruction and log the result
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#arabic-text-in-photos] Arabic text in a photo fails at the letter, not the word
 
@@ -588,6 +596,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute word error rate from an alignment of substitutions, deletions and insertions
 - Explain why corpus error rate differs from the mean of clip error rates
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#waveform-to-text] A recogniser turns a waveform into features, then features into text
 
 *What a recogniser does*
@@ -679,6 +689,8 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 - State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
 - Recompute error rates under each rule set and explain the change
 - Score the booking words without the letter rules, to catch errors a rule would hide
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#one-word-many-spellings] The same spoken word has several correct spellings
 
@@ -786,6 +798,8 @@ Extend the AE-202 normaliser for speech, recompute the error rates of two recogn
 - Add clip-level bootstrap intervals to each slice
 - Decide which slice differences are real given their size
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#one-rate-hides-callers] One error rate for the whole line hides the callers it fails
 
 *Who gets worse service*
@@ -880,6 +894,8 @@ Slice error rates by dialect, channel and code-switched speech, add bootstrap in
 - Detect speech frames with an energy-based voice activity detector
 - Stream segments to a recogniser and measure when text arrives
 - Catch and suppress text produced on silent segments
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#streaming-pipeline] A live line sends audio in frames and must decide where speech starts and ends
 
@@ -1031,6 +1047,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Chunk a booking code so that it can be heard and repeated
 - Score a listening test by category with intervals
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#spoken-forms] Write what the caller should hear, not what the database holds
 
 *What the voice is given*
@@ -1114,6 +1132,8 @@ Turn booking confirmations into spoken Arabic and English, synthesise them, and 
 - Trace per-stage latency of a cascaded voice agent
 - Compute time to first audio at the median and the 90th percentile
 - Compare a cascaded and a speech-to-speech design on the same calls
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#two-designs] A cascade passes text between three models; speech-to-speech is one model
 
@@ -1223,6 +1243,8 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 - Count false cut-ins and late or missed turns for a threshold
 - Handle a caller who interrupts the agent
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#end-of-turn] Every millisecond spent waiting for silence is added to the reply
 
 *Has the caller finished?*
@@ -1309,6 +1331,8 @@ Tune end-of-turn detection on scripted calls and count false cut-ins and missed 
 - Confirm key booking fields aloud before a write
 - Measure the latency a tool call adds to a turn
 - Mask a slow tool with a short spoken line without misleading the caller
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#heard-not-said] An agent that books on what it heard books what the recogniser got wrong
 
@@ -1463,6 +1487,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Select a stratified test set from a pool of candidates
 - Report the coverage table and the gaps it leaves
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#random-set] A random test set copies the pool, including what the pool lacks
 
 *Lab 4.1, a random 60 from the pool of 240*
@@ -1570,6 +1596,8 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - Grade a call on its outcome in the booking store
 - Separate task failures from transcript errors
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#caller-card] A card gives a caller a goal, a dialect and a way of behaving
 
 *A simulated caller*
@@ -1670,6 +1698,8 @@ Run 20 simulated calls against a provided agent and grade task success from the 
 - Compute cost per call for a self-hosted and a hosted pipeline
 - Compare pipelines on quality, latency and cost with their uncertainty
 - Write a decision record that a reviewer re-runs to the same figures
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#two-pipelines] Two designs measured on the same calls
 
@@ -1774,6 +1804,8 @@ Compare open-weight and hosted pipelines on provided measurements, compute cost 
 - Classify recordings, transcripts and photos and set their retention
 - Minimise what is stored: blur faces and redact transcripts
 - Write the synthetic-voice disclosure and test when callers hear it
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#inventory] List what each service keeps, whether it identifies a person, and for how long
 

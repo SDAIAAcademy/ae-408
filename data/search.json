@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T07:33:56Z",
     "version": "2027.2.0",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 1,
       "title": "How a vision-language model sees",
-      "text": "Session 1 How a vision-language model sees Explain how an image becomes visual tokens and what resolution costs Measure tokens, latency and accuracy for one question at three resolutions Choose the cheapest resolution that meets an accuracy target 01",
+      "text": "Session 1 How a vision-language model sees Explain how an image becomes visual tokens and what resolution costs Measure tokens, latency and accuracy for one question at three resolutions Choose the cheapest resolution that meets an accuracy target 01 Day 1 Seeing You are here Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 2,
       "title": "Structured extraction from photos",
-      "text": "Session 2 Structured extraction from photos Write a schema whose fields and enums catch wrong extractions Validate and repair a model reply once before giving up Compare two models on field accuracy, cost and latency 02",
+      "text": "Session 2 Structured extraction from photos Write a schema whose fields and enums catch wrong extractions Validate and repair a model reply once before giving up Compare two models on field accuracy, cost and latency 02 Day 1 Seeing You are here Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 3,
       "title": "Grounding answers in pixels",
-      "text": "Session 3 Grounding answers in pixels Compute intersection over union and match boxes to references Report box precision and recall at a stated threshold Probe for invented objects on scenes that do not contain them 03",
+      "text": "Session 3 Grounding answers in pixels Compute intersection over union and match boxes to references Report box precision and recall at a stated threshold Probe for invented objects on scenes that do not contain them 03 Day 1 Seeing You are here Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 4,
       "title": "Arabic text and hidden instructions",
-      "text": "Session 4 Arabic text and hidden instructions Compute character error rate for Arabic text read from images Explain how an instruction hidden in an image reaches the model Test a mitigation against an injected instruction and log the result 04",
+      "text": "Session 4 Arabic text and hidden instructions Compute character error rate for Arabic text read from images Explain how an instruction hidden in an image reaches the model Test a mitigation against an injected instruction and log the result 04 Day 1 Seeing You are here Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -420,7 +420,7 @@
       "n": 4,
       "session": 1,
       "title": "From waveform to text",
-      "text": "Session 1 From waveform to text Describe the path from waveform to features to text in two recogniser families Compute word error rate from an alignment of substitutions, deletions and insertions Explain why corpus error rate differs from the mean of clip error rates 01",
+      "text": "Session 1 From waveform to text Describe the path from waveform to features to text in two recogniser families Compute word error rate from an alignment of substitutions, deletions and insertions Explain why corpus error rate differs from the mean of clip error rates 01 Day 1 Seeing Day 2 Listening You are here Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -492,7 +492,7 @@
       "n": 12,
       "session": 2,
       "title": "Normalisation decides the error rate",
-      "text": "Session 2 Normalisation decides the error rate State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts Recompute error rates under each rule set and explain the change Score the booking words without the letter rules, to catch errors a rule would hide 02",
+      "text": "Session 2 Normalisation decides the error rate State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts Recompute error rates under each rule set and explain the change Score the booking words without the letter rules, to catch errors a rule would hide 02 Day 1 Seeing Day 2 Listening You are here Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -564,7 +564,7 @@
       "n": 20,
       "session": 3,
       "title": "Dialects and code-switching",
-      "text": "Session 3 Dialects and code-switching Slice error rates by dialect, channel and code-switching Add clip-level bootstrap intervals to each slice Decide which slice differences are real given their size 03",
+      "text": "Session 3 Dialects and code-switching Slice error rates by dialect, channel and code-switching Add clip-level bootstrap intervals to each slice Decide which slice differences are real given their size 03 Day 1 Seeing Day 2 Listening You are here Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -636,7 +636,7 @@
       "n": 28,
       "session": 4,
       "title": "Streaming and silence",
-      "text": "Session 4 Streaming and silence Detect speech frames with an energy-based voice activity detector Stream segments to a recogniser and measure when text arrives Catch and suppress text produced on silent segments 04",
+      "text": "Session 4 Streaming and silence Detect speech frames with an energy-based voice activity detector Stream segments to a recogniser and measure when text arrives Catch and suppress text produced on silent segments 04 Day 1 Seeing Day 2 Listening You are here Day 3 Speaking Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -753,7 +753,7 @@
       "n": 4,
       "session": 1,
       "title": "Synthesis and read-back",
-      "text": "Session 1 Synthesis and read-back Write spoken forms of dates, party sizes and booking codes in Arabic and English Chunk a booking code so that it can be heard and repeated Score a listening test by category with intervals 01",
+      "text": "Session 1 Synthesis and read-back Write spoken forms of dates, party sizes and booking codes in Arabic and English Chunk a booking code so that it can be heard and repeated Score a listening test by category with intervals 01 Day 1 Seeing Day 2 Listening Day 3 Speaking You are here Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -816,7 +816,7 @@
       "n": 11,
       "session": 2,
       "title": "Cascaded versus speech-to-speech",
-      "text": "Session 2 Cascaded versus speech-to-speech Trace per-stage latency of a cascaded voice agent Compute time to first audio at the median and the 90th percentile Compare a cascaded and a speech-to-speech design on the same calls 02",
+      "text": "Session 2 Cascaded versus speech-to-speech Trace per-stage latency of a cascaded voice agent Compute time to first audio at the median and the 90th percentile Compare a cascaded and a speech-to-speech design on the same calls 02 Day 1 Seeing Day 2 Listening Day 3 Speaking You are here Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -906,7 +906,7 @@
       "n": 21,
       "session": 3,
       "title": "Turn-taking and interruption",
-      "text": "Session 3 Turn-taking and interruption Explain end-of-turn detection by silence and by content Count false cut-ins and late or missed turns for a threshold Handle a caller who interrupts the agent 03",
+      "text": "Session 3 Turn-taking and interruption Explain end-of-turn detection by silence and by content Count false cut-ins and late or missed turns for a threshold Handle a caller who interrupts the agent 03 Day 1 Seeing Day 2 Listening Day 3 Speaking You are here Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -969,7 +969,7 @@
       "n": 28,
       "session": 4,
       "title": "Tool calls during speech",
-      "text": "Session 4 Tool calls during speech Confirm key booking fields aloud before a write Measure the latency a tool call adds to a turn Mask a slow tool with a short spoken line without misleading the caller 04",
+      "text": "Session 4 Tool calls during speech Confirm key booking fields aloud before a write Measure the latency a tool call adds to a turn Mask a slow tool with a short spoken line without misleading the caller 04 Day 1 Seeing Day 2 Listening Day 3 Speaking You are here Day 4 Evaluating and choosing Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 4,
       "session": 1,
       "title": "Multimodal test sets",
-      "text": "Session 1 Multimodal test sets Define coverage targets across modality, dialect and task Select a stratified test set from a pool of candidates Report the coverage table and the gaps it leaves 01",
+      "text": "Session 1 Multimodal test sets Define coverage targets across modality, dialect and task Select a stratified test set from a pool of candidates Report the coverage table and the gaps it leaves 01 Day 1 Seeing Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 13,
       "session": 2,
       "title": "Simulated callers",
-      "text": "Session 2 Simulated callers Write simulated callers with a goal, a dialect and a behaviour Grade a call on its outcome in the booking store Separate task failures from transcript errors 02",
+      "text": "Session 2 Simulated callers Write simulated callers with a goal, a dialect and a behaviour Grade a call on its outcome in the booking store Separate task failures from transcript errors 02 Day 1 Seeing Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1248,7 +1248,7 @@
       "n": 21,
       "session": 3,
       "title": "Choosing by quality, latency and cost",
-      "text": "Session 3 Choosing by quality, latency and cost Compute cost per call for a self-hosted and a hosted pipeline Compare pipelines on quality, latency and cost with their uncertainty Write a decision record that a reviewer re-runs to the same figures 03",
+      "text": "Session 3 Choosing by quality, latency and cost Compute cost per call for a self-hosted and a hosted pipeline Compare pipelines on quality, latency and cost with their uncertainty Write a decision record that a reviewer re-runs to the same figures 03 Day 1 Seeing Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1329,7 +1329,7 @@
       "n": 30,
       "session": 4,
       "title": "Voice, faces and consent",
-      "text": "Session 4 Voice, faces and consent Classify recordings, transcripts and photos and set their retention Minimise what is stored: blur faces and redact transcripts Write the synthetic-voice disclosure and test when callers hear it 04",
+      "text": "Session 4 Voice, faces and consent Classify recordings, transcripts and photos and set their retention Minimise what is stored: blur faces and redact transcripts Write the synthetic-voice disclosure and test when callers hear it 04 Day 1 Seeing Day 2 Listening Day 3 Speaking Day 4 Evaluating and choosing You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

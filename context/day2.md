@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute word error rate from an alignment of substitutions, deletions and insertions
 - Explain why corpus error rate differs from the mean of clip error rates
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#waveform-to-text] A recogniser turns a waveform into features, then features into text
 
 *What a recogniser does*
@@ -144,6 +146,8 @@ Run two open-weight recognisers on 50 clips (or replay their recorded transcript
 - State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
 - Recompute error rates under each rule set and explain the change
 - Score the booking words without the letter rules, to catch errors a rule would hide
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#one-word-many-spellings] The same spoken word has several correct spellings
 
@@ -251,6 +255,8 @@ Extend the AE-202 normaliser for speech, recompute the error rates of two recogn
 - Add clip-level bootstrap intervals to each slice
 - Decide which slice differences are real given their size
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#one-rate-hides-callers] One error rate for the whole line hides the callers it fails
 
 *Who gets worse service*
@@ -345,6 +351,8 @@ Slice error rates by dialect, channel and code-switched speech, add bootstrap in
 - Detect speech frames with an energy-based voice activity detector
 - Stream segments to a recogniser and measure when text arrives
 - Catch and suppress text produced on silent segments
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#streaming-pipeline] A live line sends audio in frames and must decide where speech starts and ends
 

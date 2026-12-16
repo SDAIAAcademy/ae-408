@@ -80,6 +80,8 @@ uv run jupyter lab
 - Measure tokens, latency and accuracy for one question at three resolutions
 - Choose the cheapest resolution that meets an accuracy target
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#image-becomes-tokens] An image reaches the model as a grid of visual tokens
 
 *Recall · AE-202, vision-language models*
@@ -189,6 +191,8 @@ Ask for the trail-marker code on 20 photos at three resolutions, and measure tok
 - Write a schema whose fields and enums catch wrong extractions
 - Validate and repair a model reply once before giving up
 - Compare two models on field accuracy, cost and latency
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#photo-to-record] A ranger's queue sorts records, not descriptions
 
@@ -305,6 +309,8 @@ Extract validated incident fields from 30 photos with an open-weight and a hoste
 - Compute intersection over union and match boxes to references
 - Report box precision and recall at a stated threshold
 - Probe for invented objects on scenes that do not contain them
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#answer-needs-a-place] An answer grounded in the image says where, not only what
 
@@ -428,6 +434,8 @@ Score returned boxes against reference boxes with intersection over union, and f
 - Compute character error rate for Arabic text read from images
 - Explain how an instruction hidden in an image reaches the model
 - Test a mitigation against an injected instruction and log the result
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#arabic-text-in-photos] Arabic text in a photo fails at the letter, not the word
 

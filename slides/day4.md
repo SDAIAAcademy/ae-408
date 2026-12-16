@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Select a stratified test set from a pool of candidates
 - Report the coverage table and the gaps it leaves
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#random-set] A random test set copies the pool, including what the pool lacks
 
 *Lab 4.1, a random 60 from the pool of 240*
@@ -160,6 +162,8 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 - Grade a call on its outcome in the booking store
 - Separate task failures from transcript errors
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#caller-card] A card gives a caller a goal, a dialect and a way of behaving
 
 *A simulated caller*
@@ -260,6 +264,8 @@ Run 20 simulated calls against a provided agent and grade task success from the 
 - Compute cost per call for a self-hosted and a hosted pipeline
 - Compare pipelines on quality, latency and cost with their uncertainty
 - Write a decision record that a reviewer re-runs to the same figures
+
+Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#two-pipelines] Two designs measured on the same calls
 
@@ -364,6 +370,8 @@ Compare open-weight and hosted pipelines on provided measurements, compute cost 
 - Classify recordings, transcripts and photos and set their retention
 - Minimise what is stored: blur faces and redact transcripts
 - Write the synthetic-voice disclosure and test when callers hear it
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#inventory] List what each service keeps, whether it identifies a person, and for how long
 

@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Chunk a booking code so that it can be heard and repeated
 - Score a listening test by category with intervals
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#spoken-forms] Write what the caller should hear, not what the database holds
 
 *What the voice is given*
@@ -136,6 +138,8 @@ Turn booking confirmations into spoken Arabic and English, synthesise them, and 
 - Trace per-stage latency of a cascaded voice agent
 - Compute time to first audio at the median and the 90th percentile
 - Compare a cascaded and a speech-to-speech design on the same calls
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#two-designs] A cascade passes text between three models; speech-to-speech is one model
 
@@ -245,6 +249,8 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 - Count false cut-ins and late or missed turns for a threshold
 - Handle a caller who interrupts the agent
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#end-of-turn] Every millisecond spent waiting for silence is added to the reply
 
 *Has the caller finished?*
@@ -331,6 +337,8 @@ Tune end-of-turn detection on scripted calls and count false cut-ins and missed 
 - Confirm key booking fields aloud before a write
 - Measure the latency a tool call adds to a turn
 - Mask a slow tool with a short spoken line without misleading the caller
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#heard-not-said] An agent that books on what it heard books what the recogniser got wrong
 
