@@ -5,7 +5,7 @@
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
-<section class="slide" id="review-day1" data-lo="LO4">
+<section class="slide" data-label="Review" id="review-day1" data-lo="LO4">
   <div class="kicker">Review of Day 1</div>
   <h2>Which failure is this?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
@@ -92,7 +92,7 @@
   <aside class="notes"><p>Recorded transcripts, written by the course's error model: B was given more spelling variation and fewer real errors, A the reverse. That is planted, and the room should not know yet. Ask them to open three of B's transcripts beside the references (the Look-at cell of Lab 2.1): diacritics, Arabic-Indic digits, hamza dropped. The next session turns this into rules.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-1" data-lo="LO2">
+<section class="slide" data-label="Checkpoint" id="checkpoint-1" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>How does this count?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
@@ -192,7 +192,7 @@ SETS = {
   <aside class="notes"><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless; على against علي can change who a booking is for. This is the "rule that hides a real error" the checkpoint asks about. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-2" data-lo="LO2">
+<section class="slide" data-label="Checkpoint" id="checkpoint-2" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Which number goes in the report?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
@@ -289,7 +289,7 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
   <aside class="notes"><p>The example follows the error model's transliteration of English words. Groq's endpoint takes an ISO-639-1 language hint, which its documentation says can improve accuracy and latency; what it does to code-switched speech is worth measuring on your own clips, with and without the hint. A short list mapping بوكنق to booking for the service's own vocabulary is a legitimate rule if it is written down with the others.</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-3" data-lo="LO2">
+<section class="slide" data-label="Checkpoint" id="checkpoint-3" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>What do you write about this slice?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
@@ -395,7 +395,7 @@ active = db > floor + 18     # decibels
   <aside class="notes"><p>The stretch of Lab 2.4. A WER of 2.76 means the stream held almost three times as many wrong words as the reference had words: fragments and invented phrases. Every millisecond of hangover is added to the caller's wait, which is why tomorrow's latency budget starts here. The end of a turn is a longer version of the same decision (Lab 3.3).</p></aside>
 </section>
 
-<section class="slide" id="checkpoint-4" data-lo="LO4">
+<section class="slide" data-label="Checkpoint" id="checkpoint-4" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
   <h2>Where do you stop text on silence?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
