@@ -81,7 +81,7 @@
   <aside class="notes"><p>Ask: every target is met. Which rate would you still refuse to report from this table? Give half a minute. Press 1: southern on the telephone.</p><p>The image items, 20 of them, are covered by task: 4 to 6 per image task. That a rate rests on two items is a coverage fact, not a finding about the callers.</p></aside>
 </section>
 
-<section class="slide" data-label="Thin cells" id="gaps" data-lo="LO5">
+<section class="slide" data-label="One group" id="gaps" data-lo="LO5">
   <div class="kicker">The whole pool of 240</div>
   <h2>How many southern callers book a visit in the whole pool?</h2>
   <div class="cols cols-2">
@@ -99,7 +99,7 @@
       <div class="card c-coral flat frag" data-frag="b"><h4>A gap is a data request</h4><p class="small mb0">Name it in the report and ask for recordings. Never fill a cell by copying items from a neighbouring one.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Ask the question in the heading. Press 1: one, and five more thin cells. Ask: the deadline is tomorrow. What do you write in the report? Press 2: a data request.</p><p>Southern callers booking a visit: one item in 240. Any claim about that group is not supported by this pool. In a real programme the request goes to the people who run the line, and the recordings need the callers' agreement (Session 4). Public sets such as Common Voice can help for read speech but are no substitute for calls.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: one, and five more thin cells. Ask: the report will name this gap. What else do you do about it? Press 2: ask for recordings, and never borrow items from another cell.</p><p>Southern callers booking a visit: one item in 240. Any claim about that group is not supported by this pool. In a real programme the request goes to the people who run the line, and the recordings need the callers' agreement (Session 4). Public sets such as Common Voice can help for read speech but are no substitute for calls.</p></aside>
 </section>
 
 <section class="slide" data-label="Kept apart" id="hold-out" data-lo="LO5">
@@ -205,7 +205,7 @@
   <aside class="notes"><p>Read the trace aloud with two voices. Ask the question in the heading. Press 1: the 23rd, after all that. Ask: whose mistake is it, the recogniser's or the agent's? Press 2: both made one, but only one mistake was left standing. Press 3: the recogniser's own numbers, reported beside the task result.</p><p>Call SC04. The read-back worked: the caller heard the wrong date and corrected it, and the corrected date was read back. The tool was called with the slots first heard. This is the planted bug, stale_confirmation, the takeaway of Day 3 Session 4. Without the WER beside the task result, a team would blame the recogniser for southern callers and spend weeks on the wrong fix.</p></aside>
 </section>
 
-<section class="slide" data-label="Same cards again" id="after-the-fix" data-lo="LO5">
+<section class="slide" data-label="Twenty of twenty" id="after-the-fix" data-lo="LO5">
   <div class="kicker">After the fix</div>
   <h2>The same twenty callers: twenty of twenty. Is the line ready?</h2>
   <ul class="bullets">
@@ -282,13 +282,13 @@
   <div class="kicker">Back to the 60 calls</div>
   <h2>54 right against 51. Is the hosted design shown to be better?</h2>
   <table class="t">
-    <tr><th>Pipeline</th><th class="num">Task success</th><th>95% interval</th><th class="num">p90 (ms)</th><th>p90 within 1,200?</th></tr>
-    <tr><td>Cascaded</td><td class="num">51/60</td><td class="frag" data-frag="a">0.74 to 0.92</td><td class="num">1,690</td><td class="frag" data-frag="b">no</td></tr>
-    <tr><td>Hosted</td><td class="num">54/60</td><td class="frag" data-frag="a">0.80 to 0.95</td><td class="num">890</td><td class="frag" data-frag="b">yes</td></tr>
+    <tr><th>Pipeline</th><th class="num">Task success</th><th class="frag" data-frag="a">95% interval</th><th class="num frag" data-frag="b">p90 (ms)</th><th class="frag" data-frag="b">p90 within 1,200?</th></tr>
+    <tr><td>Cascaded</td><td class="num">51/60</td><td class="frag" data-frag="a">0.74 to 0.92</td><td class="num frag" data-frag="b">1,690</td><td class="frag" data-frag="b">no</td></tr>
+    <tr><td>Hosted</td><td class="num">54/60</td><td class="frag" data-frag="a">0.80 to 0.95</td><td class="num frag" data-frag="b">890</td><td class="frag" data-frag="b">yes</td></tr>
   </table>
   <p class="small mt frag" data-frag="a"><b>Not on task success:</b> the two intervals overlap widely.</p>
   <div class="callout note mt-s frag" data-frag="b"><b>On latency, yes.</b> So the choice is latency against cost and control, not quality against cost.</div>
-  <aside class="notes"><p>Ask the question in the heading; ask for the reason too. Press 1: the intervals. Ask: so is there any difference you can defend in front of the director? Press 2: latency.</p><p>The same discipline as Day 2's slices: 60 calls do not show a difference in success. A larger test, or one weighted toward the gaps of Session 1, might. The latency difference is large and consistent with Day 3's traces.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading; ask for the reason too. Press 1: the intervals. Ask: so is there any difference you can defend in front of the director? Press 2: latency, 1,690 ms against 890 at p90, with a budget of 1,200.</p><p>The same discipline as Day 2's slices: 60 calls do not show a difference in success. A larger test, or one weighted toward the gaps of Session 1, might. The latency difference is large and consistent with Day 3's traces.</p></aside>
 </section>
 
 <section class="slide" data-label="Decision record" id="decision-record" data-lo="LO6">
@@ -298,7 +298,7 @@
     <div class="card c-teal flat frag"><h4>The lab's example</h4><p class="small mb0">Cascaded for the pilot, on condition that its p90 is under 1,200 ms before launch. Success not shown to differ, under a third of the cost, a transcript for slices and checks, audio on a node the authority controls.</p></div>
     <div class="card c-coral flat frag"><h4>What would change it</h4><p class="small mb0">p90 still over budget after the Day 3 fixes; volume under about 4,900 calls a month; a larger test showing a difference in success.</p></div>
   </div>
-  <aside class="notes"><p>Take the vote again and compare it with the first one. Ask each side for its best reason. Press 1: one example. Ask: what result next month should make the team reopen it? Press 2: three conditions, each one testable.</p><p>This is one defensible reading, not the answer. A team that weighs the 90th percentile above cost can write the opposite record from the same figures. What the assessor looks for is that the reasons trace to the table and the conditions are testable.</p></aside>
+  <aside class="notes"><p>Take the vote again and compare it with the first one. Ask those who changed sides which figure moved them. Press 1: one example. Ask: what result next month should make the team reopen it? Press 2: three conditions, each one testable.</p><p>This is one defensible reading, not the answer. A team that weighs the 90th percentile above cost can write the opposite record from the same figures. What the assessor looks for is that the reasons trace to the table and the conditions are testable.</p></aside>
 </section>
 
 <section class="slide" data-label="Same figures?" id="fingerprint" data-lo="LO6">

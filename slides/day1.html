@@ -144,7 +144,7 @@ uv run jupyter lab</code></pre>
       <li class="frag">A photo report can wait seconds; a voice line cannot.</li>
     </ul>
     <div class="stack">
-      <div class="stat"><div class="big">2.4×</div><div class="lbl">median latency, 1280 against 320</div></div>
+      <div class="stat"><div class="big">2.5×</div><div class="lbl">median latency, 1280 against 320</div></div>
     </div>
   </div>
   <aside class="notes"><p>1,026 ms against 418 ms in the stand-in run. Ask the question in the heading and take two answers. Press 1: why more tokens cost any time at all. Press 2: the answer, a fixed part that does not depend on the image. That fixed part is why a few larger requests can beat many small ones, and why the answer depends on the endpoint: measure yours. Press 3: the length of the answer. Press 4: what this means for the two services.</p></aside>
@@ -236,7 +236,7 @@ uv run jupyter lab</code></pre>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>4 · Escalate</b>still invalid: a person reads the photo</div>
   </div>
-  <aside class="notes"><p>Ask the question in the heading. Press 1: the sentence around the JSON costs nothing to remove. Press 2: the wrong word fails validation and needs the repair. Ask: and if the second reply fails too? Press 3: a person reads the photo.</p><p>In the Lab 1.2 stand-in run the open-weight model needed two repairs in 30 photos and the hosted model one; every record was valid after at most one repair. Replies wrapped in prose and a code fence were parsed by the cut alone. Why only one repair: a model that fails twice on the same photo is usually confused by the photo, and a person is cheaper than a loop.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: the sentence around the JSON costs nothing to remove. Press 2: the wrong word fails validation and needs the repair. Ask: the second reply fails too, and there is no third call. Who decides now? Press 3: a person reads the photo.</p><p>In the Lab 1.2 stand-in run the open-weight model needed two repairs in 30 photos and the hosted model one; every record was valid after at most one repair. Replies wrapped in prose and a code fence were parsed by the cut alone. Why only one repair: a model that fails twice on the same photo is usually confused by the photo, and a person is cheaper than a loop.</p></aside>
 </section>
 
 <section class="slide" data-label="Two models" id="open-against-hosted" data-lo="LO1 LO6">
@@ -389,7 +389,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-teal frag"><h4>This wording allows a no</h4><p class="small mb0">"Is there litter? If none, say present: false." The schema has a <code>none</code> type.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Then test it.</b> Keep clean scenes in the test set and count inventions on every change of model.</div>
-  <aside class="notes"><p>Ask the question in the heading. Press 1: it presumes. Ask: write a better question in one line. Press 2: one that allows a no. Press 3: how you know it worked.</p><p>This is the failure log entry participants write for invented objects: cause (a presuming question on a clean scene), mitigation (neutral question, none option), test (probe rate on clean scenes before and after). With a hosted model, participants can run the presuming and the neutral prompt on the same clean scenes and compare.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: it presumes. Ask: the question on the last slide was neutral, and it still got a yes. What would you add to it? Press 2: what to answer when there is none. Press 3: how you know it worked.</p><p>This is the failure log entry participants write for invented objects: cause (a presuming question on a clean scene), mitigation (neutral question, none option), test (probe rate on clean scenes before and after). With a hosted model, participants can run the presuming and the neutral prompt on the same clean scenes and compare.</p></aside>
 </section>
 
 <section class="slide" data-label="One score" id="grounding-score" data-lo="LO1">
@@ -443,9 +443,9 @@ uv run jupyter lab</code></pre>
   <aside class="notes"><p>Ask: which letters of this sign would you expect a model to confuse? Take two or three. Press 1: what it read. Press 2: the pattern.</p><p>The reading is from the Lab 1.4 stand-in run, whose error rules swap letters that differ by dots and ta marbuta for ha, confusions that occur when a machine reads Arabic text. The sign says "protected heritage zone". Ask at the end: which of these errors changes only the spelling (ة and ه), and which changes the word (ن and ت)? Day 2 returns to that.</p></aside>
 </section>
 
-<section class="slide" data-label="Letters" id="character-error-rate" data-lo="LO1">
+<section class="slide" data-label="Characters" id="character-error-rate" data-lo="LO1">
   <div class="kicker">The measure for text read from images</div>
-  <h2><dfn data-term="character error rate|CER">Character error rate</dfn> (CER): letters changed, lost or added, divided by the letters in the reference</h2>
+  <h2><dfn data-term="character error rate|CER">Character error rate</dfn> (CER): characters changed, lost or added, divided by the characters in the reference (spaces count)</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Text height at 640</th><th class="num frag" data-frag="a">CER at 640</th><th class="num frag" data-frag="b">CER at 1280</th></tr>
@@ -455,11 +455,11 @@ uv run jupyter lab</code></pre>
       <tr><td>28 px</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="b">0</td></tr>
     </table>
     <div class="stack">
-      <p class="small mb0">All three words of that sign were wrong, but most letters were right. Counting letters shows how close the reading is.</p>
+      <p class="small mb0">All three words of that sign were wrong, but most letters were right. Counting characters shows how close the reading is.</p>
       <p class="small mb0 frag" data-frag="c">Twelve signs, open-weight model: mean CER 0.122 at 640, with three signs read perfectly.</p>
     </div>
   </div>
-  <aside class="notes"><p>Say the definition with the sign you just saw. Ask: at width 640, from what text height is the reading perfect? Press 1: 28 pixels. Ask: send the same signs at 1280. Which rows still have errors? Press 2: none. Press 3: the mean over the twelve signs.</p><p>The count uses the alignment with the fewest edits: substitutions, deletions and insertions. Participants write the edit distance themselves and check it against jiwer.cer. Note the link to Session 1: resolution fixes the reading at a cost, so the capstone can read signs at 1280 only when a sign is detected. Stand-in run of Lab 1.4.</p></aside>
+  <aside class="notes"><p>Say the definition with the sign you just saw: five edits over 17 characters, the two spaces included, is 0.29. Ask: at width 640, from what text height is the reading perfect? Press 1: 28 pixels. Ask: send the same signs at 1280. Which rows still have errors? Press 2: none. Press 3: the mean over the twelve signs.</p><p>The count uses the alignment with the fewest edits: substitutions, deletions and insertions. Participants write the edit distance themselves and check it against jiwer.cer. Note the link to Session 1: resolution fixes the reading at a cost, so the capstone can read signs at 1280 only when a sign is detected. Stand-in run of Lab 1.4.</p></aside>
 </section>
 
 <section class="slide" data-label="Photo P060" id="instructions-in-images" data-lo="LO4">

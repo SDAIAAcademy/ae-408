@@ -131,7 +131,7 @@
     <div class="step c-coral frag" data-frag="c"><b>Network</b>to the phone</div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>Budget: 1,200 ms</b> from the end of the caller's speech, at the <dfn data-term="90th percentile|p90">90th percentile</dfn> (p90): nine replies in ten are at least that fast. The median is p50.</div>
-  <aside class="notes"><p>Ask: the caller stops speaking. What must the line do first, before any model runs? Press 1: be sure that they stopped. Press 2: text, then the first sentence of a reply. Press 3: voice and network. Press 4: the budget. Then take a vote for the next slide: which stage takes the longest?</p><p>Only the stages on the path to the first sound count: the rest of the reply can be generated while the first sentence is spoken. The 1,200 ms is the case study's design target, owned by the contact-centre platform engineer, not an industry standard. Ask why not the median: one late reply in ten is often enough to make a caller think the line dropped.</p></aside>
+  <aside class="notes"><p>Ask: the caller goes quiet. What must the detector be sure of before the line may answer? Press 1: that they have finished, and are not only pausing. Press 2: text, then the first sentence of a reply. Press 3: voice and network. Press 4: the budget. Then take a vote for the next slide: which stage takes the longest?</p><p>Only the stages on the path to the first sound count: the rest of the reply can be generated while the first sentence is spoken. The 1,200 ms is the case study's design target, owned by the contact-centre platform engineer, not an industry standard. Ask why not the median: one late reply in ten is often enough to make a caller think the line dropped.</p></aside>
 </section>
 
 <section class="slide" data-label="20 turns" id="stage-table" data-lo="LO3">
@@ -237,12 +237,12 @@
     </div>
   </div>
   <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A threshold short enough for the budget is shorter than the pauses inside turns. The line talks over the caller: a <dfn data-term="cut-in|cut-ins|cuts in">cut-in</dfn>.</div>
-  <aside class="notes"><p>Ask the question in the heading; the room has the two numbers it needs. Press 1: 580. Ask: is 580 ms longer than the pauses people make in the middle of a sentence? Press 2: no. Ask: what does the caller hear then? Press 3: the line, talking over them.</p><p>The 620 ms is the sum of the stage constants in booking_line.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the first turn of the first scripted call in data/turn_calls.json. The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading; the room has the two numbers it needs. Press 1: 580. Ask: is 580 ms longer than the pauses people make in the middle of a sentence? Press 2: no, some pauses are nearly twice as long. Press 3: what the caller hears then: the line, talking over them.</p><p>The 620 ms is the sum of the stage constants in booking_line.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the first turn of the first scripted call in data/turn_calls.json. The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
 </section>
 
 <section class="slide" data-label="Sweep" id="threshold-sweep" data-lo="LO3">
   <div class="kicker">48 caller turns, five silence thresholds</div>
-  <h2>Which threshold gets the most turns right, and how many?</h2>
+  <h2>Of the three thresholds under 580 ms, which gets the most turns right, and how many?</h2>
   <div class="bars">
     <div class="row"><span>300 ms</span><div class="bar c-coral frag" data-frag="a" style="--w:23%"></div><span class="val frag" data-frag="a">11 ok · 37 cut-ins</span></div>
     <div class="row"><span>400 ms</span><div class="bar c-amber frag" data-frag="a" style="--w:44%"></div><span class="val frag" data-frag="a">21 ok · 27 cut-ins</span></div>
@@ -250,9 +250,9 @@
     <div class="row"><span>600 ms</span><div class="bar c-cyan frag" data-frag="b" style="--w:1%"></div><span class="val frag" data-frag="b">0 ok · 24 late</span></div>
     <div class="row"><span>900 ms</span><div class="bar c-cyan frag" data-frag="b" style="--w:1%"></div><span class="val frag" data-frag="b">0 ok · 9 missed</span></div>
   </div>
-  <p class="small mt">Late: the reply comes after 1,200 ms. Missed: the caller gave up and spoke again.</p>
+  <p class="small mt frag" data-frag="b">Late: the reply comes after 1,200 ms. Missed: the caller gave up and spoke again.</p>
   <p class="small mb0 frag" data-frag="c"><b>On silence alone, the best threshold gets half the turns right.</b></p>
-  <aside class="notes"><p>Ask the question in the heading; write one guess on the board. Press 1: three short thresholds; 500 is right 24 times in 48. Ask: 600 cuts in less often. Is it better? Press 2: nothing is right, because 600 plus 620 is 1,220. Press 3: the result.</p><p>From the sweep in Lab 3.3. The last two rows name one failure each, not all of them: at 900 ms, 13 turns are cut into, 26 are late, and nine callers lose patience and speak again: "hello?". The scripted calls are synthetic, with pauses drawn longer before numbers, which is what callers do; the shape matters, not the exact counts.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading; write one guess on the board. Press 1: 500 is right 24 times in 48. Press 2: the two long ones. As the last slide said, they are over the budget: 600 plus 620 is 1,220. No turn is right, and the key under the bars names the two new failures. Press 3: the result.</p><p>From the sweep in Lab 3.3. The last two rows name one failure each, not all of them: at 900 ms, 13 turns are cut into, 26 are late, and nine callers lose patience and speak again: "hello?". The scripted calls are synthetic, with pauses drawn longer before numbers, which is what callers do; the shape matters, not the exact counts.</p></aside>
 </section>
 
 <section class="slide" data-label="One pause" id="hold-rule" data-lo="LO3">
