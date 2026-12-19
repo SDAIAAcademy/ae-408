@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 moves from pixels to sound. Ask who has measured a speech recogniser before and with what normalisation: almost nobody will name the rules, which is today's point. Remind the room of the AI policy: Session 2's lab is AI-off.</p></aside>
+  <aside class="notes"><p>Day 2 moves from pixels to sound. Ask who has measured a speech recogniser before, and by which spelling rules: almost nobody will name the rules, which is today's point. Remind the room of the AI policy: Session 2's lab is AI-off.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -11,7 +11,7 @@
   <div class="quiz" data-type="single" data-lo="LO4">
     <p class="lead">On a photo of an empty trail, the photo-reporting service returns a box labelled litter with high confidence. The reference has no litter. What do you log?</p>
     <div class="opts">
-      <div class="opt" data-why="Confuses a misplaced box with an object that is absent">A localisation error: the box missed the litter</div>
+      <div class="opt" data-why="Confuses a misplaced box with an object that is absent">A misplaced box: the box missed the litter</div>
       <div class="opt" data-why="Blames resolution for a failure that does not depend on reading small details">A resolution problem: the photo was sent too small</div>
       <div class="opt" data-why="Treats every wrong output as an attack">A prompt injection through the image</div>
       <div class="opt" data-ok>An invented object, to be measured with probes on clean scenes</div>
@@ -25,71 +25,73 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" data-label="Pipeline" id="waveform-to-text" data-lo="LO2">
-  <div class="kicker">What a recogniser does</div>
-  <h2>A recogniser turns a waveform into features, then features into text</h2>
+  <div class="kicker">From sound to text</div>
+  <h2>What happens between a voice and its words?</h2>
+  <p class="small mb0">The program that turns speech into text is a speech <dfn data-term="recogniser|recognisers|speech recogniser">recogniser</dfn>.</p>
   <div class="flow">
     <div class="step c-navy"><b>1 · Sample</b>16,000 values a second; a telephone line keeps 8,000</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · Features</b>a log-mel spectrogram: energy by pitch band, every 10 ms</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · Encoder</b>turns the frames into vectors</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Text</b>a decoder writes tokens, or a classifier labels each frame</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>2 · Features</b>a <dfn data-term="spectrogram|log-mel spectrogram">spectrogram</dfn>: energy by pitch band, one frame every 10 ms</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>3 · Encoder</b>turns the frames into vectors</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>4 · Text</b>a decoder writes tokens, or a classifier labels each frame</div>
   </div>
-  <div class="callout note mt"><b>Telephone audio</b> loses the upper half of the band. Sounds that differ there are the first to be confused.</div>
-  <aside class="notes"><p>Keep the signal processing brief: participants need to know that the model sees a spectrogram, that sample rate limits the bands it can see, and that 8 kHz telephone audio has nothing above 4 kHz. That is why the booking line's telephone callers will be a slice of their own in Session 3.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>Telephone audio</b> keeps nothing above 4,000 Hz, the upper half of the band. Sounds that differ there are the first to be confused.</div>
+  <aside class="notes"><p>Ask: would you hand 16,000 raw numbers a second to a model? Press 1: no, first a picture of the sound (a log-mel spectrogram). Press 2: the model's two parts; the next slide compares the two ways to write text. Ask: the phone line keeps half of the values. What is lost with the other half? Press 3: the high sounds.</p><p>Keep the signal processing brief: participants need to know that the model sees a spectrogram and that the sample rate limits the bands it can see. That is why the booking line's telephone callers will be measured on their own in Session 3.</p></aside>
 </section>
 
 <section class="slide" data-label="Two families" id="recogniser-families" data-lo="LO2">
   <div class="kicker">Two families you will meet</div>
-  <h2>Encoder-decoder recognisers write text; encoder-only recognisers label frames</h2>
+  <h2>One family writes text; the other labels each frame</h2>
   <table class="t small">
     <tr><th></th><th>Encoder-decoder (Whisper family)</th><th>Encoder with a frame classifier (wav2vec family)</th></tr>
     <tr><td><b>Output</b></td><td>tokens, written like a language model</td><td>a letter or a blank for every frame</td></tr>
-    <tr><td><b>Strength</b></td><td>punctuation, numbers, many languages in one model</td><td>fast, streams naturally, cannot invent long phrases</td></tr>
-    <tr><td><b>Typical failure</b></td><td>fluent text that was never said, especially on silence</td><td>misspelled words, no punctuation</td></tr>
-    <tr><td><b>In the labs</b></td><td>whisper-large-v3 and whisper-large-v3-turbo, hosted</td><td>named for the capstone</td></tr>
+    <tr><td><b>Strength</b></td><td class="frag" data-frag="a">punctuation, numbers, many languages in one model</td><td class="frag" data-frag="a">fast, works on live audio, cannot invent long phrases</td></tr>
+    <tr><td><b>Typical failure</b></td><td class="frag" data-frag="b">fluent text that was never said</td><td class="frag" data-frag="b">misspelled words, no punctuation</td></tr>
+    <tr><td><b>In the labs</b></td><td class="frag" data-frag="c">whisper-large-v3 and whisper-large-v3-turbo, hosted</td><td class="frag" data-frag="c">named for the capstone</td></tr>
   </table>
-  <aside class="notes"><p>The two recognisers of the labs are open-weight Whisper-family models served on Groq's free tier: whisper-large-v3 and whisper-large-v3-turbo, both listed on Groq's speech-to-text page. Without a key the labs replay transcripts written by the course's error model; say this every time a number appears. The "typical failure" row is the bridge to Session 4. Sources: Groq speech-to-text documentation.</p></aside>
+  <aside class="notes"><p>Read the output row. Ask: from the output alone, what is each family good at? Press 1. Ask: and how will each one go wrong? Press 2: one invents fluent text, the other misspells. Press 3: what the labs use.</p><p>The two recognisers of the labs are open-weight Whisper-family models served on Groq's free tier, both listed on Groq's speech-to-text page. Without a key the labs replay transcripts written by the course's error model; say this every time a number appears. The "typical failure" row is the bridge to Session 4. Sources: Groq speech-to-text documentation.</p></aside>
 </section>
 
-<section class="slide" data-label="WER" id="word-error-rate" data-lo="LO2">
+<section class="slide" data-label="One clip" id="word-error-rate" data-lo="LO2">
   <div class="kicker">Counting mistakes</div>
-  <h2>Word error rate counts the cheapest set of edits from reference to transcript</h2>
+  <h2>How many mistakes are in this transcript?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev user"><b>reference</b><span class="ar">أبي ألغي الحجز رقم 1288 على قلعة النخيل</span></div>
       <div class="ev model"><b>recogniser A</b><span class="ar">اب الغي الحجز رقم 1284 على قلعه النخيل</span></div>
     </div>
     <div class="stack">
-      <div class="prompt s" data-tool="Definition">WER = (S + D + I) / N, from the alignment with the fewest edits</div>
-      <p class="small mb0">Here four substitutions over eight words: 0.5. Only one of them, the booking number, changes the booking.</p>
+      <p class="small mb0 frag">Four of the eight words changed.</p>
+      <p class="small mb0 frag"><dfn data-term="word error rate|WER">Word error rate</dfn> (WER) = (S + D + I) / N: words substituted, deleted or inserted, over the words of the reference. Use the alignment with the fewest edits. Here 4 / 8 = 0.5.</p>
+      <p class="small mb0 frag">Only one of the four, the booking number, changes the booking.</p>
     </div>
   </div>
-  <aside class="notes"><p>Clip C001, recogniser A, as recorded in data/clips.jsonl. Walk the alignment: أبي/اب is a real error, ألغي/الغي a hamza, 1288/1284 a real and costly error, قلعة/قلعه a ta marbuta. Participants write the dynamic-programming alignment in step 3 and check it against jiwer on every clip. Ask the room which of the four errors a caller would notice: that question is Session 2.</p></aside>
+  <aside class="notes"><p>Give the room half a minute to compare the two lines. Press 1: four. Press 2: the name and the formula, with this clip's number. Ask: which of the four would send the caller to a wrong booking? Press 3: the number.</p><p>Clip C001, recogniser A, as recorded in data/clips.jsonl. Walk the alignment: أبي/اب is a real error, ألغي/الغي a hamza, 1288/1284 a real and costly error, قلعة/قلعه a ta marbuta. Participants write the alignment in step 3 of the lab and check it against jiwer on every clip. Which of the four errors a caller would even notice is the question of Session 2.</p></aside>
 </section>
 
-<section class="slide" data-label="Corpus or mean" id="corpus-or-mean" data-lo="LO2">
-  <div class="kicker">Two ways to add up</div>
-  <h2>Report the corpus rate: every word counts once</h2>
+<section class="slide" data-label="Two clips" id="corpus-or-mean" data-lo="LO2">
+  <div class="kicker">Adding up</div>
+  <h2>Two errors in 4 words, two errors in 20. What is the rate for both clips?</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal"><h4>Corpus WER</h4><p class="small mb0">All edits over all reference words. A long clip weighs more, because it has more words to get wrong.</p></div>
-    <div class="card c-coral"><h4>Mean of clip WERs</h4><p class="small mb0">Each clip weighs the same. Two errors in a four-word clip add 0.5; in a twenty-word clip, 0.1.</p></div>
+    <div class="card c-coral frag"><h4>Mean of clip WERs</h4><p class="small mb0">Each clip weighs the same: the short one adds 0.5, the long one 0.1.</p></div>
+    <div class="card c-teal frag"><h4>All words together</h4><p class="small mb0">All edits over all reference words is the <dfn data-term="corpus WER|corpus rate|corpus word error rate">corpus WER</dfn>. Every word counts once, so a long clip weighs more.</p></div>
   </div>
-  <p class="small mt">In Lab 2.1 the two agree to the third decimal (0.213 and 0.214 for A), because the clips have similar lengths. On real calls they do not: say which one you report.</p>
-  <aside class="notes"><p>Be honest about the lab: the synthetic clips are 6 to 12 words, so the two figures barely differ. The point is the convention, which matters on real recordings where a clip can be two words or two hundred. The capstone report states the corpus figure and the rules.</p></aside>
+  <p class="small mt frag"><b>Report the corpus rate, and say so.</b> In the lab the two barely differ, because the clips have similar lengths. On real calls they do.</p>
+  <aside class="notes"><p>Ask the question in the heading and let two people answer; they often differ. Press 1: one way. Press 2: the other way, 4 edits over 24 words. Press 3: the convention.</p><p>Be honest about the lab: the synthetic clips are 6 to 12 words, so for recogniser A the two figures are 0.213 and 0.214. The convention matters on real recordings, where a clip can be two words or two hundred. The capstone report states the corpus figure and the rules.</p></aside>
 </section>
 
-<section class="slide" data-label="Raw result" id="raw-ranking" data-lo="LO2">
-  <div class="kicker">Lab 2.1, 50 clips, raw text</div>
-  <h2>On raw text, recogniser A looks more than twice as good as B</h2>
+<section class="slide" data-label="Two recognisers" id="raw-ranking" data-lo="LO2">
+  <div class="kicker">50 clips, text as it came</div>
+  <h2>Which recogniser makes fewer mistakes?</h2>
   <table class="t">
-    <tr><th>Recogniser</th><th class="num">WER</th><th class="num">S</th><th class="num">D</th><th class="num">I</th><th class="num">CER</th></tr>
-    <tr><td>whisper-large-v3 (A)</td><td class="num">0.213</td><td class="num">82</td><td class="num">10</td><td class="num">9</td><td class="num">0.076</td></tr>
-    <tr><td>whisper-large-v3-turbo (B)</td><td class="num">0.517</td><td class="num">235</td><td class="num">8</td><td class="num">2</td><td class="num">0.159</td></tr>
+    <tr><th>Recogniser</th><th class="num">WER</th><th class="num">CER</th><th class="num">S</th><th class="num">D</th><th class="num">I</th></tr>
+    <tr><td>whisper-large-v3 (A)</td><td class="num frag" data-frag="a">0.213</td><td class="num frag" data-frag="a">0.076</td><td class="num frag" data-frag="b">82</td><td class="num frag" data-frag="b">10</td><td class="num frag" data-frag="b">9</td></tr>
+    <tr><td>whisper-large-v3-turbo (B)</td><td class="num frag" data-frag="a">0.517</td><td class="num frag" data-frag="a">0.159</td><td class="num frag" data-frag="b">235</td><td class="num frag" data-frag="b">8</td><td class="num frag" data-frag="b">2</td></tr>
   </table>
-  <div class="callout warn mt"><b>Almost all of B's errors are substitutions.</b> Before trusting this ranking, read what the substitutions are.</div>
-  <aside class="notes"><p>Recorded transcripts, written by the course's error model: B was given more spelling variation and fewer real errors, A the reverse. That is planted, and the room should not know yet. Ask them to open three of B's transcripts beside the references (the Look-at cell of Lab 2.1): diacritics, Arabic-Indic digits, hamza dropped. The next session turns this into rules.</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>A looks more than twice as good.</b> But almost all of B's errors are substitutions. Before you trust this ranking, read them.</div>
+  <aside class="notes"><p>Ask the question in the heading; take a vote. Press 1: A, by far. Ask: which kind of mistake fills B's count? Press 2: substitutions, 235. Press 3: the warning.</p><p>Raw text means no change to either line before counting. Lab 2.1, recorded transcripts, written by the course's error model: B was given more spelling variation and fewer real errors, A the reverse. That is planted, and the room should not know yet. Ask them to open three of B's transcripts beside the references in the lab (the Look-at cell). The next session turns what they find into rules.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-1" data-lo="LO2">
@@ -116,26 +118,26 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Spelling" id="one-word-many-spellings" data-lo="LO2">
-  <div class="kicker">Recall · AE-202, Arabic normalisation</div>
-  <h2>The same spoken word has several correct spellings</h2>
-  <p class="small">AE-202 normalised these for tokens and search. New here: they decide a recogniser's error rate.</p>
+  <div class="kicker">Arabic spelling</div>
+  <h2>Would a listener hear the difference in each pair?</h2>
   <table class="t small">
     <tr><th>Variation</th><th>Written</th><th>Also written</th><th>Heard the same?</th></tr>
-    <tr><td>Diacritics</td><td class="ar">ابي</td><td class="ar">ابَي</td><td>yes</td></tr>
-    <tr><td>Hamza on alef</td><td class="ar">أبي</td><td class="ar">ابي</td><td>yes</td></tr>
-    <tr><td>Ta marbuta</td><td class="ar">جولة</td><td class="ar">جوله</td><td>yes</td></tr>
-    <tr><td>Alef maqsura</td><td class="ar">على</td><td class="ar">علي</td><td>usually, not always</td></tr>
-    <tr><td>Digits</td><td>1288</td><td class="ar">١٢٨٨</td><td>yes</td></tr>
-    <tr><td>Tatweel</td><td class="ar">للاطفال</td><td class="ar">للـاطفال</td><td>yes</td></tr>
+    <tr><td>Short vowel marks (diacritics)</td><td class="ar">ابي</td><td class="ar">ابَي</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>Hamza on alef</td><td class="ar">أبي</td><td class="ar">ابي</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>Ta marbuta</td><td class="ar">جولة</td><td class="ar">جوله</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>Alef maqsura</td><td class="ar">على</td><td class="ar">علي</td><td class="frag" data-frag="a">usually, not always</td></tr>
+    <tr><td>Digits</td><td>1288</td><td class="ar">١٢٨٨</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>Stretched letters (tatweel)</td><td class="ar">للاطفال</td><td class="ar">للـاطفال</td><td class="frag" data-frag="a">yes</td></tr>
   </table>
-  <aside class="notes"><p>A recall slide: the variants and the folding rules were taught in AE-202's session on tokens, so name them quickly and spend the time on what is new, the effect on word error rate. Every pair is taken from the clips. The fourth row is the exception that matters: على (on) and علي (the name Ali) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the word each participant brought from yesterday's "next" slide.</p></aside>
+  <div class="callout recap mt-s frag" data-frag="b"><b>Recap.</b> Rewriting all the spellings of a word to one form, before you compare, is <dfn data-term="normalisation|normalise|normalised|normalising|normaliser">normalisation</dfn>.</div>
+  <aside class="notes"><p>Ask the question in the heading, row by row. Press 1: the answers; stop at the fourth row. Ask: two correct spellings of one word, and a word error rate. What will it count? An error. Press 2: the fix and its name.</p><p>Every pair is taken from the clips. The fourth row is the exception that matters: على (on) and علي (a man's name) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the spelling pairs participants brought today. The rules themselves are a recap; depth is in AE-202. Spend the time on their effect on the error rate.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="rules-as-code" data-lo="LO2">
   <div class="kicker">Rules you can cite</div>
   <h2>One function per rule, tested, and a named set you report</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.2"><code class="language-python"># AE-202's rules, plus what speech needs
+    <pre class="code s" data-file="rules.py"><code class="language-python"># supplied letter rules, plus what speech needs
 def alef(t):
     return alef_ae202(t).replace("ٱ", "ا")
 
@@ -147,49 +149,50 @@ SETS = {
   "light": ["diacritics", "tatweel", "digits", "punct"],
   "full":  [*light, "alef", "maqsura", "ta"]}</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Light</h4><p class="small mb0">Removes what is never a different word: marks, stretching, digit forms, punctuation.</p></div>
-      <div class="card c-coral flat"><h4>Full</h4><p class="small mb0">Also merges letter variants. Fairer to spelling, but it can merge two real words.</p></div>
+      <div class="card c-teal flat frag"><h4>Light</h4><p class="small mb0">Removes what is never a different word: marks, stretching, digit forms, punctuation.</p></div>
+      <div class="card c-coral flat frag"><h4>Full</h4><p class="small mb0">Also merges letter variants. Fairer to spelling, but it can merge two real words.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The six letter and digit rules are AE-202's normaliser, supplied in the lab as one function each; participants add only what speech transcripts need (punctuation, the alef wasla ٱ, the dagger alef U+0670) and spend the time on the rates. The lab is AI-off because the supervised check of the course asks exactly this without help: compute error rates under two stated normalisation rules, and a second score on the words that drive a booking. The course's reference version is trails.normalise, used by every later lab, so a participant who did not finish still gets the same numbers tomorrow.</p></aside>
+  <aside class="notes"><p>Show the three sets at the bottom of the code. Press 1: what light removes. Press 2: what full adds, and its risk; point back to the fourth row of the last table.</p><p>The six letter and digit rules are supplied in the lab, one function each; participants add only what speech transcripts need (punctuation, the alef wasla ٱ, the dagger alef U+0670) and spend the time on the rates. The lab is AI-off because the supervised check of the course is done without help too: error rates under two stated rule sets, and a second score on the words that drive a booking. The course's reference version is trails.normalise, used by every later lab, so a participant who did not finish still gets the same numbers tomorrow.</p></aside>
 </section>
 
-<section class="slide" data-label="Flip" id="ranking-flips" data-lo="LO2">
-  <div class="kicker">Lab 2.2, 50 clips</div>
-  <h2>Under the full rules the ranking flips</h2>
+<section class="slide" data-label="Three rule sets" id="ranking-flips" data-lo="LO2">
+  <div class="kicker">The same 50 clips, counted again</div>
+  <h2>A leads on raw text. Does it still lead under the rules?</h2>
   <table class="t">
     <tr><th>Rule set</th><th class="num">whisper-large-v3 (A)</th><th class="num">whisper-large-v3-turbo (B)</th><th>Better</th></tr>
     <tr><td>none</td><td class="num">0.213</td><td class="num">0.517</td><td>A</td></tr>
-    <tr><td>light</td><td class="num">0.213</td><td class="num">0.264</td><td>A</td></tr>
-    <tr class="hl"><td>full</td><td class="num">0.160</td><td class="num">0.089</td><td>B</td></tr>
+    <tr><td>light</td><td class="num frag" data-frag="a">0.213</td><td class="num frag" data-frag="a">0.264</td><td class="frag" data-frag="a">A</td></tr>
+    <tr><td>full</td><td class="num frag" data-frag="b">0.160</td><td class="num frag" data-frag="b">0.089</td><td class="frag" data-frag="b"><b>B</b></td></tr>
   </table>
-  <div class="callout warn mt"><b>A WER without its rules is not a result.</b> The same transcripts support either choice.</div>
-  <aside class="notes"><p>The flip is planted by the error model: B writes more spelling variants but makes fewer real errors. The lesson holds for any comparison of real recognisers: without stated rules, two error rates cannot be compared. The director's decision rests on the full rules, plus a separate check of the words where merging can hide an error (names, على against علي).</p></aside>
+  <div class="callout warn mt frag" data-frag="c"><b>A WER without its rules is not a result.</b> The same transcripts support either choice.</div>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: light rules. B falls by half, A does not move. Ask: now merge the letter variants too. Who leads? Press 2: B. Press 3: the lesson.</p><p>The flip is planted by the error model: B writes more spelling variants but makes fewer real errors. The lesson holds for any comparison of real recognisers: without stated rules, two error rates cannot be compared. The director's decision rests on the full rules, plus a separate check of the words where merging can hide an error. Numbers from Lab 2.2.</p></aside>
 </section>
 
-<section class="slide" data-label="Ablation" id="which-rule-moved" data-lo="LO2">
-  <div class="kicker">Recogniser B, one rule at a time</div>
-  <h2>Diacritics alone took a third off B's error rate</h2>
+<section class="slide" data-label="One rule at a time" id="which-rule-moved" data-lo="LO2">
+  <div class="kicker">Recogniser B, rules added in order</div>
+  <h2>Which rule cuts B's error rate the most?</h2>
   <div class="bars">
-    <div class="row"><span>+ diacritics</span><div class="bar c-coral" style="--w:100%"></div><span class="val">−0.186</span></div>
-    <div class="row"><span>+ alef</span><div class="bar c-coral" style="--w:45%"></div><span class="val">−0.083</span></div>
-    <div class="row"><span>+ maqsura</span><div class="bar c-amber" style="--w:32%"></div><span class="val">−0.059</span></div>
-    <div class="row"><span>+ tatweel</span><div class="bar c-amber" style="--w:23%"></div><span class="val">−0.042</span></div>
-    <div class="row"><span>+ ta</span><div class="bar c-cyan" style="--w:18%"></div><span class="val">−0.033</span></div>
-    <div class="row"><span>+ digits</span><div class="bar c-cyan" style="--w:13%"></div><span class="val">−0.025</span></div>
+    <div class="row"><span>+ diacritics</span><div class="bar c-coral frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">−0.186</span></div>
+    <div class="row"><span>+ tatweel</span><div class="bar c-amber frag" data-frag="a" style="--w:23%"></div><span class="val frag" data-frag="a">−0.042</span></div>
+    <div class="row"><span>+ digits</span><div class="bar c-cyan frag" data-frag="a" style="--w:13%"></div><span class="val frag" data-frag="a">−0.025</span></div>
+    <div class="row"><span>+ alef</span><div class="bar c-coral frag" data-frag="a" style="--w:45%"></div><span class="val frag" data-frag="a">−0.083</span></div>
+    <div class="row"><span>+ maqsura</span><div class="bar c-amber frag" data-frag="a" style="--w:32%"></div><span class="val frag" data-frag="a">−0.059</span></div>
+    <div class="row"><span>+ ta</span><div class="bar c-cyan frag" data-frag="a" style="--w:18%"></div><span class="val frag" data-frag="a">−0.033</span></div>
   </div>
-  <p class="small mt">From 0.517 with no rules to 0.089 with all seven. Punctuation changed nothing: the transcripts had none.</p>
-  <aside class="notes"><p>Step 3 of Lab 2.2, rules added in the order of the full set (diacritics, tatweel, digits, punct, alef, maqsura, ta); the bars are sorted by size for reading. The order of addition matters a little, because rules overlap; that is why the report states the set, not only the total.</p></aside>
+  <p class="small mt frag" data-frag="b">From 0.517 with no rules to 0.089 with all seven: <b>diacritics alone took a third off.</b> Punctuation changed nothing, because the transcripts had none.</p>
+  <aside class="notes"><p>Ask the question in the heading; take a vote between marks, digits and letters. Press 1: the cut made by each rule. Press 2: the total.</p><p>Step 3 of Lab 2.2, rules added in the order of the full set (diacritics, tatweel, digits, punct, alef, maqsura, ta). The order of addition matters a little, because rules overlap; that is why the report states the set, not only the total.</p></aside>
 </section>
 
-<section class="slide" data-label="Hidden errors" id="rules-can-hide-errors" data-lo="LO2">
-  <div class="kicker">The cost of the full rules</div>
-  <h2>A rule that forgives spelling can also forgive a wrong word</h2>
+<section class="slide" data-label="Merged pairs" id="rules-can-hide-errors" data-lo="LO2">
+  <div class="kicker">What the full rules treat as equal</div>
+  <h2>Which of these merged pairs could change a booking?</h2>
+  <p class="lead"><span class="ar">على</span> and <span class="ar">علي</span> &nbsp;·&nbsp; <span class="ar">أبغى</span> and <span class="ar">أبغي</span> &nbsp;·&nbsp; <span class="ar">جولة</span> and <span class="ar">جوله</span></p>
   <div class="cols cols-2 gap-s">
-    <div class="card c-coral"><h4>Merged by the full rules</h4><p class="small mb0"><span class="ar">على</span> and <span class="ar">علي</span>; <span class="ar">أبغى</span> and <span class="ar">أبغي</span>; <span class="ar">جولة</span> and <span class="ar">جوله</span>.</p></div>
-    <div class="card c-teal"><h4>What to do</h4><p class="small mb0">Report the full-rule WER, and a second score on the slots that drive a booking (names, numbers, dates) without the letter rules.</p></div>
+    <div class="card c-coral frag"><h4>The first</h4><p class="small mb0">"On" and a man's name: it can change who the booking is for. A rule that forgives spelling can also forgive a wrong word.</p></div>
+    <div class="card c-teal frag"><h4>So report two scores</h4><p class="small mb0">The WER under the full rules, and a second score without the letter rules on the words that drive a booking: names, numbers, dates.</p></div>
   </div>
-  <aside class="notes"><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless; على against علي can change who a booking is for. This is the "rule that hides a real error" the checkpoint asks about. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
+  <aside class="notes"><p>Ask an Arabic speaker to read the three pairs aloud, then ask the question in the heading. Press 1: the first pair. The other two are spellings of one word. Ask: do you drop the rule, then? Press 2: no, you report two scores.</p><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-2" data-lo="LO2">
@@ -216,77 +219,79 @@ SETS = {
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" data-label="Slices" id="one-rate-hides-callers" data-lo="LO2">
-  <div class="kicker">Who gets worse service</div>
-  <h2>One error rate for the whole line hides the callers it fails</h2>
+  <div class="kicker">Behind the average</div>
+  <h2>One error rate for the whole line can hide the callers it fails</h2>
+  <p class="small">A part of the clips measured on its own is a <dfn data-term="slice|slices|sliced">slice</dfn>. The booking line has three kinds.</p>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Dialect</h4><p class="small mb0">Najdi, Hijazi, Gulf, Southern, Modern Standard Arabic, and Egyptian visitors.</p></div>
-    <div class="card c-cyan"><h4>Channel</h4><p class="small mb0">Wideband app audio against an 8 kHz telephone line.</p></div>
-    <div class="card c-coral"><h4>Code-switching</h4><p class="small mb0">Arabic with English words: booking, guide, family ticket, confirm.</p></div>
+    <div class="card c-teal frag"><h4>Dialect</h4><p class="small mb0">Najdi, Hijazi, Gulf, Southern, Modern Standard Arabic, and Egyptian visitors.</p></div>
+    <div class="card c-cyan frag"><h4>Channel</h4><p class="small mb0">Wideband audio from the app, or an 8 kHz telephone line.</p></div>
+    <div class="card c-coral frag"><h4>Mixed languages</h4><p class="small mb0">Arabic with English words inside is <dfn data-term="code-switching|code-switched|code-switch|code-switches">code-switching</dfn>: booking, guide, family ticket, confirm.</p></div>
   </div>
-  <div class="callout note mt"><b>The responsible-use rule of this course:</b> error rates are reported by dialect, so weaker service for some speakers is visible before launch.</div>
-  <aside class="notes"><p>AE-303 sliced results by language; here the slices are who is speaking and on which line. The catalog entry asks for error rates by dialect so that weaker service is visible before launch; this is a fairness requirement stated as an engineering deliverable. Link it to the SDAIA AI Ethics Principles on fairness without quoting them. The clips per slice: Najdi 10, Hijazi 10, Gulf 8, Southern 8, MSA 8, Egyptian 6; 22 telephone, 28 wideband; 14 code-switched.</p></aside>
+  <div class="callout note mt frag"><b>Before launch,</b> the director sees the rate of every dialect, not only the average. A group that gets worse service must show in the report.</div>
+  <aside class="notes"><p>Press 1 to 3: the three kinds of slice, one sentence each. Then ask everyone to write down two guesses: which dialect and which line will score worst? The table two slides on settles it. Press 4: why this table exists at all.</p><p>This is a fairness requirement stated as an engineering deliverable; link it to the SDAIA AI Ethics Principles on fairness without quoting them. The clips per slice: Najdi 10, Hijazi 10, Gulf 8, Southern 8, MSA 8, Egyptian 6; 22 telephone, 28 wideband; 14 code-switched.</p></aside>
 </section>
 
-<section class="slide" data-label="Clip bootstrap" id="resample-clips" data-lo="LO2">
-  <div class="kicker">Recall · AE-303, the bootstrap. New: the unit</div>
-  <h2>Resample clips, not words: words of one clip share a speaker and a line</h2>
-  <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.3"><code class="language-python">rng = np.random.default_rng(408)
+<section class="slide" data-label="The unit" id="resample-clips" data-lo="LO2">
+  <div class="kicker">An interval for each slice</div>
+  <h2>To build the interval, draw whole clips again, not words</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn data-term="95% interval|95% intervals|confidence interval">95% interval</dfn> is the range the data still allows for the true value. The <dfn>bootstrap</dfn> builds it: draw the data again at random, many times, and see how the rate moves.</div>
+  <div class="cols cols-2 mt-s">
+    <pre class="code s" data-file="interval.py"><code class="language-python">rng = np.random.default_rng(408)
 idx = rng.integers(0, n, size=(reps, n))
 rates = edits[idx].sum(1) / words[idx].sum(1)
 lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Each draw</h4><p class="small mb0">n clips with replacement; the slice's corpus rate on that draw.</p></div>
-      <div class="card c-coral flat"><h4>Word resampling</h4><p class="small mb0">Treats 474 words as independent: an interval far too narrow.</p></div>
+      <div class="card c-teal flat"><h4>Each draw</h4><p class="small mb0">n clips, where a clip can come up twice; then the corpus rate of that draw.</p></div>
+      <div class="card c-coral flat frag"><h4>Why not words?</h4><p class="small mb0">Words of one clip share a speaker and a line, so their errors come together. Treating 474 words as independent gives an interval far too narrow.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The bootstrap is a prerequisite from AE-303; what is new is choosing the unit. Errors cluster: a speaker with a strong accent or a bad line produces several errors in one clip. Overall in the lab: 0.089 with a 95% interval from 0.060 to 0.120, from 2,000 clip resamples.</p></aside>
+  <aside class="notes"><p>Read the recap line, then the four lines of code: one row of idx is one draw. Ask: there are 474 words and only 50 clips. Why not draw words, and get a narrower interval? Press 1: because it would be wrong.</p><p>Errors cluster: a speaker with a strong accent or a bad line produces several errors in one clip. Overall in Lab 2.3: 0.089 with a 95% interval from 0.060 to 0.120, from 2,000 clip resamples. Depth on the bootstrap is in AE-303.</p></aside>
 </section>
 
 <section class="slide" data-label="By slice" id="southern-is-worse" data-lo="LO2">
-  <div class="kicker">Lab 2.3, recogniser B, full rules</div>
-  <h2>Southern speakers are shown worse; the rest cannot be told apart yet</h2>
+  <div class="kicker">Recogniser B, full rules</div>
+  <h2>Which slices are worse, and which only look worse?</h2>
   <table class="t small">
-    <tr><th>Slice</th><th class="num">n</th><th class="num">WER</th><th class="num">95% interval</th><th>Verdict</th></tr>
-    <tr class="hl"><td>Southern</td><td class="num">8</td><td class="num">0.219</td><td class="num">0.145 to 0.309</td><td>worse</td></tr>
-    <tr><td>Telephone</td><td class="num">22</td><td class="num">0.133</td><td class="num">0.085 to 0.186</td><td>not shown worse</td></tr>
-    <tr><td>Code-switched</td><td class="num">14</td><td class="num">0.128</td><td class="num">0.058 to 0.211</td><td>not shown worse</td></tr>
-    <tr><td>Hijazi</td><td class="num">10</td><td class="num">0.095</td><td class="num">0.034 to 0.162</td><td>not shown worse</td></tr>
-    <tr><td>Egyptian</td><td class="num">6</td><td class="num">0.054</td><td class="num">0 to 0.135</td><td>not shown worse</td></tr>
+    <tr><th>Slice</th><th class="num">Clips</th><th class="num">WER</th><th class="num">95% interval</th><th>Verdict</th></tr>
+    <tr><td>Egyptian</td><td class="num">6</td><td class="num frag" data-frag="a">0.054</td><td class="num frag" data-frag="b">0 to 0.135</td><td class="frag" data-frag="c">not shown worse</td></tr>
+    <tr><td>Hijazi</td><td class="num">10</td><td class="num frag" data-frag="a">0.095</td><td class="num frag" data-frag="b">0.034 to 0.162</td><td class="frag" data-frag="c">not shown worse</td></tr>
+    <tr><td>Southern</td><td class="num">8</td><td class="num frag" data-frag="a">0.219</td><td class="num frag" data-frag="b">0.145 to 0.309</td><td class="frag" data-frag="c"><b>worse</b></td></tr>
+    <tr><td>Telephone</td><td class="num">22</td><td class="num frag" data-frag="a">0.133</td><td class="num frag" data-frag="b">0.085 to 0.186</td><td class="frag" data-frag="c">not shown worse</td></tr>
+    <tr><td>Code-switched</td><td class="num">14</td><td class="num frag" data-frag="a">0.128</td><td class="num frag" data-frag="b">0.058 to 0.211</td><td class="frag" data-frag="c">not shown worse</td></tr>
   </table>
   <p class="small mt-s">Overall 0.089. A slice is "worse" when its whole interval lies above the overall rate.</p>
-  <aside class="notes"><p>Southern is planted twice as hard in the error model and more often on the telephone. Telephone audio is higher but its interval starts at 0.085, just under 0.089: say "not shown worse", never "the same". Egyptian has six clips and an interval from 0 to 0.135: the honest report asks for more clips. These are the words the capstone report uses.</p></aside>
+  <p class="small mb0 frag" data-frag="c"><b>Southern speakers are shown worse. The rest cannot be told apart yet.</b></p>
+  <aside class="notes"><p>Collect the guesses from two slides ago. Press 1: the rates. Ask: four of the five are above 0.089. Are all four worse? Press 2: the intervals. Ask: use the rule under the table. Which ones do you flag? Press 3: one.</p><p>Southern is planted twice as hard in the error model and more often on the telephone. Telephone audio is higher but its interval starts at 0.085, just under 0.089: say "not shown worse", never "the same". Egyptian has six clips and an interval from 0 to 0.135: the honest report asks for more clips. These are the words the capstone report uses. Numbers from Lab 2.3.</p></aside>
 </section>
 
-<section class="slide" data-label="Small cells" id="minimum-size" data-lo="LO2">
-  <div class="kicker">When to say nothing</div>
-  <h2>Below a minimum size, a slice says only that you need more clips</h2>
+<section class="slide" data-label="Crossed slices" id="minimum-size" data-lo="LO2">
+  <div class="kicker">Dialect by channel</div>
+  <h2>50 clips over 12 cells, and a minimum of six. How many cells can you read?</h2>
   <div class="cols cols-2">
+    <div class="stat frag" data-frag="a"><div class="big">3 / 12</div><div class="lbl">dialect by channel cells with at least six clips</div></div>
     <ul class="bullets">
-      <li>Set the minimum before you look: here six clips.</li>
-      <li>Crossing dialect with channel leaves 3 of 12 cells with six or more clips.</li>
-      <li>Southern on the telephone: six clips, 0.232. The cell is small but points the same way as both of its margins.</li>
-      <li>Ask for clips where the cells are empty; Day 4's test set is built for that.</li>
+      <li>Set the minimum before you look: here, six clips.</li>
+      <li class="frag" data-frag="b">Southern callers on the telephone: six clips, 0.232. A small cell, but it points the same way as both of its slices.</li>
+      <li class="frag" data-frag="c">Below the minimum, a slice says only that <b>you need more clips</b>. Day 4's test set asks for them.</li>
     </ul>
-    <div class="stat"><div class="big">3 / 12</div><div class="lbl">dialect by channel cells with at least six clips, Lab 2.3 stretch</div></div>
   </div>
-  <aside class="notes"><p>A minimum chosen after looking is a way to hide or to promote a slice. The crossed table is the stretch of Lab 2.3. This is the bridge to Day 4 Session 1: a test set designed for coverage has enough clips in the cells that matter, which a sample of convenience never does.</p></aside>
+  <aside class="notes"><p>Six dialects by two channels gives 12 cells. Ask the question in the heading. Press 1: three. Ask: southern callers on the telephone just reach six. What would you expect there? Press 2: 0.232. Press 3: what to say about the other nine.</p><p>A minimum chosen after looking is a way to hide or to promote a slice. The crossed table is the stretch of Lab 2.3. This is the bridge to Day 4 Session 1: a test set designed for coverage has enough clips in the cells that matter, which a sample of convenience never does.</p></aside>
 </section>
 
-<section class="slide" data-label="Code-switching" id="code-switched-words" data-lo="LO2">
+<section class="slide" data-label="One English word" id="code-switched-words" data-lo="LO2">
   <div class="kicker">English inside Arabic</div>
-  <h2>Code-switched words fail in a way the rules cannot fix</h2>
+  <h2>The caller says "booking" in an Arabic sentence. What comes back?</h2>
   <div class="cols cols-2">
     <div class="trace s">
-      <div class="ev user"><b>caller said</b>أبي أسوي booking في قلعة النخيل</div>
-      <div class="ev error"><b>transcript</b>أبي أسوي بوكنق في قلعة النخيل</div>
+      <div class="ev user"><b>caller said</b><span class="ar">أبي أسوي booking في قلعة النخيل</span></div>
+      <div class="ev error frag" data-frag="a"><b>transcript</b><span class="ar">أبي أسوي بوكنق في قلعة النخيل</span></div>
     </div>
     <div class="stack">
-      <div class="card c-coral flat"><h4>Transliterated</h4><p class="small mb0">The English word comes back in Arabic letters. No Arabic rule maps it back.</p></div>
-      <div class="card c-teal flat"><h4>Options</h4><p class="small mb0">A mapping list for the service's own English words, the language hint left unset, or both scored.</p></div>
+      <div class="card c-coral flat frag" data-frag="b"><h4>No spelling rule repairs it</h4><p class="small mb0">The English word comes back in Arabic letters. None of the seven rules maps it to "booking".</p></div>
+      <div class="card c-teal flat frag" data-frag="c"><h4>Options</h4><p class="small mb0">A mapping list for the service's own English words, the language hint left unset, or both scored.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The example follows the error model's transliteration of English words. Groq's endpoint takes an ISO-639-1 language hint, which its documentation says can improve accuracy and latency; what it does to code-switched speech is worth measuring on your own clips, with and without the hint. A short list mapping بوكنق to booking for the service's own vocabulary is a legitimate rule if it is written down with the others.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: the word in Arabic letters. Ask: would the full rules forgive this? Press 2: no. Ask: what would you add? Press 3: three options.</p><p>The example follows the error model's transliteration of English words. Groq's endpoint takes an ISO-639-1 language hint, which its documentation says can improve accuracy and latency; what it does to code-switched speech is worth measuring on your own clips, with and without the hint. A short list mapping بوكنق to booking for the service's own vocabulary is a legitimate rule if it is written down with the others.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-3" data-lo="LO2">
@@ -312,87 +317,90 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Streaming" id="streaming-pipeline" data-lo="LO2 LO3">
+<section class="slide" data-label="Live audio" id="streaming-pipeline" data-lo="LO2 LO3">
   <div class="kicker">A call is not a file</div>
-  <h2>A live line sends audio in frames and must decide where speech starts and ends</h2>
+  <h2>On a live call, nothing marks where a sentence ends</h2>
+  <p class="small mb0">Sending audio piece by piece, while the caller speaks, is <dfn data-term="streaming|streamed|streams">streaming</dfn>. The line must find the sentences itself.</p>
   <div class="flow">
     <div class="step c-navy"><b>1 · Frames</b>20 ms of audio at a time</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>2 · Detect</b>is this frame speech?</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>3 · Segment</b>close a segment after a short hangover</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>4 · Recognise</b>send the segment; text arrives</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>2 · Detect</b>is this frame speech?</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>3 · Segment</b>close it after a short wait, the <dfn>hangover</dfn></div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>4 · Recognise</b>send the segment; text arrives</div>
   </div>
   <div class="cols cols-2 gap-s mt">
-    <div class="card c-teal flat"><h4>Voice activity detection</h4><p class="small mb0">Energy above a noise floor in the labs; a small neural detector (Silero VAD) in production.</p></div>
-    <div class="card c-purple flat"><h4>Diarisation</h4><p class="small mb0">Who spoke when (pyannote.audio), for a call with two people on the caller's side.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Step 2 has a name</h4><p class="small mb0"><dfn data-term="voice activity detection|voice activity detector|VAD">Voice activity detection</dfn> (VAD): by energy in the labs, by a small neural detector (Silero VAD) in production.</p></div>
+    <div class="card c-purple flat frag" data-frag="d"><h4>Who spoke when?</h4><p class="small mb0">That is <dfn>diarisation</dfn> (pyannote.audio), for a call with two people on the caller's side.</p></div>
   </div>
-  <aside class="notes"><p>The labs use an energy detector written in numpy because the house rule forbids downloading model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: the booking line's calls are one caller and one agent.</p></aside>
+  <aside class="notes"><p>Ask: you receive 20 ms of sound. What is the first thing to decide about it? Press 1: is it speech? Ask: the speech stops for a moment. Do you close the segment at once? Press 2: not at once; the short wait is the hangover. Press 3: the segment goes to the recogniser. Ask: two people share the phone. What else would you need? Press 4: who spoke when.</p><p>The labs use an energy detector written in numpy because the course downloads no model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: the booking line's calls are one caller and one agent.</p></aside>
 </section>
 
 <section class="slide" data-label="Energy" id="energy-detector" data-lo="LO2">
-  <div class="kicker">The detector of Lab 2.4</div>
-  <h2>Speech is energy well above the line's own noise</h2>
+  <div class="kicker">A detector in a few lines</div>
+  <h2>Where do you put the threshold for speech?</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 2.4"><code class="language-python">db = 20 * np.log10(rms(frames) + 1e-9)
-floor = np.percentile(db, 20)
-active = db > floor + 18     # decibels
-# keep 200 ms after the last active frame
-# merge runs; drop runs under 150 ms</code></pre>
     <table class="t small">
       <tr><th>On the synthetic call</th><th class="num">dB</th></tr>
       <tr><td>Line noise (the floor)</td><td class="num">−50</td></tr>
       <tr><td>Hum</td><td class="num">−40</td></tr>
-      <tr><td>Threshold</td><td class="num">−32</td></tr>
       <tr><td>Speech peaks</td><td class="num">−13</td></tr>
+      <tr><td><b>Threshold</b></td><td class="num frag" data-frag="a"><b>−32</b></td></tr>
     </table>
+    <pre class="code s frag" data-frag="a" data-file="detector.py"><code class="language-python">db = 20 * np.log10(rms(frames) + 1e-9)
+floor = np.percentile(db, 20)
+active = db > floor + 18     # decibels
+# keep 200 ms after the last active frame
+# merge runs; drop runs under 150 ms</code></pre>
   </div>
-  <aside class="notes"><p>Levels measured on U.synthetic_call(): the 20th percentile of frame energy is about −50 dB, the hum about −40, speech peaks near −13. A margin of 18 dB puts the threshold above the hum and below speech; the detector finds exactly the six utterances. The call is synthetic: a voiced tone with a syllable envelope, no recorded or imitated voice.</p></aside>
+  <p class="small mt frag" data-frag="b">Measure from the line's own noise: 18 dB above the floor is over the hum and well under the speech.</p>
+  <aside class="notes"><p>Read the three levels. Ask: give me a number for the threshold. Press 1: −32, and the code that computes it. Ask: why not write −32 in the code? Press 2: another line has another noise floor.</p><p>Levels measured on U.synthetic_call() in Lab 2.4: the 20th percentile of frame energy is about −50 dB, the hum about −40, speech peaks near −13. The detector finds exactly the six utterances. The call is synthetic: a voiced tone with a syllable envelope, no recorded or imitated voice.</p></aside>
 </section>
 
-<section class="slide" data-label="Text on silence" id="text-on-silence" data-lo="LO4">
-  <div class="kicker">The failure the detector prevents</div>
-  <h2>Fed a silent stretch, a recogniser can write text nobody said</h2>
+<section class="slide" data-label="Two quiet stretches" id="text-on-silence" data-lo="LO4">
+  <div class="kicker">No detector, the whole call sent</div>
+  <h2>Nobody speaks in these two stretches. What does the recogniser write?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev user"><b>7.5 to 10.0 s</b>silence</div>
-      <div class="ev error"><b>transcript</b><span class="ar">اشتركوا في القناة</span> (no-speech 0.68)</div>
+      <div class="ev error frag" data-frag="a"><b>transcript</b><span class="ar">اشتركوا في القناة</span></div>
       <div class="ev user"><b>20.0 to 22.5 s</b>a hum on the line</div>
-      <div class="ev error"><b>transcript</b>Thank you. (no-speech 0.42)</div>
+      <div class="ev error frag" data-frag="a"><b>transcript</b>Thank you.</div>
     </div>
     <div class="stack">
-      <div class="card c-coral flat"><h4>Reported for Whisper</h4><p class="small mb0">About 1% of transcriptions held whole invented phrases, more often for speakers with long pauses.</p></div>
-      <div class="card c-teal flat"><h4>Why it matters here</h4><p class="small mb0">Invented text reaches the booking agent as if the caller had said it.</p></div>
+      <div class="card c-purple flat frag" data-frag="b"><h4>How sure was it?</h4><p class="small mb0">The recogniser also gives its own guess that nobody spoke, the <dfn>no-speech probability</dfn>: 0.68 on the silence, 0.42 on the hum.</p></div>
+      <div class="card c-coral flat frag" data-frag="c"><h4>Reported for Whisper</h4><p class="small mb0">About 1% of transcriptions held whole invented phrases, more often for speakers with long pauses.</p></div>
+      <div class="card c-teal flat frag" data-frag="d"><h4>Why it matters here</h4><p class="small mb0">The booking agent receives this text as if the caller had said it.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The transcripts are the stand-in's, from the naive 2.5-second windows of Lab 2.4: phrases of the kind reported for Whisper on non-speech audio. The evidence card is Koenecke and colleagues, Careless Whisper (2024): roughly 1% of transcriptions contained entire hallucinated phrases, disproportionately for speakers with longer non-vocal durations, which is a fairness issue as well as an accuracy one. Sources: arXiv 2402.08021.</p></aside>
+  <aside class="notes"><p>Ask for a guess at the exact words. Press 1: "subscribe to the channel", and "Thank you." Ask: do you think it knew that nobody spoke? Press 2: half sure. Press 3: this is not only our stand-in. Ask: what happens to this text next? Press 4: the agent acts on it.</p><p>The transcripts are the stand-in's, from the naive 2.5-second windows of Lab 2.4: phrases of the kind reported for Whisper on non-speech audio. The evidence card is Koenecke and colleagues, Careless Whisper (2024): roughly 1% of transcriptions contained entire hallucinated phrases, disproportionately for speakers with longer non-vocal durations, which is a fairness issue as well as an accuracy one. Sources: arXiv 2402.08021.</p></aside>
 </section>
 
-<section class="slide" data-label="Two signals" id="two-signals-not-one" data-lo="LO4">
-  <div class="kicker">Lab 2.4 result</div>
-  <h2>Gate on the detector and on the recogniser's no-speech probability</h2>
+<section class="slide" data-label="The gate" id="two-signals-not-one" data-lo="LO4">
+  <div class="kicker">Keeping invented text out</div>
+  <h2>Drop text when the no-speech probability is above 0.6. Is that enough?</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">6 → 0</div><div class="lbl">texts on silence reaching the agent, fixed windows against the gated stream</div></div>
-    <div class="stat"><div class="big">0.714 → 0</div><div class="lbl">WER of everything the agent received</div></div>
-    <div class="stat"><div class="big">0.42</div><div class="lbl">no-speech probability on the hum: a threshold alone lets it through</div></div>
+    <div class="stat frag" data-frag="a"><div class="big">0.42</div><div class="lbl">on the hum: the threshold alone lets "Thank you." through</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">6 → 0</div><div class="lbl">texts on silence reaching the agent, once a detector stands before the gate</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">0.714 → 0</div><div class="lbl">WER of everything the agent received</div></div>
   </div>
-  <div class="callout tip mt"><b>Failure log entry.</b> Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 2.4 on the stand-in. The probability gate alone would have kept the hum's "Thank you." The detector alone would let through a recogniser that invents text inside a real speech segment, which the probability catches. Two independent signals is the pattern for every mitigation in this course.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Failure log entry.</b> Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.</div>
+  <aside class="notes"><p>Ask the question in the heading; the room has both numbers from the last slide. Press 1: no, the hum passes. Ask: what stops the hum before it is ever sent? Press 2: the detector, and the result of the two together. Press 3: the entry for the failure log.</p><p>Numbers from the solution run of Lab 2.4 on the stand-in: fixed windows against the gated stream. The detector alone would let through a recogniser that invents text inside a real speech segment, which the probability catches. Two independent signals is the pattern for every mitigation in this course.</p></aside>
 </section>
 
 <section class="slide" data-label="Hangover" id="hangover-trade" data-lo="LO2 LO3">
-  <div class="kicker">The detector's one design choice</div>
-  <h2>The hangover trades broken words against a later reply</h2>
+  <div class="kicker">How long to wait before closing a segment</div>
+  <h2>The call has six utterances. How many segments come out with no hangover?</h2>
   <table class="t small">
     <tr><th>Hangover</th><th class="num">Segments</th><th class="num">WER of the stream</th><th class="num">Text arrives after speech ends</th></tr>
-    <tr><td>0 ms</td><td class="num">48</td><td class="num">2.76</td><td class="num">172 ms</td></tr>
-    <tr class="hl"><td>100 ms</td><td class="num">6</td><td class="num">0</td><td class="num">358 ms</td></tr>
-    <tr><td>200 ms</td><td class="num">6</td><td class="num">0</td><td class="num">462 ms</td></tr>
-    <tr><td>400 ms</td><td class="num">6</td><td class="num">0</td><td class="num">672 ms</td></tr>
+    <tr><td>0 ms</td><td class="num frag" data-frag="a">48</td><td class="num frag" data-frag="a">2.76</td><td class="num frag" data-frag="a">172 ms</td></tr>
+    <tr><td>100 ms</td><td class="num frag" data-frag="b">6</td><td class="num frag" data-frag="b">0</td><td class="num frag" data-frag="b">358 ms</td></tr>
+    <tr><td>200 ms</td><td class="num frag" data-frag="b">6</td><td class="num frag" data-frag="b">0</td><td class="num frag" data-frag="b">462 ms</td></tr>
+    <tr><td>400 ms</td><td class="num frag" data-frag="b">6</td><td class="num frag" data-frag="b">0</td><td class="num frag" data-frag="b">672 ms</td></tr>
   </table>
-  <p class="small mt-s">Without a hangover, every dip between syllables closes a segment, and every fragment invites invented text.</p>
-  <aside class="notes"><p>The stretch of Lab 2.4. A WER of 2.76 means the stream held almost three times as many wrong words as the reference had words: fragments and invented phrases. Every millisecond of hangover is added to the caller's wait, which is why tomorrow's latency budget starts here. The end of a turn is a longer version of the same decision (Lab 3.3).</p></aside>
+  <p class="small mt-s frag" data-frag="c"><b>The hangover trades broken words against a later reply.</b> Without it, every dip between syllables closes a segment, and every fragment invites invented text.</p>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: 48. Ask: 100 ms repairs it. Why not take 400 to be safe? Press 2: the last column; the caller waits longer. Press 3: the trade.</p><p>The stretch of Lab 2.4. A WER of 2.76 means the stream held almost three times as many wrong words as the reference had words: fragments and invented phrases. Every millisecond of hangover is added to the caller's wait, which is why tomorrow's latency budget starts here. The end of a turn is a longer version of the same decision (Lab 3.3).</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-4" data-lo="LO4">
@@ -420,20 +428,20 @@ active = db > floor + 18     # decibels
   <div class="kicker">Day 2 · Three things to keep</div>
   <h2>What to carry into the capstone</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Rules before rates</h4><p class="small mb0">Write the normalisation as code, report the set, and score names and numbers separately.</p></div>
-    <div class="card c-cyan"><h4>Slices with intervals</h4><p class="small mb0">Resample clips, set a minimum size first, and write "not shown worse", never "the same".</p></div>
-    <div class="card c-coral"><h4>Silence is an input</h4><p class="small mb0">Detect speech before recognising it, and gate on a second signal.</p></div>
+    <div class="card c-teal frag"><h4>Rules before rates</h4><p class="small mb0">Write the normalisation as code, report the set, and score names and numbers separately.</p></div>
+    <div class="card c-cyan frag"><h4>Slices with intervals</h4><p class="small mb0">Resample clips, set a minimum size first, and write "not shown worse", never "the same".</p></div>
+    <div class="card c-coral frag"><h4>Silence is an input</h4><p class="small mb0">Detect speech before recognising it, and gate on a second signal.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the one sentence they would put under the slice table in the capstone README. The failure log now has six modes; Day 3 adds the voice agent's own: cut-ins and silent gaps.</p></aside>
+  <aside class="notes"><p>Ask for one thing to keep from the day; take three answers. Then press 1, 2 and 3: rules, slices, silence. Ask each participant for the one sentence they would put under the slice table in the capstone README. The failure log now has six modes; Day 3 adds the voice agent's own: cut-ins and silent gaps.</p></aside>
 </section>
 
 <section class="slide dark" data-label="Next" id="next">
   <div class="kicker">Tomorrow · Day 3</div>
-  <h2>Speaking: read-back, latency, turn-taking and tool calls</h2>
+  <h2>Speaking: say a booking back, answer in time, and know when to talk</h2>
   <ul class="bullets">
     <li>The budget is 1,200 ms from the end of the caller's speech to the first audio of the reply.</li>
     <li>Think of one number, one date and one name a caller must hear right.</li>
-    <li>With a free Groq key, Lab 3.1 can synthesise the read-backs in a Saudi Arabic voice.</li>
+    <li>With a free Groq key, Lab 3.1 can speak the confirmations in a Saudi Arabic voice.</li>
   </ul>
   <aside class="notes"><p>The 1,200 ms budget is the case study's, owned by the contact-centre platform engineer: a design target, not a standard. Every Day 3 lab measures against it.</p></aside>
 </section>
