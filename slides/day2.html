@@ -158,7 +158,7 @@ SETS = {
 
 <section class="slide" data-label="Three rule sets" id="ranking-flips" data-lo="LO2">
   <div class="kicker">The same 50 clips, counted again</div>
-  <h2>A leads on raw text. Does it still lead under the rules?</h2>
+  <h2>A leads on raw text. Who leads under light rules, and who under full?</h2>
   <table class="t">
     <tr><th>Rule set</th><th class="num">whisper-large-v3 (A)</th><th class="num">whisper-large-v3-turbo (B)</th><th>Better</th></tr>
     <tr><td>none</td><td class="num">0.213</td><td class="num">0.517</td><td>A</td></tr>
@@ -250,7 +250,7 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
 
 <section class="slide" data-label="By slice" id="southern-is-worse" data-lo="LO2">
   <div class="kicker">Recogniser B, full rules</div>
-  <h2>Which slices are worse, and which only look worse?</h2>
+  <h2>Which slices are worse than the clips as a whole?</h2>
   <table class="t small">
     <tr><th>Slice</th><th class="num">Clips</th><th class="num">WER</th><th class="num">95% interval</th><th>Verdict</th></tr>
     <tr><td>Egyptian</td><td class="num">6</td><td class="num frag" data-frag="a">0.054</td><td class="num frag" data-frag="b">0 to 0.135</td><td class="frag" data-frag="c">not shown worse</td></tr>
@@ -334,7 +334,7 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
     <div class="card c-teal flat frag" data-frag="a"><h4>Step 2 has a name</h4><p class="small mb0"><dfn data-term="voice activity detection|voice activity detector|VAD">Voice activity detection</dfn> (VAD): by energy in the labs, by a small neural detector (Silero VAD) in production.</p></div>
     <div class="card c-purple flat frag" data-frag="d"><h4>Who spoke when?</h4><p class="small mb0">That is <dfn>diarisation</dfn> (pyannote.audio), for a call with two people on the caller's side.</p></div>
   </div>
-  <aside class="notes"><p>Ask: you receive 20 ms of sound. What is the first thing to decide about it? Press 1: is it speech? Ask: the speech stops for a moment. Do you close the segment at once? Press 2: not at once; the short wait is the hangover. Press 3: the segment goes to the recogniser. Ask: two people share the phone. What else would you need? Press 4: who spoke when.</p><p>The labs use an energy detector written in numpy because the course downloads no model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: the booking line's calls are one caller and one agent.</p></aside>
+  <aside class="notes"><p>Press 1: the first decision about every 20 ms is whether it is speech, and it has a name. Ask: the speech stops for a moment. Do you close the segment at once? Press 2: not at once; the short wait is the hangover. Press 3: the segment goes to the recogniser. Ask: two people share the phone. What else would you need? Press 4: who spoke when.</p><p>The labs use an energy detector written in numpy because the course downloads no model weights, which Silero VAD and pyannote need. Both are named as production examples; both are on PyPI (silero-vad 6.2.3 and pyannote.audio 4.0.7 when checked). Diarisation is named here and not built: the booking line's calls are one caller and one agent.</p></aside>
 </section>
 
 <section class="slide" data-label="Energy" id="energy-detector" data-lo="LO2">
