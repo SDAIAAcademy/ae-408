@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-408",
   "code": "AE-408",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Multimodal and Speech Systems Engineering",
@@ -25,6 +25,61 @@
     "Has built a language model application with structured outputs and tool calls",
     "Computes precision, recall and an error rate with an interval",
     "Setup: a laptop CPU with uv, or Google Colab. Every lab runs without a key on supplied inputs and a scripted stand-in; free keys for OpenRouter and Groq let the model-calling labs use hosted open-weight models. Nothing downloads a model. See labs/README.md."
+  ],
+  "terms": [
+    "token",
+    "vision-language model|vision language model",
+    "open-weight model|open-weight",
+    "schema",
+    "Precision",
+    "Recall",
+    "visual token|visual tokens",
+    "enum|enums",
+    "grounding|grounded",
+    "intersection over union|IoU",
+    "invented object",
+    "probe",
+    "character error rate|CER",
+    "prompt injection|prompt injections",
+    "recogniser|recognisers|speech recogniser",
+    "spectrogram|log-mel spectrogram",
+    "word error rate|WER",
+    "corpus WER|corpus rate|corpus word error rate",
+    "normalisation|normalise|normalised|normalising|normaliser",
+    "slice|slices|sliced",
+    "code-switching|code-switched|code-switch|code-switches",
+    "95% interval|95% intervals|confidence interval",
+    "bootstrap",
+    "streaming|streamed|streams",
+    "hangover",
+    "voice activity detection|voice activity detector|VAD",
+    "diarisation",
+    "no-speech probability",
+    "speech synthesis|synthesis",
+    "read-back|read-backs",
+    "cascaded|cascade",
+    "speech-to-speech",
+    "time to first audio|TTFA",
+    "endpoint|endpoints",
+    "90th percentile|p90",
+    "tool call|tool calls",
+    "cut-in|cut-ins|cuts in",
+    "backchannel|backchannels",
+    "barge-in",
+    "slot|slots",
+    "filler line|filler|filler lines",
+    "coverage target|coverage targets",
+    "coverage table|coverage tables",
+    "hold-out|hold-out set",
+    "simulated caller|simulated callers",
+    "regression suite|regression suites",
+    "break-even",
+    "decision record|decision records",
+    "fingerprint|fingerprints",
+    "personal data",
+    "consent",
+    "redaction|redact|redacted",
+    "disclosure|disclosures"
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/ae-408/",
@@ -293,7 +348,7 @@
         {
           "title": "Normalisation decides the error rate",
           "outcomes": [
-            "State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts",
+            "State the Arabic normalisation rules explicitly, extending the supplied letter rules for speech transcripts",
             "Recompute error rates under each rule set and explain the change",
             "Score the booking words without the letter rules, to catch errors a rule would hide"
           ],
@@ -303,12 +358,12 @@
           "lab": {
             "id": "2.2",
             "title": "Rules before rates",
-            "summary": "Extend the AE-202 normaliser for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.",
+            "summary": "Extend the supplied letter rules for speech, recompute the error rates of two recognisers under three rule sets, see the ranking change, and score the booking words without the letter rules. AI off.",
             "minutes": 25,
             "href": "D2_2_normalisation.ipynb",
             "steps": [
               {
-                "text": "Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670",
+                "text": "Take the supplied rules and add what speech needs: punctuation, ٱ and U+0670",
                 "minutes": 4
               },
               {
@@ -326,7 +381,7 @@
             ],
             "stretch": "Find a pair of words the rules merge that mean different things"
           },
-          "summary": "Arabic normalisation rules, written down, change the numbers and the ranking"
+          "summary": "Arabic normalisation rules, written down as code, and what each one does to the count"
         },
         {
           "title": "Dialects and code-switching",

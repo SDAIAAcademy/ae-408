@@ -223,7 +223,7 @@
 
 <section class="slide" data-label="End of turn" id="end-of-turn" data-lo="LO3">
   <div class="kicker">Has the caller finished?</div>
-  <h2>How long a silence may the line wait for, inside 1,200 ms?</h2>
+  <h2>How long a silence may the line wait for, inside 1,200&nbsp;ms?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>After the endpoint, the pipeline takes <b>620 ms</b> on the booking line's clock.</li>
@@ -280,8 +280,8 @@ def hold(text_before):
   <div class="kicker">The line is speaking</div>
   <h2>The caller makes a sound. Does the line stop or go on?</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal"><h4>"mm", "aha", <span class="ar">إيه</span></h4><p class="small mb0">120 to 250 ms long.</p><p class="small mb0 frag" data-frag="a"><b>Go on.</b> The caller is only listening: a <dfn data-term="backchannel|backchannels">backchannel</dfn>. Stopping here makes the agent stutter.</p></div>
-    <div class="card c-coral"><h4>"No, the eleventh"</h4><p class="small mb0">600 ms or longer.</p><p class="small mb0 frag" data-frag="b"><b>Stop within 300 ms, and listen.</b> A caller who interrupts the voice is a <dfn>barge-in</dfn>.</p></div>
+    <div class="card c-navy"><h4>"mm", "aha", <span class="ar">إيه</span></h4><p class="small mb0">120 to 250 ms long.</p><p class="small mb0 frag" data-frag="a"><b>Go on.</b> The caller is only listening: a <dfn data-term="backchannel|backchannels">backchannel</dfn>. Stopping here makes the agent stutter.</p></div>
+    <div class="card c-navy"><h4>"No, the eleventh"</h4><p class="small mb0">600 ms or longer.</p><p class="small mb0 frag" data-frag="b"><b>Stop within 300 ms, and listen.</b> A caller who interrupts the voice is a <dfn>barge-in</dfn>.</p></div>
   </div>
   <div class="callout tip mt frag" data-frag="c"><b>One rule for both.</b> Stop after 260 ms of continuous caller speech: no false stops on the scripted sounds, and every interruption handled within 300 ms.</div>
   <aside class="notes"><p>Ask the question in the heading for the left card, then press 1. Ask it for the right card, then press 2. Ask: the line cannot know what the sound means yet. After how many milliseconds of speech would you stop? Press 3: 260, longer than any "mm" in the data.</p><p>The 260 ms comes from the sounds in the stretch of Lab 3.3, plus 40 ms to stop the audio; on real lines the right value comes from recorded calls. Echo matters in practice: the agent's own voice coming back through the phone must not count as the caller, which is why telephone stacks cancel echo before the detector. After a barge-in, the reply that was cut must be dropped from the conversation history, or the model believes the caller heard it.</p></aside>

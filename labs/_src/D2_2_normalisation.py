@@ -9,13 +9,13 @@
 #
 # Lab 2.1 ranked whisper-large-v3 far ahead of whisper-large-v3-turbo. Before the director of visitor services signs anything, you state the
 # Arabic normalisation rules explicitly, recompute the error rates under three rule sets, and see whether the ranking
-# survives. The letter and digit rules are the normaliser you wrote in AE-202 Lab 3.1, supplied here as one function per
+# survives. The letter and digit rules are supplied here, one function per
 # rule; you add what speech transcripts need. The rules file you save is the one the capstone report cites.
 #
 # **Reference state.** `data/clips.jsonl` with both recorded transcripts. Nothing from Lab 2.1.
 #
 # **Tasks**
-# - [ ] 1 · Take the AE-202 rules and add what speech needs: punctuation, ٱ and U+0670 (4')
+# - [ ] 1 · Take the supplied rules and add what speech needs: punctuation, ٱ and U+0670 (4')
 # - [ ] 2 · Recompute error rates under three rule sets (7')
 # - [ ] 3 · Which rule moved the rate, the ranking, and a second score on booking words (11')
 # - [ ] 4 · Save the rules file the report will cite (3')
@@ -54,17 +54,17 @@ print(len(clips), "clips")
 # %% [markdown]
 # ## 1 · The rules (4')
 #
-# The six rules below are the normaliser you wrote in AE-202 Lab 3.1, split into one function per rule so that each can
-# be switched on and off. They were written for catalogue text. Speech transcripts need three more things:
+# The six rules below are supplied, one function per rule, so that each can
+# be switched on and off (more depth: AE-202). They were written for catalogue text. Speech transcripts need three more things:
 #
 # | Rule | What it adds | Example |
 # |---|---|---|
 # | `punct` | turns punctuation into spaces and squeezes spaces: recognisers write commas and full stops | `نعم، شكرا.` → `نعم شكرا` |
-# | `alef` | AE-202's rule, plus the alef wasla ٱ that some recognisers write | `ٱلحجز أبي` → `الحجز ابي` |
-# | `diacritics` | AE-202's rule, plus the dagger alef U+0670 | `هٰذا ابَي` → `هذا ابي` |
+# | `alef` | the supplied rule, plus the alef wasla ٱ that some recognisers write | `ٱلحجز أبي` → `الحجز ابي` |
+# | `diacritics` | the supplied rule, plus the dagger alef U+0670 | `هٰذا ابَي` → `هذا ابي` |
 #
 # ✏️ **Exercise** · Write `punct`, `alef` and `diacritics`. Each takes a string and returns a string; `alef` and
-# `diacritics` may call the AE-202 versions.
+# `diacritics` may call the supplied versions, whose names end in `_ae202`.
 
 # %%
 # Supplied: the normaliser of AE-202 Lab 3.1, one function per rule.

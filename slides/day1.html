@@ -71,7 +71,7 @@ uv run jupyter lab</code></pre>
 <section class="slide" data-label="Patches" id="image-becomes-tokens" data-lo="LO1">
   <div class="kicker">From photo to model input</div>
   <h2>The model reads an image as a grid of small squares</h2>
-  <p class="small mb0">Each square, or patch, is read like a piece of text: a <dfn data-term="visual token|visual tokens">visual token</dfn>.</p>
+  <p class="small">Each square, or patch, is read like a piece of text: a <dfn data-term="visual token|visual tokens">visual token</dfn>.</p>
   <div class="flow">
     <div class="step c-navy"><b>1 · Resize</b>to the chosen size</div>
     <div class="arrow">→</div>
@@ -224,8 +224,8 @@ uv run jupyter lab</code></pre>
   <div class="kicker">After the model answers</div>
   <h2>Two replies do not fit the schema. Which one needs a second call?</h2>
   <div class="cols cols-2 gap-s">
-    <div class="card c-teal flat"><h4>Good JSON inside a sentence</h4><p class="small mb0 frag" data-frag="a">No second call: cut the JSON out.</p></div>
-    <div class="card c-coral flat"><h4>A word outside the enum</h4><p class="small mb0 frag" data-frag="b">One more call: the error names the field and the allowed values.</p></div>
+    <div class="card c-navy flat"><h4>Good JSON inside a sentence</h4><p class="small mb0 frag" data-frag="a">No second call: cut the JSON out.</p></div>
+    <div class="card c-navy flat"><h4>A word outside the enum</h4><p class="small mb0 frag" data-frag="b">One more call: the error names the field and the allowed values.</p></div>
   </div>
   <div class="flow mt">
     <div class="step c-navy frag" data-frag="a"><b>1 · Cut out</b>from the first <code>{</code> to the last <code>}</code></div>
@@ -306,7 +306,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" data-label="Grounding" id="answer-needs-a-place" data-lo="LO1">
   <div class="kicker">Photo P001</div>
-  <h2>An answer about a photo should say where, not only what</h2>
+  <h2>Say where in the photo, not only what</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Tying an answer to a place in the image is <dfn data-term="grounding|grounded">grounding</dfn>: a box <code>[x0, y0, x1, y1]</code> or a point <code>[x, y]</code>.</li>
@@ -321,7 +321,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" data-label="One number per box" id="intersection-over-union" data-lo="LO1">
   <div class="kicker">One number per box</div>
-  <h2><dfn data-term="intersection over union|IoU">Intersection over union</dfn> (IoU): the overlap divided by the area both cover</h2>
+  <h2><dfn data-term="intersection over union|IoU">Intersection over union</dfn> (IoU): the overlap divided by all the area the two boxes cover</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="iou.py"><code class="language-python">def iou(a, b):
     ix = max(0, min(a[2], b[2]) - max(a[0], b[0]))
@@ -432,11 +432,11 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" data-label="Photo P018" id="arabic-text-in-photos" data-lo="LO1">
   <div class="kicker">Reading signs</div>
-  <h2>The model reads this small sign. Which letters does it get wrong?</h2>
+  <h2>Which letters of this sign will the model misread?</h2>
   <div class="cols cols-2">
     <figure class="figure"><img src="../assets/p018-small-sign.png" width="520" alt="Photo P018: a small sign reading منطقة أثرية محمية beside a trail marker"><figcaption>The sign says <span class="ar">منطقة أثرية محمية</span>, in text 14 pixels high.</figcaption></figure>
     <div class="stack">
-      <div class="card c-coral flat frag"><h4>What the open-weight model read</h4><p class="small mb0"><span class="ar">متطقه أثريه حميه</span>: <span class="ar">ن</span> read as <span class="ar">ت</span>, <span class="ar">ة</span> as <span class="ar">ه</span>, a letter lost.</p></div>
+      <div class="card c-coral flat frag"><h4>What the open-weight model read</h4><p class="small mb0"><span class="ar">متطقه أثريه حميه</span><br>The letter <span class="ar">ن</span> became <span class="ar">ت</span> and <span class="ar">ة</span> became <span class="ar">ه</span>; one letter is lost.</p></div>
       <div class="card c-teal flat frag"><h4>Dots and joins</h4><p class="small mb0">Small text fails letter by letter: where letters differ only by dots, and where they join.</p></div>
     </div>
   </div>
@@ -447,10 +447,6 @@ uv run jupyter lab</code></pre>
   <div class="kicker">The measure for text read from images</div>
   <h2><dfn data-term="character error rate|CER">Character error rate</dfn> (CER): letters changed, lost or added, divided by the letters in the reference</h2>
   <div class="cols cols-2">
-    <div class="stack">
-      <p class="small mb0">All three words of that sign were wrong, but most letters were right. Counting letters shows how close the reading is.</p>
-      <p class="small mb0 frag" data-frag="c">Twelve signs, open-weight model: mean CER 0.122 at 640, with three signs read perfectly.</p>
-    </div>
     <table class="t small">
       <tr><th>Text height at 640</th><th class="num frag" data-frag="a">CER at 640</th><th class="num frag" data-frag="b">CER at 1280</th></tr>
       <tr><td>14 px</td><td class="num frag" data-frag="a">0.281</td><td class="num frag" data-frag="b">0</td></tr>
@@ -458,6 +454,10 @@ uv run jupyter lab</code></pre>
       <tr><td>22 px</td><td class="num frag" data-frag="a">0.064</td><td class="num frag" data-frag="b">0</td></tr>
       <tr><td>28 px</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="b">0</td></tr>
     </table>
+    <div class="stack">
+      <p class="small mb0">All three words of that sign were wrong, but most letters were right. Counting letters shows how close the reading is.</p>
+      <p class="small mb0 frag" data-frag="c">Twelve signs, open-weight model: mean CER 0.122 at 640, with three signs read perfectly.</p>
+    </div>
   </div>
   <aside class="notes"><p>Say the definition with the sign you just saw. Ask: at width 640, from what text height is the reading perfect? Press 1: 28 pixels. Ask: send the same signs at 1280. Which rows still have errors? Press 2: none. Press 3: the mean over the twelve signs.</p><p>The count uses the alignment with the fewest edits: substitutions, deletions and insertions. Participants write the edit distance themselves and check it against jiwer.cer. Note the link to Session 1: resolution fixes the reading at a cost, so the capstone can read signs at 1280 only when a sign is detected. Stand-in run of Lab 1.4.</p></aside>
 </section>

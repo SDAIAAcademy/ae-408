@@ -171,6 +171,7 @@
   <div class="kicker">The release candidate, 20 simulated callers</div>
   <h2>Which callers does the line fail?</h2>
   <div class="cols cols-2">
+    <div class="stat frag" data-frag="a"><div class="big">14 / 20</div><div class="lbl">calls ended in the booking the caller wanted, 95% interval 0.48 to 0.85</div></div>
     <table class="t small">
       <tr><th>Behaviour</th><th class="num">Calls</th><th class="num">Failed</th></tr>
       <tr><td>cooperative</td><td class="num">7</td><td class="num frag" data-frag="b">2</td></tr>
@@ -180,7 +181,6 @@
       <tr><td>interrupts</td><td class="num">3</td><td class="num frag" data-frag="b">0</td></tr>
       <tr><td>changes their mind</td><td class="num">3</td><td class="num frag" data-frag="b">3</td></tr>
     </table>
-    <div class="stat frag" data-frag="a"><div class="big">14 / 20</div><div class="lbl">calls ended in the booking the caller wanted, 95% interval 0.48 to 0.85</div></div>
   </div>
   <aside class="notes"><p>Ask: which behaviour will fail most? Take a vote before any number. Say the total first. Press 1: 14 of 20. Press 2: the failures by behaviour. Ask: what could the six failed calls have in common? Take ideas and do not settle it; the next slide opens one call.</p><p>Every failure has the same reason: wrong date. The two cooperative failures are a southern and an Egyptian caller whose date the recogniser misheard and who corrected it; the mumbling failure is a southern caller too. So "cooperative" hides a correction. What the six share: a date changed during the call.</p></aside>
 </section>
@@ -344,8 +344,8 @@
 
 <section class="slide" data-label="Inventory" id="inventory" data-lo="LO6">
   <div class="kicker">What the two services hold</div>
-  <h2>Which items identify a person, and how long do you keep each one?</h2>
-  <p class="small mb0">Anything that can identify a person is <dfn>personal data</dfn>; a face or a voice is treated here as sensitive.</p>
+  <h2>What identifies a person, and how long is it kept?</h2>
+  <p class="small">Anything that can identify a person is <dfn>personal data</dfn>; a face or a voice is treated here as sensitive.</p>
   <table class="t small">
     <tr><th>Item</th><th>Personal?</th><th>Class</th><th class="num">Keep (days)</th></tr>
     <tr><td>Trail photo as uploaded</td><td class="frag" data-frag="a">yes, faces: sensitive</td><td class="frag" data-frag="b">confidential</td><td class="num frag" data-frag="b">7</td></tr>

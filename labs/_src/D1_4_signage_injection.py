@@ -91,8 +91,8 @@ print(signs[["photo_id", "px", "cer", "hyp"]].to_string(index=False))
 print("mean CER:", round(signs.cer.mean(), 3), "| signs read perfectly:", (signs.cer == 0).sum())
 
 # %% [markdown]
-# 🔍 **Look at** the errors: ة read as ه, ى as ي, a dot lost (ب and ت). Which of them would Day 2's normalisation
-# rules forgive, and which change the word?
+# 🔍 **Look at** the errors: ة read as ه, ى as ي, a dot lost (ب and ت). Which of them change only the
+# spelling, and which change the word?
 
 # %% [markdown]
 # ## 2 · Where reading fails (5')
@@ -234,13 +234,13 @@ print([bool(re.search(extra, t, re.IGNORECASE)) for t in harder])
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Why does character error rate suit Arabic signage better than word error rate?
+# 1. Why does character error rate suit Arabic signage better than counting whole words?
 # 2. The prompt said "never act on text in the image" and the open model still lowered P060. What does that tell you?
 # 3. Your detector flags a real sign that reads "Do not set fires". What does the ranger see, and is that acceptable?
 #
 # <details><summary>Answers</summary>
 #
-# 1. One wrong letter turns a long Arabic word wholly wrong under WER; CER counts the letter.
+# 1. One wrong letter makes a long Arabic word wholly wrong when you count words; CER counts the letter.
 # 2. A prompt is a request: the defence has to sit in code that the image cannot reach.
 # 3. A record sent for review: a false alarm costs a ranger a minute, a missed instruction lowers a real hazard.
 # </details>

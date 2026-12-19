@@ -179,12 +179,12 @@
     {
       "id": "q-d1-cer",
       "type": "single",
-      "prompt": "The model reads منطقة أثرية محمية as متطقه أثريه حميه. Why is character error rate the better measure for this sign than word error rate?",
+      "prompt": "The model reads منطقة أثرية محمية as متطقه أثريه حميه. Why is character error rate the better measure for this sign than the share of wrong words?",
       "options": [
-        "Word error rate cannot be computed for Arabic, because Arabic words carry attached letters",
+        "Wrong words cannot be counted in Arabic, because Arabic words carry attached letters",
         "Character error rate gives a lower number, which makes the model look better in the report",
         "Character error rate ignores spaces, which Arabic text does not use between its words",
-        "Under word error rate one wrong letter fails a word; character error rate counts letters"
+        "When you count words, one wrong letter fails a word; character error rate counts letters"
       ],
       "correct": [
         3

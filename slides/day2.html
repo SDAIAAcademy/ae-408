@@ -27,7 +27,7 @@
 <section class="slide" data-label="Pipeline" id="waveform-to-text" data-lo="LO2">
   <div class="kicker">From sound to text</div>
   <h2>What happens between a voice and its words?</h2>
-  <p class="small mb0">The program that turns speech into text is a speech <dfn data-term="recogniser|recognisers|speech recogniser">recogniser</dfn>.</p>
+  <p class="small">The program that turns speech into text is a speech <dfn data-term="recogniser|recognisers|speech recogniser">recogniser</dfn>.</p>
   <div class="flow">
     <div class="step c-navy"><b>1 · Sample</b>16,000 values a second; a telephone line keeps 8,000</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -320,7 +320,7 @@ lo, hi = np.percentile(rates, [2.5, 97.5])</code></pre>
 <section class="slide" data-label="Live audio" id="streaming-pipeline" data-lo="LO2 LO3">
   <div class="kicker">A call is not a file</div>
   <h2>On a live call, nothing marks where a sentence ends</h2>
-  <p class="small mb0">Sending audio piece by piece, while the caller speaks, is <dfn data-term="streaming|streamed|streams">streaming</dfn>. The line must find the sentences itself.</p>
+  <p class="small">Sending audio piece by piece, while the caller speaks, is <dfn data-term="streaming|streamed|streams">streaming</dfn>. The line must find the sentences itself.</p>
   <div class="flow">
     <div class="step c-navy"><b>1 · Frames</b>20 ms of audio at a time</div>
     <div class="arrow frag" data-frag="a">→</div>
@@ -360,7 +360,7 @@ active = db > floor + 18     # decibels
 
 <section class="slide" data-label="Two quiet stretches" id="text-on-silence" data-lo="LO4">
   <div class="kicker">No detector, the whole call sent</div>
-  <h2>Nobody speaks in these two stretches. What does the recogniser write?</h2>
+  <h2>Nobody speaks here. What does the recogniser write?</h2>
   <div class="cols cols-2">
     <div class="trace s">
       <div class="ev user"><b>7.5 to 10.0 s</b>silence</div>

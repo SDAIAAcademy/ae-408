@@ -52,7 +52,7 @@ Four teaching days of four 50-minute sessions, each with about 25 minutes of con
 Guided pre-work, about two hours:
 
 - Set up the labs (Colab, or `uv sync` in `labs/`), run `uv run python prepare_data.py --check`, and open Lab 1.1 so that it runs to the end on the stand-in.
-- Revisit the prerequisites the course builds on: structured outputs with a schema, a tool call, precision and recall, and a Wilson or bootstrap interval.
+- Read up on the ideas the course builds on: structured outputs with a schema, a tool call, precision and recall, and a Wilson or bootstrap interval.
 - Optional: create free OpenRouter and Groq keys to run the model-calling labs on hosted open-weight models.
 - Before Day 4: read the consent and labelling sections of the SDAIA Deepfakes Guidelines.
 

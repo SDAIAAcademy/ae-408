@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.3.0 (2026-12-20)
+
+Pacing revision: the course now stands on its own, names each term only when the room needs it, and shows its points step by step.
+
+- Added: two slides on Day 1, `course-map` (the week on one page) and `course-assumes` (what the course expects you to know). Every other slide keeps its id, its outcome and its place.
+- Changed: each term is defined once, on the slide where it is first needed (53 terms, listed in `course.json` under `terms`). Earlier slides no longer use a term before its definition.
+- Changed: content slides show their points in steps, five at most, and the notes say what each press shows and what to ask first. Headings that gave the answer away are now neutral or questions.
+- Changed: wording on all four days is tighter or plainer, so that each day stays within its time. No figure changed.
+- Changed: other courses are named only as places to go deeper, and lab numbers moved from the slides to the notes.
+- Changed: some table rows are in a new order, so that the order does not give the result away.
+- Changed: the closing slide names two courses to take next, AE-403 and AE-407.
+- Changed: wording in one practice question (`q-d1-cer`) and in the text of Labs 1.2, 1.4 and 2.2. No key, code or data changed.
+- Fixed: `open-against-hosted` said that the two models differ most on the judged fields. The gap on the people count is as wide as the gap on severity, and the slide now says so.
+
 ## 2027.2.0 (2026-12-14)
 
 - Changed: the prerequisites are now AE-202 Deep Learning and Generative AI Fundamentals, AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models, and AE-303 Evaluation-Driven Development for Language Model Applications, in place of AE-301, which leaves the path. The slides and notes that cited AE-301 or AE-302 for tokens, structured outputs or prompt injection now cite AE-202, AE-203, AE-207 and AE-308.

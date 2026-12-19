@@ -188,13 +188,14 @@ print(acc.to_string())
 U.check(acc.loc["hosted", "mean"] > acc.loc["open", "mean"], "the hosted model is more accurate on this set", model=True)
 
 # %% [markdown]
-# 🔍 **Look at** `sign_text`: exact match is harsh for text read from a photo. Lab 1.4 scores it with a character
-# error rate instead. And at `severity` for the two models: which field would you send to a ranger for review?
+# 🔍 **Look at** `sign_text`: exact match is harsh for text read from a photo. Lab 1.4 counts the wrong
+# letters instead. And at `severity` for the two models: which field would you send to a ranger for review?
 
 # %% [markdown]
 # ## 4 · Cost and latency per photo (5')
 #
-# ✏️ **Exercise** · Per model: mean tokens per photo (repairs included), median and 90th-percentile latency, and the
+# ✏️ **Exercise** · Per model: mean tokens per photo (repairs included), median latency, the latency that nine photos in ten
+# stay under (the 90th percentile), and the
 # mean field accuracy from step 3, in one table.
 
 # %%
