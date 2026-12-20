@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -403,7 +403,7 @@ def book_visit(site_code, date, party_size, name):
 | Book when the slots are full | 4/6 | 2 | 1 to 3 |
 | Confirm, then book | 6/6 | 0 | 2 to 4 |
 
-Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one turn per call.
+Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one more turn per call, and two where the caller corrected the line.
 
 #### [day3#tool-latency] The booking tool takes 900 ms. When does the caller hear something?
 

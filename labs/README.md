@@ -68,7 +68,7 @@ Results in quick mode are not the ones on the slides.
 | `prepare_data.py` | Writes everything in `data/` from seed 408 |
 | `make_audio.py` | Optional: synthesises the clips with a Groq key |
 | `data/` | Photos with reference fields and boxes, clips with recorded transcripts, traces, scripted calls, caller cards, the test pool, pipeline measurements, transcript samples |
-| `solutions/` | Every notebook completed and run; `answer_key.md` lists the key results |
+| `solutions/` | Every notebook completed, saved without its outputs; `answer_key.md` lists the key results |
 
 The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py`
 (`uv run python _tools/py2nb.py` from `labs/`), which also writes the solutions. Edit the sources, not the notebooks.

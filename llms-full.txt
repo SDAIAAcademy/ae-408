@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -974,10 +974,10 @@ Measure from the line's own noise: 18 dB above the floor is over the hum and wel
 *Keeping invented text out*
 
 - **0.42** on the hum: the threshold alone lets "Thank you." through
-- **6 → 0** texts on silence reaching the agent, once a detector stands before the gate
+- **6 → 0** texts the lab flags as written on silence, once a detector stands before the gate
 - **0.714 → 0** WER of everything the agent received
 
-> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.
+> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.
 
 #### [day2#hangover-trade] The call has six utterances. How many segments come out with no hangover?
 
@@ -995,7 +995,7 @@ Measure from the line's own noise: 18 dB above the floor is over the hum and wel
 
 *Checkpoint*
 
-**Question:** Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42. What do you add?
+**Question:** Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42, and real speech on noisy lines can score as high. What keeps invented text out without losing speech?
 
 - A. Lower the probability threshold to 0.4
 - B. A voice activity detector, so that only detected speech is sent at all
@@ -1424,7 +1424,7 @@ def book_visit(site_code, date, party_size, name):
 | Book when the slots are full | 4/6 | 2 | 1 to 3 |
 | Confirm, then book | 6/6 | 0 | 2 to 4 |
 
-Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one turn per call.
+Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one more turn per call, and two where the caller corrected the line.
 
 #### [day3#tool-latency] The booking tool takes 900 ms. When does the caller hear something?
 

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:10:42Z",
-    "version": "2027.3.0",
-    "commit": "1629e55"
+    "at": "2026-12-20T08:56:52Z",
+    "version": "2027.3.1",
+    "commit": "8803556"
   },
   "lang": "en",
   "dir": "ltr",
@@ -690,7 +690,7 @@
       "n": 32,
       "session": 4,
       "title": "Drop text when the no-speech probability is above 0.6. Is that enough?",
-      "text": "Keeping invented text out Drop text when the no-speech probability is above 0.6. Is that enough? 0.42 on the hum: the threshold alone lets \"Thank you.\" through 6 → 0 texts on silence reaching the agent, once a detector stands before the gate 0.714 → 0 WER of everything the agent received Failure log entry. Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.",
+      "text": "Keeping invented text out Drop text when the no-speech probability is above 0.6. Is that enough? 0.42 on the hum: the threshold alone lets \"Thank you.\" through 6 → 0 texts the lab flags as written on silence, once a detector stands before the gate 0.714 → 0 WER of everything the agent received Failure log entry. Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.",
       "href": "../slides/day2.html#two-signals-not-one"
     },
     {
@@ -708,7 +708,7 @@
       "n": 34,
       "session": 4,
       "title": "Where do you stop text on silence?",
-      "text": "Checkpoint Where do you stop text on silence? Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces \"Thank you.\" with probability 0.42. What do you add? Lower the probability threshold to 0.4 A voice activity detector, so that only detected speech is sent at all A larger recogniser A filter that deletes the phrase \"Thank you.\"",
+      "text": "Checkpoint Where do you stop text on silence? Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces \"Thank you.\" with probability 0.42, and real speech on noisy lines can score as high. What keeps invented text out without losing speech? Lower the probability threshold to 0.4 A voice activity detector, so that only detected speech is sent at all A larger recogniser A filter that deletes the phrase \"Thank you.\"",
       "href": "../slides/day2.html#checkpoint-4"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 32,
       "session": 4,
       "title": "How many of the six end in a wrong booking?",
-      "text": "Six scripted calls, two policies How many of the six end in a wrong booking? Policy Intended booking Wrong booking Turns per call Book when the slots are full 4/6 2 1 to 3 Confirm, then book 6/6 0 2 to 4 Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one turn per call.",
+      "text": "Six scripted calls, two policies How many of the six end in a wrong booking? Policy Intended booking Wrong booking Turns per call Book when the slots are full 4/6 2 1 to 3 Confirm, then book 6/6 0 2 to 4 Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one more turn per call, and two where the caller corrected the line.",
       "href": "../slides/day3.html#six-calls"
     },
     {

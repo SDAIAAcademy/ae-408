@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -415,10 +415,10 @@ Measure from the line's own noise: 18 dB above the floor is over the hum and wel
 *Keeping invented text out*
 
 - **0.42** on the hum: the threshold alone lets "Thank you." through
-- **6 → 0** texts on silence reaching the agent, once a detector stands before the gate
+- **6 → 0** texts the lab flags as written on silence, once a detector stands before the gate
 - **0.714 → 0** WER of everything the agent received
 
-> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.
+> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.
 
 #### [day2#hangover-trade] The call has six utterances. How many segments come out with no hangover?
 
@@ -436,7 +436,7 @@ Measure from the line's own noise: 18 dB above the floor is over the hum and wel
 
 *Checkpoint*
 
-**Question:** Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42. What do you add?
+**Question:** Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42, and real speech on noisy lines can score as high. What keeps invented text out without losing speech?
 
 - A. Lower the probability threshold to 0.4
 - B. A voice activity detector, so that only detected speech is sent at all

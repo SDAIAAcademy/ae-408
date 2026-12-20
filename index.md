@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-408/index.html"
@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit 1629e55
+Course version 2027.3.1 · engine 1.1.2 · built 2026-12-20 · commit 8803556

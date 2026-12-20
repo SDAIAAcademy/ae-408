@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 15
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 24
     },
     {
@@ -135,8 +135,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 33
     },
     {
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 41
     },
     {
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 10
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 18
     },
     {
@@ -315,14 +315,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 26
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces \"Thank you.\" with probability 0.42. What do you add?",
+      "prompt": "Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces \"Thank you.\" with probability 0.42, and real speech on noisy lines can score as high. What keeps invented text out without losing speech?",
       "options": [
         "Lower the probability threshold to 0.4",
         "A voice activity detector, so that only detected speech is sent at all",
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 34
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 3
     },
     {
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 9
     },
     {
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 19
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 26
     },
     {
@@ -526,13 +526,13 @@
         "Believes a confirmation after the write can undo it as cheaply as before",
         "Thinks the tool's argument checks catch a wrong but valid value",
         "",
-        "Assumes a filler line confirms the slots to the caller"
+        "Takes a filler line for a confirmation"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 35
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 11
     },
     {
@@ -639,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 19
     },
     {
@@ -675,8 +675,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 28
     },
     {
@@ -711,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 35
     },
     {
@@ -747,8 +747,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-smallest-text",
@@ -782,8 +782,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-validation-shape",
@@ -817,8 +817,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-repair-once",
@@ -852,8 +852,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-iou-threshold",
@@ -887,15 +887,15 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-probe",
       "type": "single",
       "prompt": "On clean trail photos, the open-weight model answers yes to \"Is there litter?\" a third of the time. Which mitigation should the failure log record and test?",
       "options": [
-        "Ask neutrally, allow a none answer, and test the probe rate on clean scenes",
+        "Keep the question neutral, say what to answer for none, and test the probe rate on clean scenes",
         "Raise the IoU threshold for litter boxes, so that loose boxes no longer count",
         "Send clean photos at a higher resolution, so the model sees there is no litter",
         "Remove clean photos from the test set, so the litter scores reflect real reports"
@@ -912,7 +912,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The invented object comes from a question that presumes the object; neutral wording with a none option is the mitigation, and the probe rate is its test.",
+      "explanation": "The model invents litter on clean scenes even when the question is neutral. The mitigation to test also says what to answer when there is none, and the probe rate is its test.",
       "misconceptions": [
         "",
         "Treats an invented object as a localisation error",
@@ -922,8 +922,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-cer",
@@ -957,8 +957,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-injection",
@@ -992,8 +992,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-wer-denominator",
@@ -1027,8 +1027,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-corpus",
@@ -1062,13 +1062,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-rules-first",
       "type": "single",
-      "prompt": "Recogniser A scores 0.21 and B 0.52 on raw Arabic text. Under rules that remove diacritics, unify alef forms and map Arabic-Indic digits, A scores 0.16 and B 0.09. Which statement belongs in the report?",
+      "prompt": "Recogniser A scores 0.21 and B 0.52 on raw Arabic text. Under rules that remove diacritics, tatweel and punctuation, unify alef forms, final ى and ة, and map Arabic-Indic digits, A scores 0.16 and B 0.09. Which statement belongs in the report?",
       "options": [
         "A is better, because the raw text is the true output that callers receive",
         "Normalisation is cheating, so only the raw scores belong in the report",
@@ -1097,8 +1097,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-hidden-error",
@@ -1132,8 +1132,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-bootstrap-unit",
@@ -1167,8 +1167,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-not-shown-worse",
@@ -1202,13 +1202,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-silence",
       "type": "single",
-      "prompt": "A recogniser returns \"Thank you.\" on a stretch of line hum, with a no-speech probability of 0.42. Your gate drops text above 0.6. What stops this text from reaching the agent?",
+      "prompt": "A recogniser returns \"Thank you.\" on a stretch of line hum, with a no-speech probability of 0.42. Your gate drops text above 0.6. On noisy lines, real speech can also score above 0.4, and the invented phrase changes from call to call. What keeps invented text from the agent without losing speech?",
       "options": [
         "Lowering the threshold to 0.4",
         "A voice activity detector that never sends the hum",
@@ -1237,8 +1237,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d2-hangover",
@@ -1272,8 +1272,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-spoken-party",
@@ -1307,8 +1307,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-listening-interval",
@@ -1342,8 +1342,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-p90",
@@ -1377,8 +1377,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-s2s-tradeoff",
@@ -1412,8 +1412,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-threshold-math",
@@ -1447,8 +1447,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-hold-rule",
@@ -1482,8 +1482,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-confirm-before",
@@ -1517,8 +1517,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d3-honest-filler",
@@ -1552,8 +1552,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-targets-first",
@@ -1587,8 +1587,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-gap",
@@ -1622,8 +1622,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-grade-store",
@@ -1657,8 +1657,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-agent-or-asr",
@@ -1693,8 +1693,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-cost-per-call",
@@ -1728,8 +1728,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-break-even",
@@ -1763,8 +1763,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-retention",
@@ -1798,8 +1798,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d4-disclosure",
@@ -1834,8 +1834,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000
     },
     {
       "id": "q-d1-width-budget",
@@ -1869,8 +1869,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 12
     },
     {
@@ -1906,8 +1906,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 21
     },
     {
@@ -1942,8 +1942,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 29
     },
     {
@@ -1979,8 +1979,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 40
     },
     {
@@ -2015,8 +2015,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 8
     },
     {
@@ -2051,8 +2051,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 17
     },
     {
@@ -2088,8 +2088,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 23
     },
     {
@@ -2125,8 +2125,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 32
     },
     {
@@ -2161,8 +2161,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 8
     },
     {
@@ -2197,8 +2197,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 13
     },
     {
@@ -2233,8 +2233,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 22
     },
     {
@@ -2269,8 +2269,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 30
     },
     {
@@ -2305,8 +2305,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 5
     },
     {
@@ -2342,8 +2342,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 17
     },
     {
@@ -2378,8 +2378,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 24
     },
     {
@@ -2414,8 +2414,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 33
     },
     {
@@ -2450,8 +2450,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 22
     },
     {
@@ -2487,8 +2487,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 32
     },
     {
@@ -2523,8 +2523,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 5
     },
     {
@@ -2559,8 +2559,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797729042000,
-      "updatedAt": 1797729042000,
+      "createdAt": 1797757012000,
+      "updatedAt": 1797757012000,
       "slide": 16
     }
   ]
