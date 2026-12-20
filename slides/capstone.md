@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -96,7 +96,8 @@ Rehearse once, record a backup call, and run one photo and one call on this scre
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
 - **The follow-up task, within 30 days:** meet one condition from your decision record (for example the 90th percentile under budget) and send the new trace with its fingerprint
-- **Next Academy course:** the catalog names no follow-on for this course; the AI Engineering track lists the related courses
+- **To run the booking line every day:** AE-403 Reliability Engineering for AI Services
+- **To test and govern it:** AE-407 AI Assurance, Red Teaming and Governance for Engineering Leads
 
 #### [capstone#thanks] Thank you
 

@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -55,34 +55,34 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#random-set] A random test set copies the pool, including what the pool lacks
+#### [day4#random-set] Draw 60 at random for the sign-off test. How many southern callers do you get?
 
-*Lab 4.1, a random 60 from the pool of 240*
+*A pool of 240 recorded calls and photos*
 
 - **4** southern callers in the random 60
 - **2** Egyptian callers
-- **3 / 17** seeded failures from the failure log
+- **3 / 17** of the planted failures from the failure log
 
-> **What goes wrong.** Day 2 showed southern callers worse served; a test set with four of them cannot tell whether a fix helped.
+> **A random set copies the pool, including what the pool lacks.** Southern callers are served worse, and four of them cannot tell you whether a fix helped.
 
-#### [day4#targets-first] Coverage targets state what the sign-off must be able to answer
+#### [day4#targets-first] Coverage targets say how many items of each kind the test set must hold
 
-*Write them before selecting*
+*Design the set, then select*
 
-AE-303 sampled traces by language for review. A sign-off set is designed instead: targets first.
-
-| Column | Target in the 60 | Why |
+| Column | Why | Target in the 60 |
 | --- | --- | --- |
-| Modality | exactly 40 audio, 20 image | both services signed off together |
-| Dialect | at least 5 of each of six | the error-rate report by dialect |
-| Channel | at least 15 telephone | The booking line is a phone line |
-| Code-switched | at least 6 | English words in Arabic calls |
-| Seeded failures | at least 10 | every mode of the failure log tested |
-| Task | 6 per audio task, 4 per image task | every task the services perform |
+| Modality | both services signed off together | exactly 40 audio, 20 image |
+| Dialect | the error-rate report by dialect | at least 5 of each of six |
+| Channel | the booking line is a phone line | at least 15 telephone |
+| Code-switched | English words in Arabic calls | at least 6 |
+| Planted failures | every mode of the failure log tested | at least 10 |
+| Task | every task the services perform | 6 per audio task, 4 per image task |
 
-#### [day4#greedy-selection] Select the item that meets the most unmet targets, then fill at random
+**Write them before you select.** Targets chosen after the results can be set to flatter the system.
 
-*Lab 4.1, step 3*
+#### [day4#greedy-selection] Nineteen targets, 60 places. Which item do you take first?
+
+*From targets to a test set*
 
 1. **1 · Score** count the unmet targets each item would meet
 2. **2 · Take the best** within the modality quota
@@ -91,9 +91,9 @@ AE-303 sampled traces by language for review. A sign-off set is designed instead
 
 > **Result.** 60 distinct items, every one of the 19 targets met. The random 60 missed five.
 
-#### [day4#coverage-table] The coverage table goes in the report beside every result
+#### [day4#coverage-table] The coverage table shows how many items stand behind each result
 
-*Lab 4.1, the 40 audio items*
+*The 40 audio items*
 
 | Dialect | Telephone | Wideband | All |
 | --- | --- | --- | --- |
@@ -104,9 +104,11 @@ AE-303 sampled traces by language for review. A sign-off set is designed instead
 | Egyptian | 3 | 3 | 6 |
 | Southern | 2 | 3 | 5 |
 
-#### [day4#gaps] Six dialect and task cells have fewer than three items in the whole pool
+**A rate for southern callers on the telephone would rest on two calls.** Put this table in the report beside every result.
 
-*What no selection can fix*
+#### [day4#gaps] How many southern callers book a visit in the whole pool?
+
+*The whole pool of 240*
 
 | Dialect | Task | Items in pool |
 | --- | --- | --- |
@@ -117,14 +119,16 @@ AE-303 sampled traces by language for review. A sign-off set is designed instead
 | Egyptian | change | 2 |
 | Egyptian | enquiry | 2 |
 
+Six cells have fewer than three items. **No selection can fix that.**
+
 - **A gap is a data request.** Name it in the report and ask for recordings. Never fill a cell by copying items from a neighbouring one.
 
-#### [day4#hold-out] Keep ten items that nobody tunes on
+#### [day4#hold-out] Ten items that nobody tunes on: the hold-out
 
-*Recall · AE-303, golden sets · Lab 4.1 stretch*
+*After all the tuning*
 
-- Every threshold and rule of Day 3 was tuned on data you looked at; the hold-out is the check that it was not tuned to those items alone.
-- Stratify it too: a plain random 10 from the 60 held **no seeded failure**; one per modality on purpose gives two.
+- You tuned every Day 3 threshold on data you had looked at. The hold-out checks that the settings work on other items too.
+- Choose it by design as well: a plain random 10 from the 60 held **no planted failure**; one per modality on purpose gives two.
 - Look at the hold-out **once**, at the end, and report the result whatever it is.
 
 #### [day4#checkpoint-1] What do you do with this cell?
@@ -164,9 +168,9 @@ Build a 60-item test set across image, audio and dialects from a pool of candida
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#caller-card] A card gives a caller a goal, a dialect and a way of behaving
+#### [day4#caller-card] One card tells a script who to be, what to ask for and how to behave
 
-*A simulated caller*
+*Testing whole calls*
 
 ```json
 // file: data/callers.jsonl
@@ -179,39 +183,38 @@ Course map: Day 4 of 4, session 2 of 4
  "change_to": null}
 ```
 
+The script that plays this card on a call is a simulated caller.
+
 - **Six behaviours.** cooperative, long pauses, mumbles, code-switches, interrupts, changes their mind.
-- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: what the booking line hears is not what the card says.
+- **Through the recogniser.** Every caller turn passes through a stand-in recogniser with errors by dialect: the booking line does not always hear what the card says.
 
-#### [day4#grade-the-store] Grade the booking in the store, not what the booking line said
+#### [day4#grade-the-store] "Booked. Your reference is HTB-1437." Did this call succeed?
 
-*Recall · AE-303, outcome grading*
+*Pass or fail?*
 
-- **What the booking line said.** "Booked. Your reference is HTB-1437." True that a booking exists; silent about which one.
-- **What the store holds.** Exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.
+- **The reply cannot tell you.** A booking exists; the sentence does not say which one.
+- **The store can.** Success is exactly one booking for the caller, matching site, date and party of the final goal, after any change of mind.
 
-> **Reasons, not just pass or fail:** no booking, duplicate, wrong site, wrong date, wrong party.
+> **Record the reason, not just pass or fail:** no booking, duplicate, wrong site, wrong date, wrong party.
 
-#### [day4#simulation-results] Fourteen of twenty callers got the booking they confirmed
+#### [day4#simulation-results] Which callers does the line fail?
 
-*Lab 4.2, the release candidate*
+*The release candidate, 20 simulated callers*
 
-**14 / 20** task success, 95% interval 0.48 to 0.85
+**14 / 20** calls ended in the booking the caller wanted, 95% interval 0.48 to 0.85
 
 | Behaviour | Calls | Failed |
 | --- | --- | --- |
-| changes their mind | 3 | 3 |
 | cooperative | 7 | 2 |
+| long pauses | 2 | 0 |
 | mumbles | 2 | 1 |
 | code-switches | 3 | 0 |
 | interrupts | 3 | 0 |
-| long pauses | 2 | 0 |
+| changes their mind | 3 | 3 |
 
-#### [day4#transcript-or-task] The recogniser's errors were caught; the agent lost the correction
+#### [day4#transcript-or-task] The caller corrected the date to the 20th. Which date was booked?
 
-*Separate the recogniser from the agent*
-
-- **0.022** transcript WER over all caller turns, said against heard
-- **0.053** for southern callers, the highest
+*One of the twenty calls*
 
 - heard: Clay Village on 2026-12-23 for 6 people
 - Booking line: To confirm: Clay Village, on 2026-12-23, for 6. Shall I book?
@@ -220,15 +223,18 @@ Course map: Day 4 of 4, session 2 of 4
 - heard: yes book it
 - store: HT-06, 2026-12-23, 6
 
-#### [day4#after-the-fix] Twenty of twenty, and still only a lower bound of 0.84
+Two mistakes. The recogniser misheard the date, and the read-back caught it. **The agent lost the correction.**
 
-*The same twenty callers, after the fix*
+**0.022** WER over all caller turns, said against heard; 0.053 for southern callers, the highest
+
+#### [day4#after-the-fix] The same twenty callers: twenty of twenty. Is the line ready?
+
+*After the fix*
 
 - The fix: book with the slots the caller **last confirmed**.
-- Re-run the **same** cards: a change that fixes one caller can break another.
-- 20/20 has a 95% interval of 0.84 to 1.00: twenty scripts cannot show the line is ready.
-- Keep the cards as a **regression suite**, as in AE-303: every future change runs them.
-- The same run writes the **per-stage latency trace** of the twenty calls: p90 2,086 ms.
+- 20/20 has a 95% interval of **0.84 to 1.00**. Twenty scripts cannot show that the line is ready.
+- A change that fixes one caller can break another. Keep the cards as a regression suite: tests you run again on every change.
+- The same run writes the latency of each stage: p90 is 2,086 ms, still over the 1,200 ms budget.
 
 #### [day4#checkpoint-2] Whose error is it?
 
@@ -267,9 +273,9 @@ Run 20 simulated calls against a provided agent and grade task success from the 
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#two-pipelines] Two designs measured on the same calls
+#### [day4#two-pipelines] Two designs, measured on the same calls
 
-*Lab 4.3, 60 test calls each*
+*60 test calls each*
 
 |  | Cascaded, open-weight | Hosted speech-to-speech |
 | --- | --- | --- |
@@ -280,51 +286,53 @@ Course map: Day 4 of 4, session 3 of 4
 
 > **The prices are illustrative,** supplied by the case study. Use your own quotes in a real decision.
 
-#### [day4#cost-per-call] At 18,000 calls a month the cascade costs under a third as much per call
+#### [day4#cost-per-call] What does one call cost in each design?
 
-*Lab 4.3, step 2*
+*18,000 calls a month, 3.2 minutes each*
 
-- **0.87 SAR** cascaded, per call: 14,500 / 18,000 + 0.02 × 3.2
-- **3.04 SAR** hosted, per call: 0.95 × 3.2
-- **4,872** calls a month where the two cost the same
+- **0.87 SAR** cascaded: 14,500 / 18,000 + 0.02 × 3.2
+- **3.04 SAR** hosted: 0.95 × 3.2, over three times as much
+- **4,872** calls a month where the two cost the same: the break-even
 
-#### [day4#volume-curve] The cheaper design depends on the volume you plan for
+#### [day4#volume-curve] The hosted design costs 3.04 at every volume. What does the cascade cost at 3,000 calls?
 
-*Lab 4.3 stretch, cost per call by volume*
+*Cascaded, cost per call in SAR*
 
 | Item | Value |
 | --- | --- |
-| 3,000 calls | 4.90 against 3.04: hosted |
-| 5,000 calls | 2.96 against 3.04: cascaded |
-| 18,000 calls | 0.87 against 3.04: cascaded |
-| 90,000 calls | 0.39 (two nodes) against 3.04 |
+| 3,000 calls | 4.90: hosted is cheaper |
+| 5,000 calls | 2.96: cascaded, just |
+| 18,000 calls | 0.87: cascaded is cheaper |
+| 90,000 calls | 0.39, with two nodes |
 
-Bars show the cascaded cost per call; the hosted cost is 3.04 at every volume.
+**Say which volume you planned for.** A pilot at 3,000 calls and a launch at 18,000 can rightly use different designs.
 
-#### [day4#quality-not-shown] Task success is not shown to differ; latency is
+#### [day4#quality-not-shown] 54 right against 51. Is the hosted design shown to be better?
 
-*Lab 4.3, step 3*
+*Back to the 60 calls*
 
 | Pipeline | Task success | 95% interval | p90 (ms) | p90 within 1,200? |
 | --- | --- | --- | --- | --- |
 | Cascaded | 51/60 | 0.74 to 0.92 | 1,690 | no |
 | Hosted | 54/60 | 0.80 to 0.95 | 890 | yes |
 
-> **So the choice is latency against cost and control,** not quality against cost.
+**Not on task success:** the two intervals overlap widely.
+
+> **On latency, yes.** So the choice is latency against cost and control, not quality against cost.
 
 #### [day4#decision-record] A decision record says what was chosen, why, and what would change it
 
 *One page*
 
-- **The lab's example.** Cascaded for the pilot, on condition that its p90 is brought under 1,200 ms before launch: success not shown to differ, under a third of the cost, a transcript for dialect slices and argument checks, audio on a node the authority controls.
-- **What would change it.** p90 still over budget after the Day 3 fixes; volume under about 4,900 calls a month; a larger test showing a difference in success.
+- **The lab's example.** Cascaded for the pilot, on condition that its p90 is under 1,200 ms before launch. Success not shown to differ, under a third of the cost, a transcript for slices and checks, audio on a node the authority controls.
+- **What would change it.** p90 still over 1,200 ms at the end of the pilot; volume under about 4,900 calls a month; a larger test showing a difference in success.
 
-#### [day4#fingerprint] A fingerprint lets a reviewer check the figures without trusting them
+#### [day4#fingerprint] A reviewer runs your notebook again. How do they know the figures are the same?
 
-*Re-run to the same figures*
+*Six months later*
 
 ```python
-# file: Lab 4.3
+# file: decision.py
 def fingerprint(raw, table):
     data = raw + table.to_csv()
     return sha256(data.encode()).hexdigest()[:16]
@@ -332,9 +340,9 @@ def fingerprint(raw, table):
 # Fingerprint: a0c892e8bf47525f
 ```
 
-- The SHA-256 of the input file and the decision table.
-- A reviewer re-runs the notebook: the same fingerprint, or a difference to explain.
-- Line endings are normalised first, so Windows and Colab agree.
+- Print a fingerprint: a short code computed from the input file and the decision table.
+- The reviewer gets the same code, or a difference to explain.
+- Make the line endings the same first, so Windows and Colab agree.
 
 #### [day4#checkpoint-3] Which sentence belongs in the record?
 
@@ -373,9 +381,11 @@ Compare open-weight and hosted pipelines on provided measurements, compute cost 
 
 Course map: Day 4 of 4, session 4 of 4
 
-#### [day4#inventory] List what each service keeps, whether it identifies a person, and for how long
+#### [day4#inventory] What identifies a person, and how long is it kept?
 
-*Lab 4.4, step 1*
+*What the two services hold*
+
+Anything that can identify a person is personal data; a face or a voice is treated here as sensitive.
 
 | Item | Personal? | Class | Keep (days) |
 | --- | --- | --- | --- |
@@ -384,38 +394,42 @@ Course map: Day 4 of 4, session 4 of 4
 | Booking: name, phone, site, date, party | yes | confidential | 90 |
 | Caller audio | yes, a voice: sensitive | confidential | 0 |
 | Full transcript | yes | confidential | 30 |
-| Redacted transcript | no | restricted | 365 |
+| Transcript, identifiers removed | no | restricted | 365 |
 
-#### [day4#blur-faces] Blur faces before storing, and test that the blur worked
+> **Keeping no audio has a price.** To test again on real calls, you need a new collection with the callers' consent: a free and informed yes.
 
-*Lab 4.4, step 2*
+#### [day4#blur-faces] You blur every face. How do you test that the blur worked?
+
+*Before a photo is stored*
 
 - **24 / 60** photos show at least one face, 29 faces in all
 - **100%** of faces with their pixel spread cut by more than half
 - **0** pixels changed outside the face boxes
 
-> **What goes wrong.** A blur that is never tested: a box drawn in the wrong coordinates leaves the face sharp and blurs a rock.
+> **What goes wrong.** Without a test, a box in the wrong coordinates leaves the face sharp and blurs a rock.
 
-#### [day4#redaction] Redact identifiers, and keep what the service needs
+#### [day4#redaction] Redaction removes what identifies a person. What must stay?
 
-*Lab 4.4, step 3*
+*Before a transcript is kept for a year*
 
 - R01: my number is [PHONE] and I want to book Red Rock Path for four
 - R04: رقم الهوية [ID] والحجز باسم الوالد
 - R03: you can email me at [EMAIL] about the booking
 - R06 · code kept: أبي ألغي الحجز رقم HTB-4821
 
-Mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) and email addresses. All ten sample lines clean.
+Three patterns do it: mobile numbers (05 and eight digits), ID numbers (ten digits starting 1 or 2) and email addresses. All ten sample lines came out clean.
 
-#### [day4#disclosure] The first thing every caller hears says the voice is generated
+#### [day4#disclosure] The first thing every caller hears says that the voice is generated
 
-*Lab 4.4, step 4*
+*The call opens*
 
-**Arabic, 4.5 s (good example):** خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.
+**Arabic:** خط حجز المواقع التراثية. أنا مساعد آلي بصوت مولّد.
 
-**English, 5.0 s (good example):** This booking line is an automated assistant with a generated voice.
+**English:** This booking line is an automated assistant with a generated voice.
 
-> **The case study's rule:** first, in the caller's language, under 6 seconds, before any question about a name or a number.
+Telling callers that they are talking to a machine is disclosure.
+
+> **The case study's rule:** in the caller's language, under 6 seconds, before any question about a name or a number. These two take 4.5 and 5.0 seconds.
 
 #### [day4#checkpoint-4] Which control answers the officer?
 

@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,9 +55,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#spoken-forms] Write what the caller should hear, not what the database holds
+#### [day3#spoken-forms] The database holds 2026-12-03. What should the caller hear?
 
 *What the voice is given*
+
+Speech synthesis turns text into audio: the voice says whatever text you give it.
 
 | Field | Stored | English, spoken | Arabic, spoken |
 | --- | --- | --- | --- |
@@ -65,11 +67,11 @@ Course map: Day 3 of 4, session 1 of 4
 | Party | 7 | seven people | سبعة أشخاص |
 | Party | 2 | two people | شخصين |
 | Party | 12 | twelve people | اثنا عشر شخصا |
-| Year | 2027-01-02 | Saturday the second of January 2027 | السبت اثنين يناير 2027 |
+| Date | 2027-01-02 | Saturday the second of January 2027 | السبت اثنين يناير 2027 |
 
-> **What goes wrong.** A voice handed "2026-12-03" may read it as a number, a year, or digit by digit, and a different voice may choose differently.
+> **Write the words, not the field.** Saying a booking back in words the caller can check is the read-back. Given "2026-12-03", one voice may say a number and another may say digits.
 
-#### [day3#chunk-the-code] Chunk a code the way people repeat phone numbers
+#### [day3#chunk-the-code] Say HTB-4821 so that a caller can write it down
 
 *The booking code*
 
@@ -78,23 +80,23 @@ Course map: Day 3 of 4, session 1 of 4
 3. **Digit pairs** four eight, two one
 4. **Arabic** إتش، تي، بي، أربعة ثمانية، اثنين واحد
 
-Each digit is said on its own: "forty-eight twenty-one" makes the caller translate back to digits.
+**Chunk it the way people repeat phone numbers.** Each digit is said on its own: "forty-eight twenty-one" makes the caller translate back to digits.
 
-#### [day3#length-rule] Keep a confirmation short enough to hold in memory
+#### [day3#length-rule] How many seconds can a caller hold in memory?
 
-*Lab 3.1, three confirmations*
+*One confirmation*
 
-| Code | English (s) | Arabic (s) |
+> **The course's rule:** at most 12 seconds, with the code last, so it is fresh when the caller writes it down.
+
+| Booking | English (s) | Arabic (s) |
 | --- | --- | --- |
 | HTB-4821 | 9.93 | 11.04 |
 | HTB-1590 | 10.71 | 10.96 |
 | HTB-3007 | 10.64 | 10.48 |
 
-> **The course's rule:** at most 12 seconds, with the code last so it is freshest when the caller writes it down.
+#### [day3#listening-test] Where does the read-back help most: dates, numbers or names?
 
-#### [day3#listening-test] Read-back fixed dates and numbers; names did not clearly move
-
-*Lab 3.1, 32 answers per cell*
+*32 answers in each cell*
 
 | Category | Raw | Read-back | 95% interval, read-back | Shown better? |
 | --- | --- | --- | --- | --- |
@@ -102,7 +104,7 @@ Each digit is said on its own: "forty-eight twenty-one" makes the caller transla
 | Numbers | 16/32 | 32/32 | 0.89 to 1.00 | yes |
 | Names | 29/32 | 31/32 | 0.84 to 0.99 | no |
 
-"Raw" is the stored form handed to the voice; "read-back" is the spoken form.
+"Raw" is the stored form handed to the voice. Each cell counts the answers that listeners got right.
 
 #### [day3#checkpoint-1] Which read-back?
 
@@ -141,16 +143,16 @@ Turn booking confirmations into spoken Arabic and English, synthesise them, and 
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#two-designs] A cascade passes text between three models; speech-to-speech is one model
+#### [day3#two-designs] There are two ways to build it: several models in a row, or one
 
-*Two ways to build a voice agent*
+*A voice agent*
 
-- **Cascaded.** Detector, recogniser, language model, voice. Every stage can be measured, swapped and checked, and there is a transcript of what the caller said.
-- **Speech-to-speech.** Audio in, audio out, with its own turn detection. Fewer hand-offs and usually a faster first audio; the stages are hidden inside one model.
+- **Several in a row.** Detector, recogniser, language model, voice, each passing its result on: a cascaded design. Every stage can be measured, swapped and checked.
+- **One model.** Audio in, audio out, with its own turn detection: a speech-to-speech design. Fewer hand-offs and usually a faster first sound. The stages are hidden inside.
 
-> **The booking line today** is cascaded on hosted open-weight models. Lab 3.2 compares it with traces of a hosted speech-to-speech session.
+> **The booking line today** is cascaded, on hosted open-weight models. Lab 3.2 compares it with a speech-to-speech session.
 
-#### [day3#ttfa-stages] Time to first audio adds every stage on the path to the first sound
+#### [day3#ttfa-stages] Time to first audio adds every stage before the first sound
 
 *The number that callers feel*
 
@@ -160,11 +162,11 @@ Course map: Day 3 of 4, session 2 of 4
 4. **Voice** first audio chunk
 5. **Network** to the phone
 
-> **Budget: 1,200 ms** from the end of the caller's speech, held at the 90th percentile.
+> **Budget: 1,200 ms** from the end of the caller's speech, at the 90th percentile (p90): nine replies in ten are at least that fast. The median is p50.
 
-#### [day3#stage-table] The median turn is over budget, and the tail is twice the budget
+#### [day3#stage-table] Where does the time go?
 
-*Lab 3.2, 20 turns of the cascade*
+*20 turns of the cascade*
 
 | Stage | p50 (ms) | p90 (ms) |
 | --- | --- | --- |
@@ -173,30 +175,34 @@ Course map: Day 3 of 4, session 2 of 4
 | Model first token | 301 | 1,438 |
 | Voice first audio | 140 | 164 |
 | Network | 54 | 74 |
-| Time to first audio | 1,552 | 2,628 |
+| **Time to first audio** | **1,552** | **2,628** |
 
-#### [day3#over-budget] Two causes stand out among the slow turns: waiting for the whole reply, and tools
+The median turn is over budget, and the tail is twice the budget.
 
-*Lab 3.2, the turns over 1,200 ms*
+#### [day3#over-budget] What did the slow turns wait for?
+
+*The turns over 1,200 ms*
 
 - **15 / 20** turns over the budget
 - **7** of them waited for the full reply before the voice started
 - **4** of them called a tool before speaking
 
-#### [day3#stream-first-sentence] Starting the voice on the first sentence takes 324 ms off the median
+> **Recap.** In a tool call the model asks your code to run a function, here to look up or book a visit, and waits for the result.
 
-*Lab 3.2, step 4*
+#### [day3#stream-first-sentence] Start the voice on the first sentence. Is the line inside the budget now?
+
+*No model changed*
 
 |  | p50 (ms) | p90 (ms) | Within budget |
 | --- | --- | --- | --- |
 | As traced | 1,552 | 2,628 | 5/20 |
 | Every turn streamed | 1,228 | 2,362 | 9/20 |
 
-> **Still over at the 90th percentile.** The tool turns and the endpoint remain.
+> **324 ms off the median, and still over.** At the 90th percentile the tool turns and the endpoint remain.
 
-#### [day3#s2s-comparison] On these traces, speech-to-speech is faster at both ends
+#### [day3#s2s-comparison] How much faster is one model, and does it also save the tool turns?
 
-*Lab 3.2, step 3*
+*The same budget, two designs*
 
 | Design | p50 (ms) | p90 (ms) | Within budget | p50 tool turns |
 | --- | --- | --- | --- | --- |
@@ -205,14 +211,14 @@ Course map: Day 3 of 4, session 2 of 4
 
 Both trace sets are synthetic. The shape is typical; the numbers are not a benchmark of any product.
 
-#### [day3#what-you-lose] Speech-to-speech gives up the text you evaluated yesterday
+#### [day3#what-you-lose] Which of Day 2's measurements can you no longer make with one model?
 
 *The other side of the trade*
 
-- No separate transcript to **slice by dialect** and channel, as in Lab 2.3.
-- No text to **check before a tool call**: the booking arguments come out of one model.
+- There may be no separate transcript, so no error rate to **slice by dialect** and channel.
+- No text to **check before a tool call**: the booking details come straight out of one model.
 - One vendor's voice, turn detection and model, **changed together**.
-- Usually **priced per minute of audio**, which Lab 4.3 compares.
+- Usually **priced per minute of audio**; Day 4 compares the cost.
 
 #### [day3#checkpoint-2] What do you fix first?
 
@@ -251,11 +257,11 @@ Trace per-stage latency of a cascaded agent over 20 turns and compare time to fi
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#end-of-turn] Every millisecond spent waiting for silence is added to the reply
+#### [day3#end-of-turn] How long a silence may the line wait for, inside 1,200 ms?
 
 *Has the caller finished?*
 
-- The pipeline after the endpoint takes **620 ms** on the booking line's clock.
+- After the endpoint, the pipeline takes **620 ms** on the booking line's clock.
 - So the silence threshold can be at most **580 ms** before every reply is late.
 - Callers pause **up to 1,096 ms** inside a turn, longest before a number or a date.
 
@@ -263,11 +269,11 @@ Course map: Day 3 of 4, session 3 of 4
 - pause: a long silence while the caller thinks
 - caller: the eleventh
 
-> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns: the booking line cuts in.
+> **What goes wrong.** A threshold short enough for the budget is shorter than the pauses inside turns. The line talks over the caller: a cut-in.
 
-#### [day3#threshold-sweep] On silence alone, the best threshold gets half the turns right
+#### [day3#threshold-sweep] Of the three thresholds under 580 ms, which gets the most turns right, and how many?
 
-*Lab 3.3, 48 caller turns*
+*48 caller turns, five silence thresholds*
 
 | Item | Value |
 | --- | --- |
@@ -277,12 +283,16 @@ Course map: Day 3 of 4, session 3 of 4
 | 600 ms | 0 ok · 24 late |
 | 900 ms | 0 ok · 9 missed |
 
-#### [day3#hold-rule] Wait longer only when the words say the caller is mid-phrase
+Late: the reply comes after 1,200 ms. Missed: the caller gave up and spoke again.
 
-*Use what was said, not only the silence*
+**On silence alone, the best threshold gets half the turns right.**
+
+#### [day3#hold-rule] "I want a visit for…" and a pause. Which word tells you to wait?
+
+*Beyond one threshold*
 
 ```python
-# file: Lab 3.3
+# file: hold.py
 HOLD_WORDS = {"for", "on", "to", "and",
               "لعدد", "يوم", "على", "في", "و"}
 
@@ -291,17 +301,19 @@ def hold(text_before):
     return 600 if last in HOLD_WORDS else 0
 ```
 
+Wait longer only when the words say the caller is **mid-phrase**.
+
 - **24 → 32** turns right out of 48 at 500 ms
 - **24 → 16** cut-ins
 
-#### [day3#barge-in] Stop for an interruption; keep talking through "mm"
+#### [day3#barge-in] The caller makes a sound. Does the line stop or go on?
 
-*When the caller talks over the booking line*
+*The line is speaking*
 
-- **Backchannel.** "mm", "aha", إيه: 120 to 250 ms. The caller is listening. Stopping here makes the agent stutter.
-- **Interruption.** "No, the eleventh": 600 ms or more. Stop within 300 ms, and listen.
+- **"mm", "aha", إيه.** 120 to 250 ms long. **Go on.** The caller is only listening: a backchannel. Stopping here makes the agent stutter.
+- **"No, the eleventh".** 600 ms or longer. **Stop within 300 ms, and listen.** A caller who interrupts the voice is a barge-in.
 
-> **Lab 3.3 stretch.** Stop after 260 ms of continuous caller speech: no false stops on the backchannels, every interruption handled within 300 ms.
+> **One rule for both.** Stop after 260 ms of continuous caller speech: no false stops on the scripted sounds, and every interruption handled within 300 ms.
 
 #### [day3#checkpoint-3] Why not just wait longer?
 
@@ -340,22 +352,22 @@ Tune end-of-turn detection on scripted calls and count false cut-ins and missed 
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#heard-not-said] An agent that books on what it heard books what the recogniser got wrong
+#### [day3#heard-not-said] Is this booking right?
 
-*Lab 3.4, call K2*
+*Site, date and party are known, so the line books*
 
 **Caller, as heard:** أبي أحجز جولة في شعب النقوش يوم 2026-12-14 لعدد 4 أشخاص
 
-**The booking line, booking at once (weak example):** تم الحجز، رقمه HTB-1408.
+**The booking line:** تم الحجز، رقمه HTB-1408.
 
-> **The caller said the 11th.** The booking exists before anyone could notice the 14th.
+> **The caller said the 11th.** An agent that books on what it heard books what the recogniser got wrong, before anyone could notice the 14th.
 
-#### [day3#tool-checks] The booking tool checks its arguments and answers in a sentence the agent can say
+#### [day3#tool-checks] The booking tool refuses in a sentence the agent can say
 
 *The tool defends itself*
 
 ```python
-# file: Lab 3.4
+# file: booking tool
 def book_visit(site_code, date, party_size, name):
     if site_code not in SITES:
         raise ToolError("that site is not one of ours")
@@ -368,47 +380,50 @@ def book_visit(site_code, date, party_size, name):
     return store.add(...)
 ```
 
-- **Checks the model cannot skip.** A prompt can ask the model for valid arguments; only the tool can refuse invalid ones. The error text is written for the caller's ear.
+- **Checks the model cannot skip.** Only the tool can refuse invalid arguments. Its error text is written for the caller's ear.
+- **What they let through.** The 14th instead of the 11th. It is a valid date, so every check passes.
 
-#### [day3#confirm-then-book] Read the key fields back, book only after a yes, and confirm again after any change
+#### [day3#confirm-then-book] The caller answers "no, the eleventh". Can the line book now?
 
 *The confirmation policy*
 
-1. **1 · Slots full** site, date, party
+1. **1 · Slots full** the facts a booking needs: site, date, party
 2. **2 · Read back** in the spoken forms of Session 1
 3. **3 · Yes?** a no or a new value goes back to 2
 4. **4 · Book** with the confirmed slots
 
 > **Takeaway.** The tool is called with the slots the caller last said yes to, never with older ones.
 
-#### [day3#six-calls] Confirmation turned two wrong bookings into two corrections
+#### [day3#six-calls] How many of the six end in a wrong booking?
 
-*Lab 3.4, six scripted calls*
+*Six scripted calls, two policies*
 
 | Policy | Intended booking | Wrong booking | Turns per call |
 | --- | --- | --- | --- |
 | Book when the slots are full | 4/6 | 2 | 1 to 3 |
 | Confirm, then book | 6/6 | 0 | 2 to 4 |
 
-The cost is one turn per call. The wrong bookings were K2 (the 14th for the 11th) and K5 (six people for five).
+Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one turn per call.
 
-#### [day3#tool-latency] A 900 ms tool on the path adds 900 ms of silence; a true filler line hides it
+#### [day3#tool-latency] The booking tool takes 900 ms. When does the caller hear something?
 
-*Lab 3.4, call K1, the booking turn*
+*One call, the turn that books*
 
 - **1,220 ms** an ordinary turn
 - **2,135 ms** the booking turn, silent until the tool returns
-- **1,235 ms** the booking turn with a filler line
+- **1,235 ms** the booking turn with a filler line: a short sentence spoken while the tool runs
 
-#### [day3#honest-filler] A filler says what is happening, never what has not happened yet
+#### [day3#honest-filler] Which of these may the booking line say?
 
-*What the filler may say*
+*While the tool runs*
 
-**True (good example):** One moment, I am booking that. لحظة، أحجز لك الآن.
+**Line A:** Your booking is confirmed. تم تأكيد حجزك.
 
-**Not yet true (weak example):** Your booking is confirmed. تم تأكيد حجزك.
+**Line B:** One moment, I am booking that. لحظة، أحجز لك الآن.
 
-> **K4 is why.** The 5th was full: the tool refused, and a filler that had already said "confirmed" would have been false.
+**Line B.** A filler says what is happening, never what has not happened yet.
+
+> **One of the six calls shows why.** The day was full and the tool refused. A filler that had already said "confirmed" would have been false.
 
 #### [day3#checkpoint-4] Where does the confirmation go?
 
@@ -443,10 +458,10 @@ Add a booking tool to a provided agent that confirms the key fields aloud before
 - **Trace before tuning.** Per-stage times at the 90th percentile; stream the first sentence; hold the turn only mid-phrase.
 - **Confirm before writing.** Read back, book on a yes with the last confirmed slots, and fill silence only with what is true.
 
-#### [day3#next] Evaluating and choosing: test sets, simulated callers, cost and consent
+#### [day3#next] Evaluating and choosing: whom to test with, what it costs, what to keep
 
 *Tomorrow · Day 4*
 
-- Keep today's artifacts: the latency trace and the threshold sweep feed the decision record.
-- Think of one caller who would break the booking line: the simulated callers of Lab 4.2 are built from such cards.
-- Read the consent and labelling sections of the national Deepfakes Guidelines before Session 4.
+- Keep today's files: the latency trace and the threshold sweep feed tomorrow's decision.
+- Think of one caller who would break the booking line. Lab 4.2 plays callers like that.
+- Before Session 4, read what the national Deepfakes Guidelines say about permission and labels.

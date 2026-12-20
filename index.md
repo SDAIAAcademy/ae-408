@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-408/index.html"
@@ -62,7 +62,7 @@ Slides: https://sdaiaacademy.github.io/ae-408/slides/day2.md
   - Explain why corpus error rate differs from the mean of clip error rates
   - [Lab 2.1: Two recognisers, 50 clips](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_1_two_recognisers.ipynb)
 - **Session 2: Normalisation decides the error rate**
-  - State the Arabic normalisation rules explicitly, extending the AE-202 normaliser for speech transcripts
+  - State the Arabic normalisation rules explicitly, extending the supplied letter rules for speech transcripts
   - Recompute error rates under each rule set and explain the change
   - Score the booking words without the letter rules, to catch errors a rule would hide
   - [Lab 2.2: Rules before rates](https://colab.research.google.com/github/SDAIAAcademy/ae-408/blob/main/labs/D2_2_normalisation.ipynb)
@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit 7d777f0
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-20 · commit 1629e55
