@@ -1,5 +1,20 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Corrections of fact. No key, data or lab calculation changed.
+
+- Fixed: `two-signals-not-one`, Lab 2.4 and the answer key say that 6 is the number of texts the lab's check flags as written on silence. The check misses a seventh, in the window from 17.5 to 20.0 s; the word error rate of 0.714 counts all seven.
+- Fixed: `six-calls` said that confirming costs one turn per call. It costs one more turn, and two in the two calls with a correction.
+- Fixed: the notes of `end-of-turn` named the wrong scripted call. The example is the fourth turn of call T04, with a pause of 828 ms.
+- Fixed: the notes of `lab-3-2` blamed the tool turns for the first-token share. It breaks in 13 turns, and 4 of them are tool turns.
+- Fixed: the notes of `corpus-or-mean` (clips of 8 to 12 words, not 6 to 12), `one-word-many-spellings` (one form is not in the clips) and `rules-can-hide-errors` (the cell adds six words to the vocabulary).
+- Fixed: the question that measured invented litter is neutral. The notes of `probes-find-invented-objects` and `questions-that-presume`, practice question `q-d1-probe` and checkpoint answer 3 of Lab 1.3 no longer call it a presuming one.
+- Fixed: practice question `q-d2-rules-first` names all the rules behind its figures.
+- Changed: the stems of practice question `q-d2-silence` and of `checkpoint-4` on Day 2 now rule out a lower threshold and a filter for one phrase. The keys are the same.
+- Changed: one reason in `checkpoint-4` on Day 3 is shorter, so that the answered slide fits.
+- Changed: `labs/README.md` says that the solutions are saved without outputs.
+
 ## 2027.3.0 (2026-12-20)
 
 Pacing revision: the course now stands on its own, names each term only when the room needs it, and shows its points step by step.

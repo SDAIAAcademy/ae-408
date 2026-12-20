@@ -192,7 +192,7 @@ U.check(gaps[gaps.text != ""].on_silence.all(), "every text written in a gap is 
 # ## 4 · Before and after the gate (4')
 #
 # ✏️ **Exercise** · Count, for the naive windows and for the gated pipeline (VAD segments only, then the
-# `no_speech_prob` check), how many texts reach the agent that were produced on silence, and how many utterance words
+# `no_speech_prob` check), how many texts that `on_silence` flags reach the agent, and how many utterance words
 # were lost. Write one line for the failure log: mode, cause, mitigation, result.
 
 # %%
@@ -205,19 +205,23 @@ gated = streamed[streamed.no_speech_prob <= 0.6]
 naive_bad = int(naive.on_silence.sum())
 gated_bad = int(sum(on_silence(r, segments) for _, r in gated.iterrows()))
 ref_words = sum(len(t.split()) for _, _, t in U.UTTERANCES)
-print(f"texts on silence reaching the agent: naive {naive_bad}, gated {gated_bad}")
+print(f"texts flagged as on silence reaching the agent: naive {naive_bad}, gated {gated_bad}")
 REF_TEXT = " ".join(t for _, _, t in U.UTTERANCES)
 print(f"WER of everything the agent receives: naive {U.wer([REF_TEXT], [" ".join(naive.text)]):.3f}, "
       f"gated {U.wer([REF_TEXT], [" ".join(gated.text)]):.3f}")
 log = {"mode": "text produced on silence", "cause": "fixed windows send silence and hum to the recogniser",
        "mitigation": "energy VAD with 200 ms hangover; drop text with no_speech_prob > 0.6",
-       "result": f"{naive_bad} -> {gated_bad} texts on silence"}
+       "result": f"{naive_bad} -> {gated_bad} texts flagged as on silence"}
 print(log)
 # END SOLUTION
 
 # %% [markdown]
 # 🔍 **Look at** the naive window that covered the hum: the recogniser was only 42% sure there was no speech. A
 # threshold on its probability alone would have let that text through; the detector did not.
+#
+# The count of flagged texts is one too low for the naive windows. The window from 17.5 to 20.0 s also holds invented
+# text, but it overlaps the end of a detected segment by 0.26 s and its probability is 0.42, so `on_silence` misses it.
+# The WER counts its words.
 
 # %% [markdown]
 # ## ✱ Stretch · The hangover

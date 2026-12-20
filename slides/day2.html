@@ -79,7 +79,7 @@
     <div class="card c-teal frag"><h4>All words together</h4><p class="small mb0">All edits over all reference words is the <dfn data-term="corpus WER|corpus rate|corpus word error rate">corpus WER</dfn>. Every word counts once, so a long clip weighs more.</p></div>
   </div>
   <p class="small mt frag"><b>Report the corpus rate, and say so.</b> In the lab the two barely differ, because the clips have similar lengths. On real calls they do.</p>
-  <aside class="notes"><p>Ask the question in the heading and let two people answer; they often differ. Press 1: one way. Press 2: the other way, 4 edits over 24 words. Press 3: the convention.</p><p>Be honest about the lab: the synthetic clips are 6 to 12 words, so for recogniser A the two figures are 0.213 and 0.214. The convention matters on real recordings, where a clip can be two words or two hundred. The capstone report states the corpus figure and the rules.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading and let two people answer; they often differ. Press 1: one way. Press 2: the other way, 4 edits over 24 words. Press 3: the convention.</p><p>Be honest about the lab: the synthetic clips are 8 to 12 words, so for recogniser A the two figures are 0.213 and 0.214. The convention matters on real recordings, where a clip can be two words or two hundred. The capstone report states the corpus figure and the rules.</p></aside>
 </section>
 
 <section class="slide" data-label="Two recognisers" id="raw-ranking" data-lo="LO2">
@@ -130,7 +130,7 @@
     <tr><td>Stretched letters (tatweel)</td><td class="ar">للاطفال</td><td class="ar">للـاطفال</td><td class="frag" data-frag="a">yes</td></tr>
   </table>
   <div class="callout recap mt-s frag" data-frag="b"><b>Recap.</b> Rewriting all the spellings of a word to one form, before you compare, is <dfn data-term="normalisation|normalise|normalised|normalising|normaliser">normalisation</dfn>.</div>
-  <aside class="notes"><p>Ask the question in the heading, row by row. Press 1: the answers. If someone asks about the fourth row, say that the slide on merged pairs comes back to it, and leave the reason until then. Say that a word error rate counts each of these pairs as an error, as it did for two words of the first clip. Press 2: the fix and its name.</p><p>Every pair is taken from the clips. For you, not yet for the room: the fourth row is the exception that matters. على (on) and علي (a man's name) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the spelling pairs participants brought today. The rules themselves are a recap; depth is in AE-202. Spend the time on their effect on the error rate.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading, row by row. Press 1: the answers. If someone asks about the fourth row, say that the slide on merged pairs comes back to it, and leave the reason until then. Say that a word error rate counts each of these pairs as an error, as it did for two words of the first clip. Press 2: the fix and its name.</p><p>Every form but the plain ابي is in the clips. For you, not yet for the room: the fourth row is the exception that matters. على (on) and علي (a man's name) sound alike in fast speech but are different words, and a rule that merges them can hide a real error. This is what the lab's stretch finds. Ask for the spelling pairs participants brought today. The rules themselves are a recap; depth is in AE-202. Spend the time on their effect on the error rate.</p></aside>
 </section>
 
 <section class="slide" data-label="Rules" id="rules-as-code" data-lo="LO2">
@@ -192,7 +192,7 @@ SETS = {
     <div class="card c-coral frag"><h4>The first</h4><p class="small mb0">"On" and a man's name: it can change who the booking is for. A rule that forgives spelling can also forgive a wrong word.</p></div>
     <div class="card c-teal frag"><h4>So report two scores</h4><p class="small mb0">The WER under the full rules, and a second score without the letter rules on the words that drive a booking: names, numbers, dates.</p></div>
   </div>
-  <aside class="notes"><p>Ask an Arabic speaker to read the three pairs aloud, then ask the question in the heading. Press 1: the first pair. The other two are spellings of one word. Say that the rule stays, because it is fair to spelling. Ask: on which words would you also score without it? Press 2: names, numbers and dates.</p><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
+  <aside class="notes"><p>Ask an Arabic speaker to read the three pairs aloud, then ask the question in the heading. Press 1: the first pair. The other two are spellings of one word. Say that the rule stays, because it is fair to spelling. Ask: on which words would you also score without it? Press 2: names, numbers and dates.</p><p>The pairs are found by the stretch of Lab 2.2 over the vocabulary of the references and six words that the cell adds. أبغى and أبغي are the Hijazi and Southern spellings of the same verb in the data, harmless. Task 3 (b) of the lab computes the second score: B 13 of 108 booking words wrong, A 21; read the six the full rules would forgive before trusting them.</p></aside>
 </section>
 
 <section class="slide" data-label="Checkpoint" id="checkpoint-2" data-lo="LO2">
@@ -382,11 +382,11 @@ active = db > floor + 18     # decibels
   <h2>Drop text when the no-speech probability is above 0.6. Is that enough?</h2>
   <div class="cols cols-3">
     <div class="stat frag" data-frag="a"><div class="big">0.42</div><div class="lbl">on the hum: the threshold alone lets "Thank you." through</div></div>
-    <div class="stat frag" data-frag="b"><div class="big">6 → 0</div><div class="lbl">texts on silence reaching the agent, once a detector stands before the gate</div></div>
+    <div class="stat frag" data-frag="b"><div class="big">6 → 0</div><div class="lbl">texts the lab flags as written on silence, once a detector stands before the gate</div></div>
     <div class="stat frag" data-frag="b"><div class="big">0.714 → 0</div><div class="lbl">WER of everything the agent received</div></div>
   </div>
-  <div class="callout tip mt frag" data-frag="c"><b>Failure log entry.</b> Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: 6 to 0 on the synthetic call.</div>
-  <aside class="notes"><p>Ask the question in the heading; the room has both numbers from the last slide. Press 1: no, the hum passes. Ask: six such texts reached the agent on this call. Put the energy detector before the gate. How many are left? Press 2: none, and the error rate falls to 0 with them. Press 3: the entry for the failure log.</p><p>Numbers from the solution run of Lab 2.4 on the stand-in: fixed windows against the gated stream. The detector alone would let through a recogniser that invents text inside a real speech segment, which the probability catches. Two independent signals is the pattern for every mitigation in this course.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Failure log entry.</b> Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.</div>
+  <aside class="notes"><p>Ask the question in the heading; the room has both numbers from the last slide. Press 1: no, the hum passes. Ask: the lab's check flags six such texts on this call. Put the energy detector before the gate. How many are left? Press 2: none, and the error rate falls to 0 with them. Press 3: the entry for the failure log.</p><p>Numbers from the solution run of Lab 2.4 on the stand-in: fixed windows against the gated stream. The check misses a seventh text, in the window from 17.5 to 20.0 s: its first 0.26 s overlap detected speech, and its probability is 0.42. The word error rate of 0.714 counts all seven. The detector alone would let through a recogniser that invents text inside a real speech segment, which the probability catches. Two independent signals is the pattern for every mitigation in this course.</p></aside>
 </section>
 
 <section class="slide" data-label="Hangover" id="hangover-trade" data-lo="LO2 LO3">
@@ -406,7 +406,7 @@ active = db > floor + 18     # decibels
   <div class="kicker">Checkpoint</div>
   <h2>Where do you stop text on silence?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42. What do you add?</p>
+    <p class="lead">Your gate drops text when the recogniser's no-speech probability is above 0.6. A hum on the line still produces "Thank you." with probability 0.42, and real speech on noisy lines can score as high. What keeps invented text out without losing speech?</p>
     <div class="opts">
       <div class="opt" data-why="Moves one threshold until the test case passes, which breaks on the next line">Lower the probability threshold to 0.4</div>
       <div class="opt" data-ok>A voice activity detector, so that only detected speech is sent at all</div>

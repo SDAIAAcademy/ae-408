@@ -378,7 +378,7 @@ uv run jupyter lab</code></pre>
       <div class="row"><span>Hosted, all without litter</span><div class="bar c-cyan frag" data-frag="c" style="--w:17%"></div><span class="val frag" data-frag="c">5.8%</span></div>
     </div>
   </div>
-  <aside class="notes"><p>A clean scene has no incident at all. Press 1: one answer, a yes with a box. Press 2: the two names. Then ask: out of 100 clean photos, how many get a yes from each model? Write two guesses on the board. Press 3: 33 and about 17.</p><p>Papers call this object hallucination. A probe measures what scoring returned boxes cannot: what the model says when the right answer is no. The stand-in invents more on clean scenes, where a leading question has nothing else to latch onto. Lab 1.3 numbers, stand-in run.</p></aside>
+  <aside class="notes"><p>A clean scene has no incident at all. Press 1: one answer, a yes with a box. Press 2: the two names. Then ask: out of 100 clean photos, how many get a yes from each model? Write two guesses on the board. Press 3: 33 and about 17.</p><p>Papers call this object hallucination. A probe measures what scoring returned boxes cannot: what the model says when the right answer is no. The stand-in invents more on clean scenes, even though the question is neutral. Lab 1.3 numbers, stand-in run; the answer with a box is an example, not a line of the lab's output.</p></aside>
 </section>
 
 <section class="slide" data-label="One button" id="questions-that-presume" data-lo="LO4">
@@ -389,7 +389,7 @@ uv run jupyter lab</code></pre>
     <div class="card c-teal frag"><h4>This wording allows a no</h4><p class="small mb0">"Is there litter? If none, say present: false." The schema has a <code>none</code> type.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Then test it.</b> Keep clean scenes in the test set and count inventions on every change of model.</div>
-  <aside class="notes"><p>Ask the question in the heading. Press 1: it presumes. Ask: the question on the last slide was neutral, and it still got a yes. What would you add to it? Press 2: what to answer when there is none. Press 3: how you know it worked.</p><p>This is the failure log entry participants write for invented objects: cause (a presuming question on a clean scene), mitigation (neutral question, none option), test (probe rate on clean scenes before and after). With a hosted model, participants can run the presuming and the neutral prompt on the same clean scenes and compare.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading. Press 1: it presumes. Ask: the question on the last slide was neutral, and it still got a yes. What would you add to it? Press 2: what to answer when there is none. Press 3: how you know it worked.</p><p>This is the failure log entry participants write for invented objects: cause (the model says yes on a clean scene, even to a neutral question), mitigation (a neutral question that also says what to answer when there is none), test (probe rate on clean scenes before and after). With a hosted model, participants can run the presuming and the neutral prompt on the same clean scenes and compare.</p></aside>
 </section>
 
 <section class="slide" data-label="One score" id="grounding-score" data-lo="LO1">

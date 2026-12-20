@@ -215,7 +215,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Common problems: summing durations of overlapping stages (the model and the voice overlap when streaming); using the end of the model's full reply as time to first audio; the 90th percentile of twenty values, which pandas interpolates. Early finishers do the stretch: a budget per stage. The first-token share breaks most often, because of the tool turns.</p></aside>
+  <aside class="notes"><p>Common problems: summing durations of overlapping stages (the model and the voice overlap when streaming); using the end of the model's full reply as time to first audio; the 90th percentile of twenty values, which pandas interpolates. Early finishers do the stretch: a budget per stage. The first-token share (280 ms) breaks most often, in 13 turns: the median first token is already 301 ms, and only 4 of the 13 are tool turns.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
@@ -237,7 +237,7 @@
     </div>
   </div>
   <div class="callout warn mt frag" data-frag="c"><b>What goes wrong.</b> A threshold short enough for the budget is shorter than the pauses inside turns. The line talks over the caller: a <dfn data-term="cut-in|cut-ins|cuts in">cut-in</dfn>.</div>
-  <aside class="notes"><p>Ask the question in the heading; the room has the two numbers it needs. Press 1: 580. Ask: is 580 ms longer than the pauses people make in the middle of a sentence? Press 2: no, some pauses are nearly twice as long. Press 3: what the caller hears then: the line, talking over them.</p><p>The 620 ms is the sum of the stage constants in booking_line.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the first turn of the first scripted call in data/turn_calls.json. The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
+  <aside class="notes"><p>Ask the question in the heading; the room has the two numbers it needs. Press 1: 580. Ask: is 580 ms longer than the pauses people make in the middle of a sentence? Press 2: no, some pauses are nearly twice as long. Press 3: what the caller hears then: the line, talking over them.</p><p>The 620 ms is the sum of the stage constants in booking_line.STAGES after the endpoint: recogniser 150, model first token 280, voice 130, network 60. The example is the fourth turn of call T04 in data/turn_calls.json, with a pause of 828 ms after "the date to". The arithmetic on this slide is the whole session: no threshold can be both short and safe.</p></aside>
 </section>
 
 <section class="slide" data-label="Sweep" id="threshold-sweep" data-lo="LO3">
@@ -364,7 +364,7 @@ def hold(text_before):
     <tr><td>Book when the slots are full</td><td class="num frag" data-frag="a">4/6</td><td class="num frag" data-frag="a">2</td><td class="num frag" data-frag="a">1 to 3</td></tr>
     <tr><td>Confirm, then book</td><td class="num frag" data-frag="b">6/6</td><td class="num frag" data-frag="b">0</td><td class="num frag" data-frag="b">2 to 4</td></tr>
   </table>
-  <p class="small mt frag" data-frag="c">Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one turn per call.</p>
+  <p class="small mt frag" data-frag="c">Two wrong bookings became two corrections: the 14th for the 11th, and six people for five. The cost is one more turn per call, and two where the caller corrected the line.</p>
   <aside class="notes"><p>Ask the question in the heading. Press 1: two. Ask: and with confirmation? Press 2: none. Press 3: what they were, and the price.</p><p>Calls K2 and K5 of Lab 3.4. Six calls prove the policy works on these scripts, not that it is safe in general; Lab 4.2 runs twenty simulated callers who change their minds and correct themselves. Grading is from the store, not from what the booking line said: a call passes when exactly one booking exists and matches the intended slots.</p></aside>
 </section>
 
@@ -400,7 +400,7 @@ def hold(text_before):
       <div class="opt" data-why="Believes a confirmation after the write can undo it as cheaply as before">Book, then read the booking back and cancel it if the caller objects</div>
       <div class="opt" data-why="Thinks the tool's argument checks catch a wrong but valid value">Book at once: the tool refuses invalid party sizes</div>
       <div class="opt" data-ok>Read back "Clay Village, Wednesday the ninth of December, six people", wait for a yes, and read back again after "no, five"</div>
-      <div class="opt" data-why="Assumes a filler line confirms the slots to the caller">Say "one moment, I am booking that" and book while the caller listens</div>
+      <div class="opt" data-why="Takes a filler line for a confirmation">Say "one moment, I am booking that" and book while the caller listens</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Six is a valid party size, so only the caller can catch it, and only before the write. After the correction the slots changed, so they are read back again.</div>
   </div>

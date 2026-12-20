@@ -232,7 +232,8 @@ print(f"points inside their box: {inside}/{total} = {inside / total:.3f} | box p
 # 1. Not at 0.5. A threshold follows the use: rangers locating a rock on a path need less overlap than a crop for a
 #    second model.
 # 2. Returned boxes only measure what the model chose to say; probes measure what it says when the right answer is no.
-# 3. Clean scenes: a question that presumes litter invites invented litter, so the button's prompt must allow "none".
+# 3. Clean scenes, even though the question was neutral. The button must not presume litter, and its prompt must say
+#    what to answer when there is none.
 # </details>
 #
 # **Carry forward.** The grounding table in `artifacts/D1_3/grounding.csv` is the image half of the capstone's
