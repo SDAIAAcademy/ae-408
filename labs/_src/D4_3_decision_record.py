@@ -111,7 +111,7 @@ except NotImplementedError:
     T["cost_per_call"] = [round(r.fixed_per_month / CALLS + r.per_minute * MINUTES, 3) for _, r in T.iterrows()]
     a, b = T.loc["cascaded_open_weight"], T.loc["hosted_speech_to_speech"]
     be = (a.fixed_per_month - b.fixed_per_month) / ((b.per_minute - a.per_minute) * MINUTES)
-T["cost_per_month"] = (T.cost_per_call * CALLS).round(0)
+T["cost_per_month"] = (T.fixed_per_month + T.per_minute * MINUTES * CALLS).astype(float).round(0)  # not from the rounded cost per call
 print(T[["cost_per_call", "cost_per_month"]].to_string())
 print(f"break-even: {be:,.0f} calls a month")
 U.check(abs(T.loc["cascaded_open_weight", "cost_per_call"] - (14500 / 18000 + 0.064)) < 0.01 and 4000 < be < 6000,
@@ -183,7 +183,7 @@ REASONS = ["Task success is not shown to differ on 60 calls (intervals overlap).
            f"{D.loc['hosted_speech_to_speech', 'sar_per_call']} at 18,000 calls a month.",
            "It keeps a transcript, so the error rate can be reported by dialect and booking arguments checked.",
            "Audio is processed on a node the authority controls: one question fewer in the data protection review."]
-CONDITIONS = ["p90 still above 1,200 ms after streaming and the hold rule (Day 3): reconsider the hosted design.",
+CONDITIONS = ["p90 still above 1,200 ms at the end of the pilot: reconsider the hosted design.",
               f"Volume below about {be:,.0f} calls a month: the hosted design becomes cheaper.",
               "A test set with more southern and Egyptian callers shows a difference in task success."]
 try:

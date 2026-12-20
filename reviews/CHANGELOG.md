@@ -7,13 +7,15 @@ Pacing revision: the course now stands on its own, names each term only when the
 - Added: two slides on Day 1, `course-map` (the week on one page) and `course-assumes` (what the course expects you to know). Every other slide keeps its id, its outcome and its place.
 - Changed: each term is defined once, on the slide where it is first needed (53 terms, listed in `course.json` under `terms`). Earlier slides no longer use a term before its definition.
 - Changed: content slides show their points in steps, five at most, and the notes say what each press shows and what to ask first. Headings that gave the answer away are now neutral or questions.
-- Changed: wording on all four days is tighter or plainer, so that each day stays within its time. One figure changed, the latency ratio listed below.
+- Changed: wording on all four days is tighter or plainer, so that each day stays within its time. Two figures changed, the latency ratio and the monthly cost listed below.
 - Changed: other courses are named only as places to go deeper, and lab numbers moved from the slides to the notes.
 - Changed: some table rows are in a new order, so that the order does not give the result away.
 - Changed: the closing slide names two courses to take next, AE-403 and AE-407.
-- Changed: wording in one practice question (`q-d1-cer`) and in the text of Labs 1.2, 1.4 and 2.2. No key, code or data changed.
+- Changed: wording in one practice question (`q-d1-cer`) and in the text of Labs 1.2, 1.4 and 2.2. No key or data changed, and no code in these three labs.
 - Fixed: `tokens-cost-time` gave the latency ratio of 1280 against 320 as 2.4; 1,026 ms against 418 ms is 2.5. The measured times are unchanged.
 - Fixed: `open-against-hosted` said that the two models differ most on the judged fields. The gap on the people count is as wide as the gap on severity, and the slide now says so.
+- Fixed: Lab 4.3 worked out the cascade's monthly cost from the rounded cost per call (15,660 SAR); it now uses the unrounded figures and gives 15,652 SAR, as do the notes of `cost-per-call`. The cost per call, the break-even and the fingerprint are unchanged.
+- Fixed: the first condition on `decision-record` and in Lab 4.3 was already met by the measured figures. It is now a p90 still over 1,200 ms at the end of the pilot.
 
 ## 2027.2.0 (2026-12-14)
 
