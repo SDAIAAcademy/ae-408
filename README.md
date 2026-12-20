@@ -45,7 +45,7 @@ All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`:
 
 ## How the course runs
 
-Four teaching days of four 50-minute sessions, each with about 25 minutes of concepts and a 25-minute lab, then a capstone day. Every session ends its concepts with a checkpoint. The labs run on a laptop processor or in Google Colab, with or without keys: without keys they use the supplied inputs and a scripted stand-in model whose rules are written in `labs/trails.py`; with free keys they call free hosted open-weight models. Nothing downloads a model. AI policy: no AI assistance in the supervised check and in the Day 2 normalisation lab; in the other labs an assistant may give hints but does not write pipelines or scorers; anything goes in the capstone, which is defended live. See [`labs/README.md`](labs/README.md).
+Four teaching days of four 50-minute sessions, each with about 25 minutes of concepts and a 25-minute lab, then a capstone day. Every session ends its concepts with a checkpoint. The labs run on a laptop processor or in Google Colab, with or without keys: without keys they use the supplied inputs and a scripted stand-in model whose rules are written in `labs/trails.py`; with free keys they call free hosted open-weight models. Nothing downloads a model. AI policy: no AI assistance in the Day 2 normalisation lab; in the other labs an assistant may give hints but does not write pipelines or scorers; anything goes in the capstone, which is defended live. See [`labs/README.md`](labs/README.md).
 
 ## Before Day 1 and after the course
 
@@ -60,9 +60,8 @@ Tracked follow-up task, within 30 days: meet one condition of your decision reco
 
 ## Assessment
 
-- A supervised check without AI assistance: compute error rates under two normalisation rules and diagnose three failing inputs (20%).
-- The capstone repository scored on the rubric below (60%).
-- A live defence with a call or a photo the assessor supplies (20%).
+- The capstone repository scored on the rubric below (75%).
+- A live defence with a call or a photo the assessor supplies (25%).
 
 Passing: 70% overall and at least 60% on the capstone rubric.
 

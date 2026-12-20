@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The course promises only what it has. No slide id, checkpoint key, outcome, lab or data file changed.
+
+- The supervised check is no longer promised, because the course has no paper for it. Its 20% goes to the other two parts in proportion: the capstone repository is now 75% of the result and the live defence 25%. The points inside the rubric stay, and so does passing: 70% overall and at least 60% on the capstone rubric.
+- The Day 2 normalisation lab stays AI-off. The README and the notes of `next` (day 1) and of the slide on rule sets (day 2) give the lab's own reason.
+- The pre-work stays.
+
 ## 2027.3.1 (2026-12-20)
 
 Corrections of fact. No key, data or lab calculation changed.
