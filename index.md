@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.4.0"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-408/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 400
 
 Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost
 
-Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
+Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. All data is synthetic: drawn photos, written transcripts and scripted calls, with no real voice or photo.
 
 **Who it is for:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 
@@ -148,7 +148,7 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 ## Outcomes
 
 - **LO1** Implement image applications with vision-language models that return validated structured fields grounded in the image, given 60 visitor and ranger photos with reference fields and boxes (Applied) Evidence: an extraction pipeline with field accuracy and grounding scores on the test set
-- **LO2** Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of public and synthetic clips (Performance) Evidence: an error-rate report by dialect and channel with intervals and the normalisation rules used
+- **LO2** Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of synthetic clips (Performance) Evidence: an error-rate report by dialect and channel with intervals and the normalisation rules used
 - **LO3** Build a bilingual voice agent that handles turn-taking, interruption and confirmed tool calls within a latency budget, given a booking tool and a budget for time to first audio (Performance) Evidence: a running agent with per-stage latency traces from twenty scripted calls
 - **LO4** Diagnose failure modes specific to image and audio inputs, including invented objects, text produced on silence and instructions hidden in images, given seeded failing inputs for each modality (Performance) Evidence: a failure log with causes and a mitigation tested for each mode
 - **LO5** Design a multimodal test set and an end-to-end evaluation with simulated callers, given the full booking and reporting system (Performance) Evidence: a test set with a coverage table across modality, dialect and task, and graded results
@@ -162,7 +162,7 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 - **Speech synthesis and speech-to-speech:** an open-weight text-to-speech model such as Orpheus, with a Saudi Arabic voice, any hosted real-time speech model
 - **Voice agent framework:** Pipecat, LiveKit Agents
 - **Error-rate scoring:** jiwer, a custom scorer with Arabic normalisation
-- **Public data:** Mozilla Common Voice, public-domain image collections
+- **Public data, for work beyond the labs:** Mozilla Common Voice, public-domain image collections
 - **Evaluation harness:** Inspect, pytest with custom scorers
 
 ## Prerequisites
@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit d604c86
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit 5ba7946

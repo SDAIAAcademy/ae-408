@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,7 +12,7 @@ source: "https://sdaiaacademy.github.io/ae-408/"
 
 Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost
 
-Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.
+Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. All data is synthetic: drawn photos, written transcripts and scripted calls, with no real voice or photo.
 
 - **Audience:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 - **Prerequisites:** AE-202 Deep Learning and Generative AI Fundamentals; AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models; AE-303 Evaluation-Driven Development for Language Model Applications; Has built a language model application with structured outputs and tool calls; Computes precision, recall and an error rate with an interval; Setup: a laptop CPU with uv, or Google Colab. Every lab runs without a key on supplied inputs and a scripted stand-in; free keys for OpenRouter and Groq let the model-calling labs use hosted open-weight models. Nothing downloads a model. See labs/README.md.
@@ -21,7 +21,7 @@ Participants build and evaluate applications that see, listen and speak, with Ar
 ## Outcomes
 
 - LO1 (Applied): Implement image applications with vision-language models that return validated structured fields grounded in the image, given 60 visitor and ranger photos with reference fields and boxes
-- LO2 (Performance): Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of public and synthetic clips
+- LO2 (Performance): Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of synthetic clips
 - LO3 (Performance): Build a bilingual voice agent that handles turn-taking, interruption and confirmed tool calls within a latency budget, given a booking tool and a budget for time to first audio
 - LO4 (Performance): Diagnose failure modes specific to image and audio inputs, including invented objects, text produced on silence and instructions hidden in images, given seeded failing inputs for each modality
 - LO5 (Performance): Design a multimodal test set and an end-to-end evaluation with simulated callers, given the full booking and reporting system
@@ -974,10 +974,10 @@ Measure from the line's own noise: 18 dB above the floor is over the hum and wel
 *Keeping invented text out*
 
 - **0.42** on the hum: the threshold alone lets "Thank you." through
-- **6 → 0** texts the lab flags as written on silence, once a detector stands before the gate
+- **7 → 0** texts the lab flags as written on silence, once a detector stands before the gate
 - **0.714 → 0** WER of everything the agent received
 
-> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.
+> **Failure log entry.** Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 7 to 0 on the synthetic call.
 
 #### [day2#hangover-trade] The call has six utterances. How many segments come out with no hangover?
 

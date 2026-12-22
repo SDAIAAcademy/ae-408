@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:42Z",
-    "version": "2027.4.0",
-    "commit": "d604c86"
+    "at": "2026-12-22T13:30:09Z",
+    "version": "2027.5.0",
+    "commit": "5ba7946"
   },
   "lang": "en",
   "dir": "ltr",
@@ -690,7 +690,7 @@
       "n": 32,
       "session": 4,
       "title": "Drop text when the no-speech probability is above 0.6. Is that enough?",
-      "text": "Keeping invented text out Drop text when the no-speech probability is above 0.6. Is that enough? 0.42 on the hum: the threshold alone lets \"Thank you.\" through 6 → 0 texts the lab flags as written on silence, once a detector stands before the gate 0.714 → 0 WER of everything the agent received Failure log entry. Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 6 to 0 on the synthetic call.",
+      "text": "Keeping invented text out Drop text when the no-speech probability is above 0.6. Is that enough? 0.42 on the hum: the threshold alone lets \"Thank you.\" through 7 → 0 texts the lab flags as written on silence, once a detector stands before the gate 0.714 → 0 WER of everything the agent received Failure log entry. Mode: text on silence. Cause: silence and hum sent to the recogniser. Mitigation: detector plus probability gate. Result: flagged texts 7 to 0 on the synthetic call.",
       "href": "../slides/day2.html#two-signals-not-one"
     },
     {

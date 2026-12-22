@@ -23,7 +23,7 @@
 </header>
 <main class="wrap">
 <h2>About the course</h2>
-<p>Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. Photos are public-domain or synthetic; calls use synthetic voices and public speech corpora.</p>
+<p>Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. All data is synthetic: drawn photos, written transcripts and scripted calls, with no real voice or photo.</p>
 <p><b>Who it is for:</b> Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.</p>
 <p><b>Format:</b> Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
 <h2>The case study</h2>
@@ -83,7 +83,7 @@
 <div class="day"><div class="scroll"><table>
 <tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
 <tr><td><b>LO1</b></td><td>Implement image applications with vision-language models that return validated structured fields grounded in the image, given 60 visitor and ranger photos with reference fields and boxes</td><td>Applied</td><td>an extraction pipeline with field accuracy and grounding scores on the test set</td></tr>
-<tr><td><b>LO2</b></td><td>Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of public and synthetic clips</td><td>Performance</td><td>an error-rate report by dialect and channel with intervals and the normalisation rules used</td></tr>
+<tr><td><b>LO2</b></td><td>Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of synthetic clips</td><td>Performance</td><td>an error-rate report by dialect and channel with intervals and the normalisation rules used</td></tr>
 <tr><td><b>LO3</b></td><td>Build a bilingual voice agent that handles turn-taking, interruption and confirmed tool calls within a latency budget, given a booking tool and a budget for time to first audio</td><td>Performance</td><td>a running agent with per-stage latency traces from twenty scripted calls</td></tr>
 <tr><td><b>LO4</b></td><td>Diagnose failure modes specific to image and audio inputs, including invented objects, text produced on silence and instructions hidden in images, given seeded failing inputs for each modality</td><td>Performance</td><td>a failure log with causes and a mitigation tested for each mode</td></tr>
 <tr><td><b>LO5</b></td><td>Design a multimodal test set and an end-to-end evaluation with simulated callers, given the full booking and reporting system</td><td>Performance</td><td>a test set with a coverage table across modality, dialect and task, and graded results</td></tr>
@@ -97,7 +97,7 @@
 <div class="card c-purple"><h3>Speech synthesis and speech-to-speech</h3><p>an open-weight text-to-speech model such as Orpheus, with a Saudi Arabic voice · any hosted real-time speech model</p></div>
 <div class="card c-green"><h3>Voice agent framework</h3><p>Pipecat · LiveKit Agents</p></div>
 <div class="card c-teal"><h3>Error-rate scoring</h3><p>jiwer · a custom scorer with Arabic normalisation</p></div>
-<div class="card c-cyan"><h3>Public data</h3><p>Mozilla Common Voice · public-domain image collections</p></div>
+<div class="card c-cyan"><h3>Public data, for work beyond the labs</h3><p>Mozilla Common Voice · public-domain image collections</p></div>
 <div class="card c-coral"><h3>Evaluation harness</h3><p>Inspect · pytest with custom scorers</p></div>
 </div>
 <h2>Before you start</h2>
@@ -121,8 +121,8 @@
 <a href="https://github.com/SDAIAAcademy/ae-408"><b>SDAIAAcademy/ae-408</b><span>The course repository</span></a>
 </div>
 </main>
-<footer><div class="wrap">SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering<br><span class="muted">Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit d604c86</span></div></footer>
-<script type="application/json" id="academy-data">{"v":1,"engine":"1.1.2","build":{"at":"2026-12-20T13:39:42Z","version":"2027.4.0","commit":"d604c86"},"course":{"id":"ae-408","code":"AE-408","title":"Multimodal and Speech Systems Engineering","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-408/","repo":"SDAIAAcademy/ae-408","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<footer><div class="wrap">SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering<br><span class="muted">Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit 5ba7946</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.1.2","build":{"at":"2026-12-22T13:30:09Z","version":"2027.5.0","commit":"5ba7946"},"course":{"id":"ae-408","code":"AE-408","title":"Multimodal and Speech Systems Engineering","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-408/","repo":"SDAIAAcademy/ae-408","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
 <script src="_engine/academy.js"></script>
 </body>
 </html>

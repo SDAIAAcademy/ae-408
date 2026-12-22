@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:42Z",
-    "version": "2027.4.0",
-    "commit": "d604c86"
+    "at": "2026-12-22T13:30:09Z",
+    "version": "2027.5.0",
+    "commit": "5ba7946"
   },
   "lang": "en",
   "dir": "ltr",
@@ -982,7 +982,7 @@
     },
     {
       "id": "LO2",
-      "text": "Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of public and synthetic clips",
+      "text": "Evaluate speech recognisers on Arabic dialects and code-switched speech with explicit normalisation rules, given two open-weight recognisers and a sliced set of synthetic clips",
       "level": "Performance",
       "slides": [
         "day2#waveform-to-text",
