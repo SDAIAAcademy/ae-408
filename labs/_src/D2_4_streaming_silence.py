@@ -162,12 +162,13 @@ print("median time from end of speech to text:", streamed.text_after_ms.median()
 # probability of no speech. Neither is enough alone: on the hum the recogniser's probability is only 0.42.
 #
 # ✏️ **Exercise** · `on_silence(row)` returns True when a row's text was produced on silence: the row's window
-# overlaps no detected speech segment, **or** its `no_speech_prob` is above 0.6. Apply it to the naive windows and
-# to an extra set of windows that cover only the gaps between your segments.
+# overlaps no detected speech segment, **or** its `no_speech_prob` is above 0.6. `overlaps_speech` is given: it asks
+# for more than 0.3 s of overlap, because every detected segment ends with 200 ms of hangover, which is not speech.
+# Apply `on_silence` to the naive windows and to an extra set of windows that cover only the gaps between your segments.
 
 # %%
 def overlaps_speech(start, end, segments):
-    return any(min(end, e) - max(start, s) > 0.1 for s, e in segments)
+    return any(min(end, e) - max(start, s) > 0.3 for s, e in segments)  # longer than the hangover
 
 
 def on_silence(row, segments):
@@ -219,9 +220,8 @@ print(log)
 # 🔍 **Look at** the naive window that covered the hum: the recogniser was only 42% sure there was no speech. A
 # threshold on its probability alone would have let that text through; the detector did not.
 #
-# The count of flagged texts is one too low for the naive windows. The window from 17.5 to 20.0 s also holds invented
-# text, but it overlaps the end of a detected segment by 0.26 s and its probability is 0.42, so `on_silence` misses it.
-# The WER counts its words.
+# Look also at the window from 17.5 to 20.0 s. It overlaps the end of a detected segment by 0.26 s, most of it hangover,
+# and its probability is 0.42. A check that accepted any overlap would miss its invented text and count 6, not 7.
 
 # %% [markdown]
 # ## ✱ Stretch · The hangover
