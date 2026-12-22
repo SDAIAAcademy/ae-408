@@ -13,7 +13,8 @@
 # the coverage table, and name the gaps the pool cannot fill.
 #
 # **Reference state.** `data/test_pool.csv`: 240 items with modality, task, dialect, channel, code-switching, whether
-# the item carries a seeded failure (Days 1 and 2), and the source (public or synthetic). Synthetic labels.
+# the item carries a seeded failure (Days 1 and 2), and the source (public or synthetic).
+# The whole pool is synthetic: `source` says what kind of clip or photo an item stands for.
 #
 # **Tasks**
 # - [ ] 1 · Read the pool and its composition (4')
@@ -237,8 +238,8 @@ test.to_csv(out / "test_set.csv", index=False)
 by_dialect.to_csv(out / "coverage_dialect_channel.csv")
 
 # %% [markdown]
-# 🔍 **Look at** the source column of the selected items: the public clips are read speech, the synthetic ones are
-# generated. A test set that meets every count can still be easier than real calls.
+# 🔍 **Look at** the source column of the selected items: in a real pool, public clips would be read speech
+# and synthetic ones generated. A test set that meets every count can still be easier than real calls.
 
 # %% [markdown]
 # ## ✱ Stretch · A hold-out

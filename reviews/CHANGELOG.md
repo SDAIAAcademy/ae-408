@@ -4,7 +4,7 @@
 
 Two approved points: the page describes the data as it is, and Lab 2.4 counts every invented text. No checkpoint changed; the answer key of Lab 2.4 gives 7.
 
-- Description and outcome LO2: all data is synthetic. The text no longer promises public-domain photos or public speech recordings. The list of tools names public collections as material for work beyond the labs.
+- Description and outcome LO2: all data is synthetic. The text no longer promises public-domain photos or public speech recordings. The list of tools names public collections as material for work beyond the labs. Lab 4.1 says that its pool is synthetic too, and that the column `source` only names the kind of clip or photo an item stands for.
 - Lab 2.4: the check now finds all 7 invented texts of the fixed windows. It found 6, because a window that touched the end of a detected segment by 0.26 s counted as speech. A window now counts as speech only when it overlaps a segment by more than 0.3 s, longer than the hangover. The gated stream still holds none, and the word error rates (0.714 and 0) stay.
 - Day 2: the slide `two-signals-not-one` and its notes give 7 in place of 6.
 
