@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "day2"
 day: 2
 language: "en"

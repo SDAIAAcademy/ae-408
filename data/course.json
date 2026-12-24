@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:30:09Z",
-    "version": "2027.5.0",
-    "commit": "5ba7946"
+    "at": "2026-12-24T03:03:08Z",
+    "version": "2027.5.1",
+    "commit": "62beb7f"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-408",
     "code": "AE-408",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "Multimodal and Speech Systems Engineering",
     "tagline": "Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost",
     "description": "Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. All data is synthetic: drawn photos, written transcripts and scripted calls, with no real voice or photo.",
@@ -26,7 +26,7 @@
       "name": "AI Engineering",
       "level": "Expert"
     },
-    "audience": "Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
+    "audience": "Practitioners. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.",
     "prerequisites": [
       "AE-202 Deep Learning and Generative AI Fundamentals",
       "AE-310 Model Adaptation: Fine-Tuning, Distillation and Small Models",

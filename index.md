@@ -1,7 +1,7 @@
 ---
 course: "Multimodal and Speech Systems Engineering"
 code: "AE-408"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-408/index.html"
@@ -17,7 +17,7 @@ Build and evaluate applications that see, listen and speak in Arabic and English
 
 Participants build and evaluate applications that see, listen and speak, with Arabic as the main case. For a fictional authority that runs heritage sites and trails (the case organisation) they extract grounded fields from visitor and ranger photos with vision-language models, benchmark open-weight speech recognisers on dialects and code-switched speech, test synthesised read-back, and assemble a bilingual voice booking line with turn-taking, interruption and tool calls within a latency budget. They test it with simulated callers and choose between open-weight and hosted, cascaded and speech-to-speech designs on measured quality, latency and cost. All data is synthetic: drawn photos, written transcripts and scripted calls, with no real voice or photo.
 
-**Who it is for:** Specialists. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
+**Who it is for:** Practitioners. Engineers who have completed the level 300 core and the practicum, or can show equivalent work: an AI system they built, operated and defended in review.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -213,4 +213,4 @@ The heritage sites booking line and photo-reporting service, or an equivalent sy
 
 SDAIA Academy · AI Engineering Track · Multimodal and Speech Systems Engineering
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit 5ba7946
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 62beb7f

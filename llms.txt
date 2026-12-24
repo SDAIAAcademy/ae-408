@@ -1,6 +1,6 @@
 # Multimodal and Speech Systems Engineering
 
-> Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost. SDAIA Academy course AE-408, version 2027.5.0, in English.
+> Build and evaluate applications that see, listen and speak in Arabic and English, and choose their design on measured quality, latency and cost. SDAIA Academy course AE-408, version 2027.5.1, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
